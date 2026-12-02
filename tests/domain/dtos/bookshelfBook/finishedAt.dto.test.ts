@@ -1,9 +1,9 @@
+import {BOOKSHELF_BOOK_DTO_ERRORS} from '@domain/constants/bookshelfBook.constants';
 import {
     AddToBookshelfDto,
     UpdateBookshelfDto,
     UpdateReadingProgressDto,
 } from '@domain/dtos';
-import {BOOKSHELF_BOOK_DTO_ERRORS} from '@domain/constants/bookshelfBook.constants';
 import {
     addToBookshelfDtoObject,
     updateBookshelfDtoObject,

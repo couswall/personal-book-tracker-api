@@ -1,21 +1,21 @@
 import {AxiosError} from 'axios';
-import {prisma} from '@data/postgres';
 import {envs} from '@config/index';
-import {CustomError} from '@domain/errors/custom.error';
+import {HttpClient} from '@config/interfaces';
 import {BookDatasource} from '@domain/datasources/book.datasource';
 import {CreateBookDto, GetBookByIdDto, SearchBookDto} from '@domain/dtos/index';
 import {BookEntity} from '@domain/entities/book.entity';
-import {
-    mapApiBookToObject,
-    resolveImageUrl,
-} from '@infrastructure/datasources/book/book.mapper';
-import {ERROR_MESSAGES} from '@infrastructure/constants';
-import {ISearchBookResponse} from '@domain/interfaces/book.interfaces';
+import {CustomError} from '@domain/errors/custom.error';
 import {
     IBookFromAPI,
     ISearchFromAPIResponse,
 } from '@domain/interfaces/apiBook.interfaces';
-import {HttpClient} from '@config/interfaces';
+import {ISearchBookResponse} from '@domain/interfaces/book.interfaces';
+import {ERROR_MESSAGES} from '@infrastructure/constants';
+import {
+    mapApiBookToObject,
+    resolveImageUrl,
+} from '@infrastructure/datasources/book/book.mapper';
+import {prisma} from '@data/postgres';
 
 export class BookDatasourceImpl implements BookDatasource {
     constructor(private readonly http: HttpClient) {}

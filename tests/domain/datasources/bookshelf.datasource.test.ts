@@ -1,17 +1,17 @@
-import {BookshelfType} from '@/generated/prisma';
-import {BookshelfEntity} from '@domain/entities/index';
-import {BookshelfDatasource} from '@domain/datasources/bookshelf.datasource';
-import {
-    IBookshelfCount,
-    IBookshelvesStatus,
-    IShelfBook,
-} from '@domain/interfaces/bookshelf.interfaces';
 import {
     bookshelfCount,
     bookshelfEntity,
     bookshelvesStatus,
     shelfBook,
 } from 'tests/fixtures/index';
+import {BookshelfType} from '@/generated/prisma';
+import {BookshelfDatasource} from '@domain/datasources/bookshelf.datasource';
+import {BookshelfEntity} from '@domain/entities/index';
+import {
+    IBookshelfCount,
+    IBookshelvesStatus,
+    IShelfBook,
+} from '@domain/interfaces/bookshelf.interfaces';
 
 describe('bookshelf datasource tests', () => {
     class MockBookshelfDatasource implements BookshelfDatasource {

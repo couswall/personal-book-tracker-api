@@ -1,8 +1,8 @@
 import {BookshelfType} from '@/generated/prisma';
+import {INVALID_OBJECT_ERROR} from '@domain/constants/bookshelfBook.constants';
 import {isValidRequiredNumber} from '@domain/dtos/book/helpers';
 import {parseFinishedAt} from '@domain/dtos/bookshelfBook/helpers';
 import {IUpdateBookshelfDto} from '@domain/interfaces/bookshelfBook.interfaces';
-import {INVALID_OBJECT_ERROR} from '@domain/constants/bookshelfBook.constants';
 
 export class UpdateBookshelfDto {
     constructor(

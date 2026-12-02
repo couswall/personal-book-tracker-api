@@ -1,5 +1,5 @@
-import {PrintTypeEnum} from '@/src/domain/interfaces/book.interfaces';
 import {BookEntity} from '@domain/entities/book.entity';
+import {PrintTypeEnum} from '@domain/interfaces/book.interfaces';
 
 export const bookObj = {
     id: 1,

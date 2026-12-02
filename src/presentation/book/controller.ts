@@ -1,9 +1,9 @@
 import {Request, Response} from 'express';
 import {GetBookByIdDto, SearchBookDto} from '@domain/dtos/index';
-import {isPrintType} from '@presentation/validators/is-print-type';
+import {CustomError} from '@domain/errors/custom.error';
 import {BookRepository} from '@domain/repositories/book.repository';
 import {SearchBook, GetBookById} from '@domain/use-cases/index';
-import {CustomError} from '@domain/errors/custom.error';
+import {isPrintType} from '@presentation/validators/is-print-type';
 
 export class BookController {
     constructor(private readonly reposiotry: BookRepository) {}

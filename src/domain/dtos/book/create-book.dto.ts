@@ -1,9 +1,9 @@
+import {BOOK_DTO_ERRORS} from '@domain/constants/book.constants';
 import {
     isValidNullString,
     isValidString,
     isValidStringArray,
 } from '@domain/dtos/book/helpers';
-import {BOOK_DTO_ERRORS} from '@domain/constants/book.constants';
 import {ICreateBookDtoObj} from '@domain/interfaces/book.interfaces';
 
 export class CreateBookDto {

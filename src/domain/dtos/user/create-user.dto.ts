@@ -1,6 +1,6 @@
 import {regularExps} from '@config/regular-exp';
-import {ICreateUserDto} from '@domain/interfaces/user.interfaces';
 import {DTOS_ERRORS} from '@domain/constants/user.constants';
+import {ICreateUserDto} from '@domain/interfaces/user.interfaces';
 
 const validateFullName = (fullName: string): string | null => {
     if (!fullName) return DTOS_ERRORS.CREATE_USER.FULLNAME.REQUIRED;

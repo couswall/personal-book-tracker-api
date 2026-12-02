@@ -1,9 +1,9 @@
-import {prisma} from '@data/postgres';
 import {BCryptAdapter} from '@config/bcrypt.adapter';
-import {UserDatasourceImpl} from '@infrastructure/datasources/user.datasource.impl';
-import {UserEntity} from '@domain/entities/user.entity';
 import {CreateUserDto, GetUserByIdDto, LoginUserDto} from '@domain/dtos';
+import {UserEntity} from '@domain/entities/user.entity';
 import {ERROR_MESSAGES} from '@infrastructure/constants';
+import {UserDatasourceImpl} from '@infrastructure/datasources/user.datasource.impl';
+import {prisma} from '@data/postgres';
 import {
     createUserDtoObj,
     loginUserDtoObj,

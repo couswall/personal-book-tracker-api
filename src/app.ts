@@ -1,7 +1,7 @@
 import {envs} from '@config/envs';
-import {Server} from '@presentation/server';
-import {AppRoutes} from '@presentation/routes';
 import {logger} from '@config/logger';
+import {AppRoutes} from '@presentation/routes';
+import {Server} from '@presentation/server';
 
 process.on('unhandledRejection', (reason: unknown) => {
     logger.fatal('Unhandled promise rejection', {err: reason});

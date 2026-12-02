@@ -1,5 +1,5 @@
-import {CustomError} from '@domain/errors/custom.error';
 import {Response} from 'express';
+import {CustomError} from '@domain/errors/custom.error';
 
 describe('custom.error.ts tests', () => {
     const mockResponse: Partial<Response> = {

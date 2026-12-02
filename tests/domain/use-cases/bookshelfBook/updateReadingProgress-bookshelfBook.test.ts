@@ -1,9 +1,9 @@
 import {BookshelfType} from '@/generated/prisma';
-import {ERROR_MESSAGES} from '@infrastructure/constants';
 import {UpdateReadingProgressDto} from '@domain/dtos';
 import {BookshelfBookEntity} from '@domain/entities';
 import {CustomError} from '@domain/errors/custom.error';
 import {UpdateReadingProgress} from '@domain/use-cases/bookshelfBook/updateReadingProgress-bookshelfBook';
+import {ERROR_MESSAGES} from '@infrastructure/constants';
 import {getMockRepositories} from '@tests/domain/use-cases/setup';
 import {bookshelfBookEntity, bookshelfEntity, readBookshelfEntity} from '@tests/fixtures';
 

@@ -1,6 +1,6 @@
+import {UserDatasource} from '@domain/datasources/user.datasource';
 import {CreateUserDto, GetUserByIdDto, LoginUserDto} from '@domain/dtos';
 import {UserEntity} from '@domain/entities/user.entity';
-import {UserDatasource} from '@domain/datasources/user.datasource';
 import {UserRepositoryImpl} from '@infrastructure/repositories/user.repository.impl';
 import {createUserDtoObj, loginUserDtoObj, userEntity, userObj} from '@tests/fixtures';
 

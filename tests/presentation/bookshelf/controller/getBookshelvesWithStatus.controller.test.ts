@@ -1,8 +1,8 @@
 import {Request, Response} from 'express';
-import {prisma} from '@data/postgres';
-import {createBookshelfControllerSetup} from '@tests/presentation/bookshelf/controller/setup';
-import {bookshelfPrisma, bookshelfWithStatus, mockUserPrisma} from '@tests/fixtures';
 import {ERROR_MESSAGES} from '@infrastructure/constants';
+import {prisma} from '@data/postgres';
+import {bookshelfPrisma, bookshelfWithStatus, mockUserPrisma} from '@tests/fixtures';
+import {createBookshelfControllerSetup} from '@tests/presentation/bookshelf/controller/setup';
 
 jest.mock('@data/postgres', () => ({
     prisma: {

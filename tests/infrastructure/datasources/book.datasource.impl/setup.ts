@@ -1,5 +1,5 @@
-import {BookDatasourceImpl} from '@/src/infrastructure/datasources/book/book.datasource.impl';
 import {HttpClient} from '@config/interfaces';
+import {BookDatasourceImpl} from '@infrastructure/datasources/book/book.datasource.impl';
 
 export const createBookDatasource = () => {
     const mockHttpAdapter: jest.Mocked<HttpClient> = {

@@ -1,7 +1,7 @@
-import {Response} from 'express';
-import {requireAuthUserId} from '@presentation/helpers/auth.helpers';
-import {ERROR_MESSAGES} from '@infrastructure/constants';
 import {createMockResponse} from '@tests/setup';
+import {Response} from 'express';
+import {ERROR_MESSAGES} from '@infrastructure/constants';
+import {requireAuthUserId} from '@presentation/helpers/auth.helpers';
 
 describe('requireAuthUserId() tests', () => {
     let mockResponse: Partial<Response>;

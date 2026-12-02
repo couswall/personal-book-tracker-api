@@ -1,7 +1,7 @@
-import {CreateBookDto} from '@domain/dtos';
-import {createBookDtoObj} from '@tests/fixtures';
 import {BOOK_DTO_ERRORS} from '@domain/constants/book.constants';
+import {CreateBookDto} from '@domain/dtos';
 import {ICreateBookDtoObj} from '@domain/interfaces/book.interfaces';
+import {createBookDtoObj} from '@tests/fixtures';
 
 describe('create-book.dto tests', () => {
     test('should return a CreateBookDto instance from a valid object', () => {

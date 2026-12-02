@@ -1,13 +1,13 @@
-import {ReadingChallengeEntity} from '@domain/entities';
-import {
-    IReadingChallengeProgress,
-    IReadingChallengeSummary,
-} from '@domain/interfaces/readingChallenge.interfaces';
 import {
     CreateReadingChallengeDto,
     ReadingChallengeYearDto,
     UpdateReadingChallengeDto,
 } from '@domain/dtos';
+import {ReadingChallengeEntity} from '@domain/entities';
+import {
+    IReadingChallengeProgress,
+    IReadingChallengeSummary,
+} from '@domain/interfaces/readingChallenge.interfaces';
 
 export interface CreateReadingChallengeUseCase {
     execute(

@@ -1,11 +1,11 @@
-import {AxiosError, InternalAxiosRequestConfig} from 'axios';
 import {prisma} from '@tests/setup/prisma.mock';
-import {createBookDatasource} from '@tests/infrastructure/datasources/book.datasource.impl/setup';
+import {AxiosError, InternalAxiosRequestConfig} from 'axios';
 import {GetBookByIdDto} from '@domain/dtos';
-import {mockBookPrisma, searchAPIResponseObj} from '@tests/fixtures';
 import {BookEntity} from '@domain/entities/book.entity';
 import {CustomError} from '@domain/errors/custom.error';
 import {ERROR_MESSAGES} from '@infrastructure/constants';
+import {mockBookPrisma, searchAPIResponseObj} from '@tests/fixtures';
+import {createBookDatasource} from '@tests/infrastructure/datasources/book.datasource.impl/setup';
 
 const emptyAxiosConfig = Object.create(null) as InternalAxiosRequestConfig;
 

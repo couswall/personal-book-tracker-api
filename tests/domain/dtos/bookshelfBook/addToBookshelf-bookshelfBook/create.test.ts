@@ -1,6 +1,6 @@
 import {AddToBookshelfDto} from '@domain/dtos';
-import {addToBookshelfDtoObject} from '@tests/fixtures';
 import {IAddToBookshelfDto} from '@domain/interfaces/bookshelfBook.interfaces';
+import {addToBookshelfDtoObject} from '@tests/fixtures';
 
 describe('AddToBookshelfDto create() tests', () => {
     test('should return an AddToBookshelfDto from a valid object', () => {

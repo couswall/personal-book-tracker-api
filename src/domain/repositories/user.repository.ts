@@ -1,5 +1,5 @@
-import {UserEntity} from '@domain/entities/user.entity';
 import {CreateUserDto, GetUserByIdDto, LoginUserDto} from '@domain/dtos/index';
+import {UserEntity} from '@domain/entities/user.entity';
 
 export abstract class UserRepository {
     abstract create(createUserDto: CreateUserDto): Promise<UserEntity>;

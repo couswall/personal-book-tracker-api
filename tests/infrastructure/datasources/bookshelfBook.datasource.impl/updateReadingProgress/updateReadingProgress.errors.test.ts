@@ -1,10 +1,10 @@
 import {prisma} from '@tests/setup';
 import {Prisma} from '@/generated/prisma';
 import {UpdateReadingProgressDto} from '@domain/dtos';
-import {BookshelfBookDatasourceImpl} from '@infrastructure/datasources/bookshelfBook/bookshelfBook.datasource.impl';
 import {CustomError} from '@domain/errors/custom.error';
-import {bookshelfBookPrisma, updateReadingProgressDtoObject} from '@tests/fixtures';
 import {ERROR_MESSAGES} from '@infrastructure/constants';
+import {BookshelfBookDatasourceImpl} from '@infrastructure/datasources/bookshelfBook/bookshelfBook.datasource.impl';
+import {bookshelfBookPrisma, updateReadingProgressDtoObject} from '@tests/fixtures';
 
 describe('BookshelfBookDatasourceImpl.updateReadingProgress error handling tests', () => {
     const datasourceImpl = new BookshelfBookDatasourceImpl();

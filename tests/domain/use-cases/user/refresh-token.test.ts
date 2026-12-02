@@ -1,8 +1,8 @@
 import {JwtAdapter} from '@config/jwt.adapter';
-import {UserRepository} from '@domain/repositories/user.repository';
-import {RefreshToken} from '@domain/use-cases';
 import {UserEntity} from '@domain/entities/user.entity';
 import {CustomError} from '@domain/errors/custom.error';
+import {UserRepository} from '@domain/repositories/user.repository';
+import {RefreshToken} from '@domain/use-cases';
 import {ERROR_MESSAGES} from '@infrastructure/constants';
 import {userEntity} from '@tests/fixtures';
 

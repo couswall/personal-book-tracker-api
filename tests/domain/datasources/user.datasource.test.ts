@@ -1,6 +1,6 @@
+import {UserDatasource} from '@domain/datasources/user.datasource';
 import {CreateUserDto, GetUserByIdDto, LoginUserDto} from '@domain/dtos';
 import {UserEntity} from '@domain/entities/user.entity';
-import {UserDatasource} from '@domain/datasources/user.datasource';
 import {createUserDtoObj, loginUserDtoObj, userEntity, userObj} from '@tests/fixtures';
 
 describe('user.datasource tests', () => {

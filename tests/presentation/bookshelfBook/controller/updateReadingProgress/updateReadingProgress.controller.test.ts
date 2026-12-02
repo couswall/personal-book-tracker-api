@@ -1,6 +1,5 @@
-import {Request, Response} from 'express';
 import {prisma} from '@tests/setup';
-import {createBookshelfBookControllerSetup} from '@tests/presentation/bookshelfBook/controller/setup';
+import {Request, Response} from 'express';
 import {
     bookshelfBookPrisma,
     bookshelfPrisma,
@@ -8,6 +7,7 @@ import {
     updateReadingProgressDtoObject,
 } from '@tests/fixtures';
 import {readingSessionObject} from '@tests/fixtures/readingSession.fixtures';
+import {createBookshelfBookControllerSetup} from '@tests/presentation/bookshelfBook/controller/setup';
 
 describe('BookshelfBookController.updateReadingProgress tests', () => {
     const {controller, mockRequest, mockResponse} = createBookshelfBookControllerSetup();

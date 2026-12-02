@@ -1,10 +1,10 @@
 import {Request, Response} from 'express';
-import {CustomError} from '@domain/errors/custom.error';
 import {
     CreateReadingChallengeDto,
     ReadingChallengeYearDto,
     UpdateReadingChallengeDto,
 } from '@domain/dtos';
+import {CustomError} from '@domain/errors/custom.error';
 import {ReadingChallengeRepository} from '@domain/repositories/readingChallenge.repository';
 import {ReadingSessionRepository} from '@domain/repositories/readingSession.repository';
 import {

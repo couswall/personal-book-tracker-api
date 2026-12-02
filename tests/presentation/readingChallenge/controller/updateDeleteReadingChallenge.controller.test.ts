@@ -1,14 +1,14 @@
+import {prisma} from '@tests/setup';
 import {Request, Response} from 'express';
 import {Prisma} from '@/generated/prisma';
-import {prisma} from '@tests/setup';
+import {READING_CHALLENGE_DTO_ERRORS} from '@domain/constants/readingChallenge.constants';
+import {ERROR_MESSAGES} from '@infrastructure/constants';
+import {readingChallengeObject} from '@tests/fixtures';
 import {
     AUTH_USER_ID,
     CURRENT_YEAR,
     createReadingChallengeControllerSetup,
 } from '@tests/presentation/readingChallenge/controller/setup';
-import {readingChallengeObject} from '@tests/fixtures';
-import {ERROR_MESSAGES} from '@infrastructure/constants';
-import {READING_CHALLENGE_DTO_ERRORS} from '@domain/constants/readingChallenge.constants';
 
 const recordNotFound = () =>
     new Prisma.PrismaClientKnownRequestError('Record not found', {

@@ -1,10 +1,10 @@
 import request from 'supertest';
-import {prisma} from '@data/postgres';
-import {testServer} from '@tests/test-server';
 import {BCryptAdapter} from '@config/bcrypt.adapter';
-import {setupAuthRoutes} from '@tests/presentation/auth/routes/setup';
-import {createUserDtoObj, loginUserDtoObj} from '@tests/fixtures';
 import {ERROR_MESSAGES} from '@infrastructure/constants';
+import {prisma} from '@data/postgres';
+import {createUserDtoObj, loginUserDtoObj} from '@tests/fixtures';
+import {setupAuthRoutes} from '@tests/presentation/auth/routes/setup';
+import {testServer} from '@tests/test-server';
 
 describe('/api/auth/refresh endpoint', () => {
     setupAuthRoutes();

@@ -1,9 +1,9 @@
 import {prisma} from '@tests/setup';
 import {Prisma} from '@/generated/prisma';
-import {CustomError} from '@domain/errors/custom.error';
 import {ReadingChallengeEntity} from '@domain/entities';
-import {ReadingChallengeDatasourceImpl} from '@infrastructure/datasources/readingChallenge.datasource.impl';
+import {CustomError} from '@domain/errors/custom.error';
 import {ERROR_MESSAGES} from '@infrastructure/constants';
+import {ReadingChallengeDatasourceImpl} from '@infrastructure/datasources/readingChallenge.datasource.impl';
 import {
     readingChallengeData,
     readingChallengeKey,

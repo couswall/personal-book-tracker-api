@@ -1,10 +1,10 @@
 import request from 'supertest';
-import {prisma} from '@data/postgres';
-import {testServer} from '@tests/test-server';
-import {setupAuthRoutes} from '@tests/presentation/auth/routes/setup';
-import {createUserDtoObj} from '@tests/fixtures';
-import {ERROR_MESSAGES} from '@infrastructure/constants';
 import {DTOS_ERRORS} from '@domain/constants/user.constants';
+import {ERROR_MESSAGES} from '@infrastructure/constants';
+import {prisma} from '@data/postgres';
+import {createUserDtoObj} from '@tests/fixtures';
+import {setupAuthRoutes} from '@tests/presentation/auth/routes/setup';
+import {testServer} from '@tests/test-server';
 
 describe('/api/auth/register endpoint', () => {
     setupAuthRoutes();

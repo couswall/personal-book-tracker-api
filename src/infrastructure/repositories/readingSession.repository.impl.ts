@@ -1,4 +1,3 @@
-import {ReadingSessionRepository} from '@domain/repositories/readingSession.repository';
 import {ReadingSessionDatasource} from '@domain/datasources/readingSession.datasource';
 import {ReadingSessionEntity} from '@domain/entities';
 import {
@@ -7,6 +6,7 @@ import {
     IFinishedReading,
     IFinishSessionDates,
 } from '@domain/interfaces/readingSession.interfaces';
+import {ReadingSessionRepository} from '@domain/repositories/readingSession.repository';
 
 export class ReadingSessionRepositoryImpl implements ReadingSessionRepository {
     constructor(private readonly datasource: ReadingSessionDatasource) {}

@@ -1,7 +1,7 @@
-import {RemoveFromBookshelfDto} from '@domain/dtos';
-import {removeFromBookshelfDtoObject} from '@tests/fixtures';
 import {INVALID_OBJECT_ERROR} from '@domain/constants/bookshelfBook.constants';
+import {RemoveFromBookshelfDto} from '@domain/dtos';
 import {IRemoveFromBookshelfDto} from '@domain/interfaces/bookshelfBook.interfaces';
+import {removeFromBookshelfDtoObject} from '@tests/fixtures';
 
 describe('RemoveFromBookshelfDto.create() tests', () => {
     test('should return a RemoveFromBookshelfDto from a valid object', () => {

@@ -1,11 +1,11 @@
 import {ReadingSessionDatasource} from '@domain/datasources/readingSession.datasource';
+import {ReadingSessionEntity} from '@domain/entities';
 import {
     ICreateReadingSession,
     IDateRange,
     IFinishedReading,
     IFinishSessionDates,
 } from '@domain/interfaces/readingSession.interfaces';
-import {ReadingSessionEntity} from '@domain/entities';
 import {
     createReadingSessionObject,
     finishedReadingObject,

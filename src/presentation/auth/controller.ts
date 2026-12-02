@@ -1,9 +1,9 @@
 import {Request, Response} from 'express';
 import {CreateUserDto, LoginUserDto} from '@domain/dtos';
+import {CustomError} from '@domain/errors/custom.error';
 import {UserRepository} from '@domain/repositories/user.repository';
 import {CreateUser, LoginUser, RefreshToken} from '@domain/use-cases';
 import {AuthResponse} from '@domain/use-cases/interfaces/user.interfaces';
-import {CustomError} from '@domain/errors/custom.error';
 import {ERROR_MESSAGES} from '@infrastructure/constants';
 import {
     REFRESH_COOKIE_NAME,

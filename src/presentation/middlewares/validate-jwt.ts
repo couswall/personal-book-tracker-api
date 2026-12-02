@@ -1,8 +1,8 @@
 import {NextFunction, Request, Response} from 'express';
-import {prisma} from '@data/postgres';
 import {JwtAdapter} from '@config/jwt.adapter';
 import {CustomError} from '@domain/errors/custom.error';
 import {ERROR_MESSAGES} from '@infrastructure/constants';
+import {prisma} from '@data/postgres';
 
 export const validateJWT = async (req: Request, res: Response, next: NextFunction) => {
     const authHeader: string | undefined = req.header('Authorization');

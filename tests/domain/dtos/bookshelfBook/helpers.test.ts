@@ -1,5 +1,5 @@
-import {parseFinishedAt} from '@domain/dtos/bookshelfBook/helpers';
 import {BOOKSHELF_BOOK_DTO_ERRORS} from '@domain/constants/bookshelfBook.constants';
+import {parseFinishedAt} from '@domain/dtos/bookshelfBook/helpers';
 
 describe('bookshelfBook dto helpers', () => {
     describe('parseFinishedAt()', () => {

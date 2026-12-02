@@ -1,8 +1,8 @@
 import {BookDatasource} from '@domain/datasources/book.datasource';
 import {CreateBookDto, GetBookByIdDto, SearchBookDto} from '@domain/dtos';
 import {BookEntity} from '@domain/entities/book.entity';
-import {bookEntity, bookObj, createBookDtoObj, searchingResponse} from '@tests/fixtures';
 import {ISearchBookResponse} from '@domain/interfaces/book.interfaces';
+import {bookEntity, bookObj, createBookDtoObj, searchingResponse} from '@tests/fixtures';
 
 describe('book.datasource tests', () => {
     class MockBookDatasource implements BookDatasource {

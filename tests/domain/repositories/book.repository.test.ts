@@ -1,8 +1,8 @@
-import {BookRepository} from '@domain/repositories/book.repository';
 import {CreateBookDto, GetBookByIdDto, SearchBookDto} from '@domain/dtos';
 import {BookEntity} from '@domain/entities/book.entity';
-import {bookEntity, bookObj, createBookDtoObj, searchingResponse} from '@tests/fixtures';
 import {ISearchBookResponse} from '@domain/interfaces/book.interfaces';
+import {BookRepository} from '@domain/repositories/book.repository';
+import {bookEntity, bookObj, createBookDtoObj, searchingResponse} from '@tests/fixtures';
 
 describe('book.repository tests', () => {
     class MockBookRepository implements BookRepository {

@@ -1,10 +1,10 @@
-import {ICreateUserEntity} from '@domain/interfaces/user.interfaces';
 import {
     NoteEntity,
     ReadingChallengeEntity,
     ReadingSessionEntity,
     ReviewEntity,
 } from '@domain/entities/index';
+import {ICreateUserEntity} from '@domain/interfaces/user.interfaces';
 
 export class UserEntity {
     constructor(

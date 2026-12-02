@@ -1,10 +1,10 @@
-import express, {Router} from 'express';
-import cors, {CorsOptions} from 'cors';
 import {Server as HttpServer} from 'http';
-import swaggerUi from 'swagger-ui-express';
 import cookieParser from 'cookie-parser';
-import {swaggerSpec} from '@config/swagger';
+import cors, {CorsOptions} from 'cors';
+import express, {Router} from 'express';
+import swaggerUi from 'swagger-ui-express';
 import {logger} from '@config/index';
+import {swaggerSpec} from '@config/swagger';
 import {requestLogger} from '@presentation/middlewares/request-logger';
 
 interface ServerOptions {

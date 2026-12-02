@@ -1,6 +1,6 @@
-import {isValidRequiredNumber, isValidString} from '@domain/dtos/book/helpers';
 import {BOOK_DTO_ERRORS} from '@domain/constants/book.constants';
 import {INVALID_OBJECT_ERROR} from '@domain/constants/bookshelfBook.constants';
+import {isValidRequiredNumber, isValidString} from '@domain/dtos/book/helpers';
 import {ISearchBookDto, PrintTypeEnum} from '@domain/interfaces/book.interfaces';
 
 export class SearchBookDto {

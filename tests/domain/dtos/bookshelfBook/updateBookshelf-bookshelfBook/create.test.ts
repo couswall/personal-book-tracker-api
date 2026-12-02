@@ -1,7 +1,7 @@
-import {UpdateBookshelfDto} from '@domain/dtos';
-import {updateBookshelfDtoObject} from '@tests/fixtures';
 import {INVALID_OBJECT_ERROR} from '@domain/constants/bookshelfBook.constants';
+import {UpdateBookshelfDto} from '@domain/dtos';
 import {IUpdateBookshelfDto} from '@domain/interfaces/bookshelfBook.interfaces';
+import {updateBookshelfDtoObject} from '@tests/fixtures';
 
 describe('UpdateBookshelfDto.create() tests', () => {
     test('should return an UpdateBookshelfDto from a valid object', () => {

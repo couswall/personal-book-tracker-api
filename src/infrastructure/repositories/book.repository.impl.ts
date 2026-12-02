@@ -1,8 +1,8 @@
-import {BookEntity} from '@/src/domain/entities/book.entity';
 import {BookDatasource} from '@domain/datasources/book.datasource';
-import {BookRepository} from '@domain/repositories/book.repository';
 import {CreateBookDto, GetBookByIdDto, SearchBookDto} from '@domain/dtos/index';
+import {BookEntity} from '@domain/entities/book.entity';
 import {ISearchBookResponse} from '@domain/interfaces/book.interfaces';
+import {BookRepository} from '@domain/repositories/book.repository';
 
 export class BookRepositoryImpl implements BookRepository {
     constructor(private readonly datasource: BookDatasource) {}

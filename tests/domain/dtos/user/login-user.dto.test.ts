@@ -1,5 +1,5 @@
-import {LoginUserDto} from '@domain/dtos';
 import {DTOS_ERRORS} from '@domain/constants/user.constants';
+import {LoginUserDto} from '@domain/dtos';
 import {ILoginUserDto} from '@domain/interfaces/user.interfaces';
 import {loginUserDtoObj} from '@tests/fixtures';
 

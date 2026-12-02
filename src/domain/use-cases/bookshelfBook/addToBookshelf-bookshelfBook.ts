@@ -1,18 +1,18 @@
 import {BookshelfType} from '@/generated/prisma';
-import {BookshelfBookRepository} from '@domain/repositories/bookshelfBook.repository';
-import {BookRepository} from '@domain/repositories/book.repository';
-import {BookshelfRepository} from '@domain/repositories/bookshelf.repository';
-import {ReadingSessionRepository} from '@domain/repositories/readingSession.repository';
 import {AddToBookshelfDto} from '@domain/dtos';
 import {BookshelfBookEntity} from '@domain/entities';
-import {AddToBookshelfUseCase} from '@domain/use-cases/interfaces/bookshelfBook.interfaces';
-import {getOwnedBookshelf} from '@domain/use-cases/bookshelfBook/ownership.helpers';
 import {CustomError} from '@domain/errors/custom.error';
-import {ERROR_MESSAGES} from '@infrastructure/constants';
+import {BookRepository} from '@domain/repositories/book.repository';
+import {BookshelfRepository} from '@domain/repositories/bookshelf.repository';
+import {BookshelfBookRepository} from '@domain/repositories/bookshelfBook.repository';
+import {ReadingSessionRepository} from '@domain/repositories/readingSession.repository';
+import {getOwnedBookshelf} from '@domain/use-cases/bookshelfBook/ownership.helpers';
 import {
     finishReadingSession,
     startReadingSession,
 } from '@domain/use-cases/bookshelfBook/readingSession.helpers';
+import {AddToBookshelfUseCase} from '@domain/use-cases/interfaces/bookshelfBook.interfaces';
+import {ERROR_MESSAGES} from '@infrastructure/constants';
 
 export class AddToBookshelf implements AddToBookshelfUseCase {
     constructor(

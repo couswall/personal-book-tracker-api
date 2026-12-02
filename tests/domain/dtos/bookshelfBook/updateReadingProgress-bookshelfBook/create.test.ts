@@ -1,7 +1,7 @@
-import {UpdateReadingProgressDto} from '@domain/dtos';
-import {updateReadingProgressDtoObject} from '@tests/fixtures';
 import {INVALID_OBJECT_ERROR} from '@domain/constants/bookshelfBook.constants';
+import {UpdateReadingProgressDto} from '@domain/dtos';
 import {IUpdateReadingProgressDto} from '@domain/interfaces/bookshelfBook.interfaces';
+import {updateReadingProgressDtoObject} from '@tests/fixtures';
 
 describe('UpdateReadingProgressDto.create() tests', () => {
     test('should return an UpdateReadingProgressDto from a valid object', () => {

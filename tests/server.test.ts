@@ -1,6 +1,6 @@
 import {envs} from '@config/envs';
-import {Server} from '@presentation/server';
 import {AppRoutes} from '@presentation/routes';
+import {Server} from '@presentation/server';
 
 describe('server.ts tests', () => {
     const options = {

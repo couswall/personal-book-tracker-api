@@ -1,11 +1,11 @@
 import {prisma} from '@tests/setup';
 import {BookshelfType, Prisma} from '@/generated/prisma';
-import {CustomError} from '@domain/errors/custom.error';
 import {AddToBookshelfDto} from '@domain/dtos';
-import {BookshelfBookDatasourceImpl} from '@infrastructure/datasources/bookshelfBook/bookshelfBook.datasource.impl';
 import {BookshelfBookEntity} from '@domain/entities';
-import {addToBookshelfDtoObject, bookshelfBookPrisma} from '@tests/fixtures';
+import {CustomError} from '@domain/errors/custom.error';
 import {ERROR_MESSAGES} from '@infrastructure/constants';
+import {BookshelfBookDatasourceImpl} from '@infrastructure/datasources/bookshelfBook/bookshelfBook.datasource.impl';
+import {addToBookshelfDtoObject, bookshelfBookPrisma} from '@tests/fixtures';
 
 describe('BookshelfBookDatasourceImpl.addToBookshelf tests', () => {
     const datasourceImpl = new BookshelfBookDatasourceImpl();

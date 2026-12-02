@@ -1,10 +1,10 @@
 import {AxiosError, InternalAxiosRequestConfig} from 'axios';
-import {createBookDatasource} from '@tests/infrastructure/datasources/book.datasource.impl/setup';
 import {GetBookByIdDto} from '@domain/dtos';
-import {searchAPIResponseObj} from '@tests/fixtures';
 import {BookEntity} from '@domain/entities/book.entity';
 import {CustomError} from '@domain/errors/custom.error';
 import {ERROR_MESSAGES} from '@infrastructure/constants';
+import {searchAPIResponseObj} from '@tests/fixtures';
+import {createBookDatasource} from '@tests/infrastructure/datasources/book.datasource.impl/setup';
 
 const emptyAxiosConfig = Object.create(null) as InternalAxiosRequestConfig;
 

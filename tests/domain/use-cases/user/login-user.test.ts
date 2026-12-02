@@ -1,9 +1,9 @@
 import {JwtAdapter} from '@config/jwt.adapter';
 import {LoginUserDto} from '@domain/dtos';
-import {UserRepository} from '@domain/repositories/user.repository';
-import {LoginUser} from '@domain/use-cases';
 import {UserEntity} from '@domain/entities/user.entity';
 import {CustomError} from '@domain/errors/custom.error';
+import {UserRepository} from '@domain/repositories/user.repository';
+import {LoginUser} from '@domain/use-cases';
 import {ERROR_MESSAGES} from '@infrastructure/constants';
 import {loginUserDtoObj, userEntity} from '@tests/fixtures';
 

@@ -1,8 +1,8 @@
-import {Request, Response} from 'express';
 import {createMockRequest, createMockResponse} from '@tests/setup';
-import {AuthController} from '@presentation/auth/controller';
+import {Request, Response} from 'express';
 import {UserDatasourceImpl} from '@infrastructure/datasources/user.datasource.impl';
 import {UserRepositoryImpl} from '@infrastructure/repositories/user.repository.impl';
+import {AuthController} from '@presentation/auth/controller';
 
 export interface IAuthControllerSetup {
     authController: AuthController;

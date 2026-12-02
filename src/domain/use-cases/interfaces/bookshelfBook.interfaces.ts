@@ -1,10 +1,10 @@
-import {BookshelfBookEntity} from '@domain/entities';
 import {
     AddToBookshelfDto,
     UpdateBookshelfDto,
     RemoveFromBookshelfDto,
     UpdateReadingProgressDto,
 } from '@domain/dtos';
+import {BookshelfBookEntity} from '@domain/entities';
 
 export interface AddToBookshelfUseCase {
     execute(

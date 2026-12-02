@@ -1,9 +1,9 @@
-import {Request, Response} from 'express';
 import {prisma} from '@tests/setup';
 import {AxiosError, AxiosHeaders, InternalAxiosRequestConfig} from 'axios';
-import {createBookControllerSetup} from '@tests/presentation/book/controller/setup';
-import {mockBookPrisma, searchAPIResponseObj} from '@tests/fixtures';
+import {Request, Response} from 'express';
 import {ERROR_MESSAGES} from '@infrastructure/constants';
+import {mockBookPrisma, searchAPIResponseObj} from '@tests/fixtures';
+import {createBookControllerSetup} from '@tests/presentation/book/controller/setup';
 
 describe('BookController.getBookById tests', () => {
     const {bookController, mockHttpAdapter, mockRequest, mockResponse} =

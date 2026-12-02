@@ -1,11 +1,11 @@
 import {BookshelfBookDatasource} from '@domain/datasources/bookshelfbook.datasource';
-import {BookshelfBookEntity} from '@domain/entities';
 import {
     AddToBookshelfDto,
     UpdateBookshelfDto,
     RemoveFromBookshelfDto,
     UpdateReadingProgressDto,
 } from '@domain/dtos';
+import {BookshelfBookEntity} from '@domain/entities';
 import {bookshelfBookEntity} from '@tests/fixtures';
 
 describe('bookshelfbook.datasource tests', () => {

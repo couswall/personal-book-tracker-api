@@ -1,5 +1,5 @@
-import {RemoveFromBookshelfDto} from '@domain/dtos';
 import {BookshelfType} from '@/generated/prisma';
+import {RemoveFromBookshelfDto} from '@domain/dtos';
 import {BookshelfBookEntity, BookshelfEntity} from '@domain/entities';
 import {CustomError} from '@domain/errors/custom.error';
 import {RemoveFromBookshelf} from '@domain/use-cases';

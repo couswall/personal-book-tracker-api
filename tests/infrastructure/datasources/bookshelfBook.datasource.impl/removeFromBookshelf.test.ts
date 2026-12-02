@@ -1,10 +1,10 @@
 import {prisma} from '@tests/setup';
 import {RemoveFromBookshelfDto} from '@domain/dtos';
-import {BookshelfBookDatasourceImpl} from '@infrastructure/datasources/bookshelfBook/bookshelfBook.datasource.impl';
 import {BookshelfBookEntity} from '@domain/entities';
-import {bookshelfBookPrisma, removeFromBookshelfDtoObject} from '@tests/fixtures';
 import {CustomError} from '@domain/errors/custom.error';
 import {ERROR_MESSAGES} from '@infrastructure/constants';
+import {BookshelfBookDatasourceImpl} from '@infrastructure/datasources/bookshelfBook/bookshelfBook.datasource.impl';
+import {bookshelfBookPrisma, removeFromBookshelfDtoObject} from '@tests/fixtures';
 
 describe('BookshelfBookDatasourceImpl.removeFromBookshelf tests', () => {
     const datasourceImpl = new BookshelfBookDatasourceImpl();

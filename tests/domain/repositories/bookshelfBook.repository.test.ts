@@ -1,4 +1,3 @@
-import {BookshelfBookRepository} from '@domain/repositories/bookshelfBook.repository';
 import {
     AddToBookshelfDto,
     UpdateBookshelfDto,
@@ -6,6 +5,7 @@ import {
     UpdateReadingProgressDto,
 } from '@domain/dtos';
 import {BookshelfBookEntity} from '@domain/entities';
+import {BookshelfBookRepository} from '@domain/repositories/bookshelfBook.repository';
 import {bookshelfBookEntity} from '@tests/fixtures';
 
 describe('bookshelfBook.repository tests', () => {

@@ -1,10 +1,10 @@
+import {INVALID_OBJECT_ERROR} from '@domain/constants/bookshelfBook.constants';
+import {READING_CHALLENGE_DTO_ERRORS} from '@domain/constants/readingChallenge.constants';
 import {
     CreateReadingChallengeDto,
     ReadingChallengeYearDto,
     UpdateReadingChallengeDto,
 } from '@domain/dtos';
-import {INVALID_OBJECT_ERROR} from '@domain/constants/bookshelfBook.constants';
-import {READING_CHALLENGE_DTO_ERRORS} from '@domain/constants/readingChallenge.constants';
 
 describe('readingChallenge DTOs', () => {
     const {YEAR, GOAL} = READING_CHALLENGE_DTO_ERRORS;

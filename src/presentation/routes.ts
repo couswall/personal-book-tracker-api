@@ -3,8 +3,8 @@ import {AuthRoutes} from '@presentation/auth/routes';
 import {BookRoutes} from '@presentation/book/routes';
 import {BookshelfRoutes} from '@presentation/bookshelf/routes';
 import {BookshelfBookRoutes} from '@presentation/bookshelfBook/routes';
-import {ReadingChallengeRoutes} from '@presentation/readingChallenge/routes';
 import {DashboardRoutes} from '@presentation/dashboard/routes';
+import {ReadingChallengeRoutes} from '@presentation/readingChallenge/routes';
 
 export class AppRoutes {
     static get routes(): Router {

@@ -1,13 +1,13 @@
-import {prisma} from '@data/postgres';
-import {CustomError} from '@domain/errors/custom.error';
-import {ReadingChallengeEntity} from '@domain/entities';
 import {ReadingChallengeDatasource} from '@domain/datasources/readingChallenge.datasource';
+import {ReadingChallengeEntity} from '@domain/entities';
+import {CustomError} from '@domain/errors/custom.error';
 import {
     IReadingChallengeData,
     IReadingChallengeKey,
 } from '@domain/interfaces/readingChallenge.interfaces';
 import {ERROR_MESSAGES} from '@infrastructure/constants';
 import {isPrismaError} from '@infrastructure/helpers/prisma.helpers';
+import {prisma} from '@data/postgres';
 
 const {ALREADY_EXISTS, NOT_FOUND} = ERROR_MESSAGES.READING_CHALLENGE;
 

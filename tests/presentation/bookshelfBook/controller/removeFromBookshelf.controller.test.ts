@@ -1,12 +1,12 @@
-import {Request, Response} from 'express';
 import {prisma} from '@tests/setup';
-import {createBookshelfBookControllerSetup} from '@tests/presentation/bookshelfBook/controller/setup';
+import {Request, Response} from 'express';
+import {ERROR_MESSAGES} from '@infrastructure/constants';
 import {
     bookshelfBookPrisma,
     bookshelfPrisma,
     removeFromBookshelfDtoObject,
 } from '@tests/fixtures';
-import {ERROR_MESSAGES} from '@infrastructure/constants';
+import {createBookshelfBookControllerSetup} from '@tests/presentation/bookshelfBook/controller/setup';
 
 describe('BookshelfBookController.removeFromBookshelf tests', () => {
     const {controller, mockRequest, mockResponse} = createBookshelfBookControllerSetup();

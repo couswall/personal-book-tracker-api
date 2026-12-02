@@ -1,5 +1,5 @@
-import {UserEntity} from '@domain/entities/user.entity';
 import {CreateUserDto, LoginUserDto} from '@domain/dtos';
+import {UserEntity} from '@domain/entities/user.entity';
 
 export interface AuthTokens {
     accessToken: string;

@@ -1,7 +1,7 @@
-import {prisma} from '@data/postgres';
 import {BookshelfEntity} from '@domain/entities';
-import {BookshelfDatasourceImpl} from '@infrastructure/datasources/bookshelf.datasource.impl';
 import {ERROR_MESSAGES} from '@infrastructure/constants';
+import {BookshelfDatasourceImpl} from '@infrastructure/datasources/bookshelf.datasource.impl';
+import {prisma} from '@data/postgres';
 import {readBookshelfPrisma} from '@tests/fixtures';
 
 jest.mock('@data/postgres', () => ({

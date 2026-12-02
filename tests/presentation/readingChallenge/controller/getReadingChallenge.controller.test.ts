@@ -1,12 +1,12 @@
-import {Request, Response} from 'express';
 import {prisma} from '@tests/setup';
+import {Request, Response} from 'express';
+import {READING_CHALLENGE_DTO_ERRORS} from '@domain/constants/readingChallenge.constants';
+import {finishedReadingObject, readingChallengeObject} from '@tests/fixtures';
 import {
     AUTH_USER_ID,
     CURRENT_YEAR,
     createReadingChallengeControllerSetup,
 } from '@tests/presentation/readingChallenge/controller/setup';
-import {finishedReadingObject, readingChallengeObject} from '@tests/fixtures';
-import {READING_CHALLENGE_DTO_ERRORS} from '@domain/constants/readingChallenge.constants';
 
 describe('ReadingChallengeController GET tests', () => {
     const {controller, mockRequest, mockResponse} =

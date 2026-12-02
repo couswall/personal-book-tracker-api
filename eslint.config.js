@@ -3,6 +3,7 @@ import tseslint from 'typescript-eslint';
 import jest from 'eslint-plugin-jest';
 import promise from 'eslint-plugin-promise';
 import prettier from 'eslint-plugin-prettier';
+import importPlugin from 'eslint-plugin-import';
 
 export default [
     {
@@ -18,6 +19,7 @@ export default [
         plugins: {
             promise,
             prettier,
+            import: importPlugin,
         },
         languageOptions: {
             ecmaVersion: 'latest',
@@ -60,6 +62,47 @@ export default [
             'promise/no-return-wrap': 'error',
             'promise/param-names': 'error',
             'promise/no-new-statics': 'error',
+
+            // Imports: node built-ins → npm packages → our aliases (by layer) → relative
+            'import/order': [
+                'error',
+                {
+                    groups: [
+                        'builtin',
+                        'external',
+                        'internal',
+                        ['parent', 'sibling', 'index'],
+                    ],
+                    pathGroups: [
+                        // Test mocks call jest.mock() when loaded, so they must come first
+                        {
+                            pattern: '@tests/setup{,/**}',
+                            group: 'builtin',
+                            position: 'before',
+                        },
+                        // @/generated/prisma (generated client) behaves like a package
+                        {pattern: '@/**', group: 'internal', position: 'before'},
+                        {pattern: '@config/**', group: 'internal', position: 'before'},
+                        {pattern: '@domain/**', group: 'internal'},
+                        {pattern: '@infrastructure/**', group: 'internal'},
+                        {
+                            pattern: '@presentation/**',
+                            group: 'internal',
+                            position: 'after',
+                        },
+                        {
+                            pattern: '@{src,data,tests}/**',
+                            group: 'internal',
+                            position: 'after',
+                        },
+                    ],
+                    // Our aliases look like scoped npm packages (@config/x), so pathGroups
+                    // must be allowed to override the 'external' classification
+                    pathGroupsExcludedImportTypes: ['builtin'],
+                    'newlines-between': 'never',
+                    alphabetize: {order: 'asc', caseInsensitive: true},
+                },
+            ],
 
             // Clean code
             'max-lines': ['error', {max: 200, skipBlankLines: true, skipComments: true}],

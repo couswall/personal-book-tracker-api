@@ -1,3 +1,4 @@
+import {userEntity} from 'tests/fixtures/user.fixtures';
 import {BookshelfType} from '@/generated/prisma';
 import {BookshelfEntity} from '@domain/entities';
 import {
@@ -6,7 +7,6 @@ import {
     IBookshelvesStatus,
     IShelfBook,
 } from '@domain/interfaces/bookshelf.interfaces';
-import {userEntity} from 'tests/fixtures/user.fixtures';
 
 export const bookshelfObj = {
     id: 1,

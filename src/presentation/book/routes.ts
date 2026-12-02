@@ -1,8 +1,8 @@
 import {Router} from 'express';
 import {AxiosAdapter} from '@config/index';
-import {BookController} from '@presentation/book/controller';
-import {BookDatasourceImpl} from '@/src/infrastructure/datasources/book/book.datasource.impl';
+import {BookDatasourceImpl} from '@infrastructure/datasources/book/book.datasource.impl';
 import {BookRepositoryImpl} from '@infrastructure/repositories/book.repository.impl';
+import {BookController} from '@presentation/book/controller';
 import {validateJWT} from '@presentation/middlewares/validate-jwt';
 
 export class BookRoutes {

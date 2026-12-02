@@ -1,13 +1,13 @@
-import {Request, Response} from 'express';
 import {prisma} from '@tests/setup';
-import {createBookshelfBookControllerSetup} from '@tests/presentation/bookshelfBook/controller/setup';
+import {Request, Response} from 'express';
+import {INVALID_OBJECT_ERROR} from '@domain/constants/bookshelfBook.constants';
+import {ERROR_MESSAGES} from '@infrastructure/constants';
 import {
     bookshelfBookPrisma,
     bookshelfPrisma,
     updateBookshelfDtoObject,
 } from '@tests/fixtures';
-import {ERROR_MESSAGES} from '@infrastructure/constants';
-import {INVALID_OBJECT_ERROR} from '@domain/constants/bookshelfBook.constants';
+import {createBookshelfBookControllerSetup} from '@tests/presentation/bookshelfBook/controller/setup';
 
 describe('BookshelfBookController.updateBookshelf tests', () => {
     const {controller, mockRequest, mockResponse} = createBookshelfBookControllerSetup();

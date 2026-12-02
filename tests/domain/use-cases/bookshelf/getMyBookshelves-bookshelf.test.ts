@@ -1,10 +1,10 @@
-import {UserRepository} from '@domain/repositories/user.repository';
-import {BookshelfRepository} from '@domain/repositories/bookshelf.repository';
-import {GetMyBookShelves} from '@domain/use-cases';
 import {BookshelfEntity} from '@domain/entities';
 import {CustomError} from '@domain/errors/custom.error';
-import {bookshelfEntity, userEntity, userObj} from '@tests/fixtures';
+import {BookshelfRepository} from '@domain/repositories/bookshelf.repository';
+import {UserRepository} from '@domain/repositories/user.repository';
+import {GetMyBookShelves} from '@domain/use-cases';
 import {ERROR_MESSAGES} from '@infrastructure/constants';
+import {bookshelfEntity, userEntity, userObj} from '@tests/fixtures';
 
 describe('getMyBookshelves-bookshelf use case tests', () => {
     const mockBookshelfRepository: jest.Mocked<BookshelfRepository> = {

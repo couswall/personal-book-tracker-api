@@ -1,9 +1,9 @@
-import {isValidRequiredNumber} from '@domain/dtos/book/helpers';
 import {
     READING_CHALLENGE_DTO_ERRORS,
     READING_CHALLENGE_GOAL,
     READING_CHALLENGE_YEAR,
 } from '@domain/constants/readingChallenge.constants';
+import {isValidRequiredNumber} from '@domain/dtos/book/helpers';
 
 const {YEAR, GOAL} = READING_CHALLENGE_DTO_ERRORS;
 

@@ -1,11 +1,11 @@
-import {Request, Response} from 'express';
-import {readingChallengeObject} from '@tests/fixtures';
 import {createMockRequest, createMockResponse} from '@tests/setup';
+import {Request, Response} from 'express';
 import {ReadingChallengeDatasourceImpl} from '@infrastructure/datasources/readingChallenge.datasource.impl';
-import {ReadingChallengeRepositoryImpl} from '@infrastructure/repositories/readingChallenge.repository.impl';
 import {ReadingSessionDatasourceImpl} from '@infrastructure/datasources/readingSession.datasource.impl';
+import {ReadingChallengeRepositoryImpl} from '@infrastructure/repositories/readingChallenge.repository.impl';
 import {ReadingSessionRepositoryImpl} from '@infrastructure/repositories/readingSession.repository.impl';
 import {ReadingChallengeController} from '@presentation/readingChallenge/controller';
+import {readingChallengeObject} from '@tests/fixtures';
 
 export const AUTH_USER_ID = readingChallengeObject.userId;
 export const CURRENT_YEAR = new Date().getUTCFullYear();

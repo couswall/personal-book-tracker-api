@@ -1,11 +1,11 @@
 import {authPaths} from '@config/swagger/auth.swagger';
 import {bookPaths} from '@config/swagger/book.swagger';
 import {bookshelfPaths} from '@config/swagger/bookshelf.swagger';
-import {bookshelfBookPaths} from '@config/swagger/bookshelfBook/bookshelfBook.swagger';
 import {bookshelfBookReadingProgressPaths} from '@config/swagger/bookshelfBook/bookshelfBook.readingProgress.swagger';
-import {swaggerSchemas} from '@config/swagger/schemas.swagger';
-import {readingChallengePaths} from '@config/swagger/readingChallenge.swagger';
+import {bookshelfBookPaths} from '@config/swagger/bookshelfBook/bookshelfBook.swagger';
 import {dashboardPaths, dashboardSchemas} from '@config/swagger/dashboard.swagger';
+import {readingChallengePaths} from '@config/swagger/readingChallenge.swagger';
+import {swaggerSchemas} from '@config/swagger/schemas.swagger';
 
 export const swaggerSpec = {
     openapi: '3.0.0',

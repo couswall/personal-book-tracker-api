@@ -1,10 +1,10 @@
-import {BookshelfBookRepository} from '@domain/repositories/bookshelfBook.repository';
-import {BookshelfRepository} from '@domain/repositories/bookshelf.repository';
-import {ReadingSessionRepository} from '@domain/repositories/readingSession.repository';
 import {RemoveFromBookshelfDto} from '@domain/dtos';
 import {BookshelfBookEntity} from '@domain/entities';
-import {RemoveFromBookshelfUseCase} from '@domain/use-cases/interfaces/bookshelfBook.interfaces';
+import {BookshelfRepository} from '@domain/repositories/bookshelf.repository';
+import {BookshelfBookRepository} from '@domain/repositories/bookshelfBook.repository';
+import {ReadingSessionRepository} from '@domain/repositories/readingSession.repository';
 import {getOwnedBookshelfBook} from '@domain/use-cases/bookshelfBook/ownership.helpers';
+import {RemoveFromBookshelfUseCase} from '@domain/use-cases/interfaces/bookshelfBook.interfaces';
 
 export class RemoveFromBookshelf implements RemoveFromBookshelfUseCase {
     constructor(

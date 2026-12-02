@@ -1,8 +1,8 @@
-import {SearchBookDto} from '@domain/dtos';
-import {searchBookDtoObj} from '@tests/fixtures';
-import {INVALID_OBJECT_ERROR} from '@domain/constants/bookshelfBook.constants';
-import {ISearchBookDto, PrintTypeEnum} from '@domain/interfaces/book.interfaces';
 import {BOOK_DTO_ERRORS} from '@domain/constants/book.constants';
+import {INVALID_OBJECT_ERROR} from '@domain/constants/bookshelfBook.constants';
+import {SearchBookDto} from '@domain/dtos';
+import {ISearchBookDto, PrintTypeEnum} from '@domain/interfaces/book.interfaces';
+import {searchBookDtoObj} from '@tests/fixtures';
 
 describe('search-book.dto tests', () => {
     test('should create a SearchBookDto instance from a valid object', () => {

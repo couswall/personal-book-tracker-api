@@ -1,10 +1,10 @@
-import {Request, Response} from 'express';
 import {createMockRequest, createMockResponse} from '@tests/setup';
-import {BookController} from '@presentation/book/controller';
 import {getMockHttpAdapter} from '@tests/setup/httpAdapter.mock';
-import {BookDatasourceImpl} from '@/src/infrastructure/datasources/book/book.datasource.impl';
-import {BookRepositoryImpl} from '@infrastructure/repositories/book.repository.impl';
+import {Request, Response} from 'express';
 import {HttpClient} from '@config/interfaces';
+import {BookDatasourceImpl} from '@infrastructure/datasources/book/book.datasource.impl';
+import {BookRepositoryImpl} from '@infrastructure/repositories/book.repository.impl';
+import {BookController} from '@presentation/book/controller';
 
 export interface IBookControllerSetup {
     bookController: BookController;

@@ -1,11 +1,11 @@
-import {BCryptAdapter} from '@src/config';
-import {UserRepository} from '@domain/repositories/user.repository';
 import {CreateUserDto} from '@domain/dtos';
+import {UserRepository} from '@domain/repositories/user.repository';
 import {
     AuthResponse,
     CreateUserUseCase,
 } from '@domain/use-cases/interfaces/user.interfaces';
 import {generateAuthTokens} from '@domain/use-cases/user/auth-tokens.helpers';
+import {BCryptAdapter} from '@src/config';
 
 export class CreateUser implements CreateUserUseCase {
     constructor(private readonly repository: UserRepository) {}

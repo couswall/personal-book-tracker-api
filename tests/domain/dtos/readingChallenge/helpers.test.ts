@@ -1,9 +1,9 @@
+import {READING_CHALLENGE_DTO_ERRORS} from '@domain/constants/readingChallenge.constants';
 import {
     parseEditableYear,
     parseGoal,
     parseYear,
 } from '@domain/dtos/readingChallenge/helpers';
-import {READING_CHALLENGE_DTO_ERRORS} from '@domain/constants/readingChallenge.constants';
 
 describe('readingChallenge dto helpers', () => {
     const {YEAR, GOAL} = READING_CHALLENGE_DTO_ERRORS;

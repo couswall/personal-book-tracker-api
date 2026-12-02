@@ -1,9 +1,9 @@
-import {ReadingChallengeRepository} from '@domain/repositories/readingChallenge.repository';
 import {ReadingChallengeEntity} from '@domain/entities';
 import {
     IReadingChallengeData,
     IReadingChallengeKey,
 } from '@domain/interfaces/readingChallenge.interfaces';
+import {ReadingChallengeRepository} from '@domain/repositories/readingChallenge.repository';
 import {
     readingChallengeData,
     readingChallengeEntity,

@@ -1,8 +1,8 @@
-import {ERROR_MESSAGES} from '@infrastructure/constants';
 import {UpdateBookshelfDto} from '@domain/dtos';
 import {BookshelfBookEntity} from '@domain/entities';
 import {CustomError} from '@domain/errors/custom.error';
 import {UpdateBookshelf} from '@domain/use-cases/bookshelfBook/updateBookshelf-bookshelfBook';
+import {ERROR_MESSAGES} from '@infrastructure/constants';
 import {getMockRepositories} from '@tests/domain/use-cases/setup';
 import {bookshelfBookEntity, bookshelfEntity} from '@tests/fixtures';
 

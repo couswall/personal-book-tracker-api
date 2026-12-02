@@ -1,7 +1,7 @@
-import {CreateUserDto} from '@domain/dtos';
-import {createUserDtoObj} from '@tests/fixtures';
 import {DTOS_ERRORS} from '@domain/constants/user.constants';
+import {CreateUserDto} from '@domain/dtos';
 import {ICreateUserDto} from '@domain/interfaces/user.interfaces';
+import {createUserDtoObj} from '@tests/fixtures';
 
 describe('create-user.dto', () => {
     test('should create a CreateUserDto instance from a valid object', () => {

@@ -1,10 +1,10 @@
-import {JwtAdapter} from '@config/jwt.adapter';
 import {BCryptAdapter} from '@config/bcrypt.adapter';
+import {JwtAdapter} from '@config/jwt.adapter';
 import {CreateUserDto} from '@domain/dtos';
-import {UserRepository} from '@domain/repositories/user.repository';
-import {CreateUser} from '@domain/use-cases';
 import {UserEntity} from '@domain/entities/user.entity';
 import {CustomError} from '@domain/errors/custom.error';
+import {UserRepository} from '@domain/repositories/user.repository';
+import {CreateUser} from '@domain/use-cases';
 import {ERROR_MESSAGES} from '@infrastructure/constants';
 import {createUserDtoObj, userEntity} from '@tests/fixtures';
 

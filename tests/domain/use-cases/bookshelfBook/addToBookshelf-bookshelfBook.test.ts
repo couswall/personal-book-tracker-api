@@ -2,8 +2,8 @@ import {AddToBookshelfDto} from '@domain/dtos';
 import {BookshelfBookEntity} from '@domain/entities';
 import {CustomError} from '@domain/errors/custom.error';
 import {AddToBookshelf} from '@domain/use-cases';
-import {getMockRepositories} from '@tests/domain/use-cases/setup';
 import {ERROR_MESSAGES} from '@infrastructure/constants';
+import {getMockRepositories} from '@tests/domain/use-cases/setup';
 import {
     addToBookshelfDtoObject,
     bookEntity,

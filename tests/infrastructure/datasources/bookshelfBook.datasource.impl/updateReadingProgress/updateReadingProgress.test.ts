@@ -1,7 +1,7 @@
 import {prisma} from '@tests/setup';
 import {UpdateReadingProgressDto} from '@domain/dtos';
-import {BookshelfBookDatasourceImpl} from '@infrastructure/datasources/bookshelfBook/bookshelfBook.datasource.impl';
 import {BookshelfBookEntity} from '@domain/entities';
+import {BookshelfBookDatasourceImpl} from '@infrastructure/datasources/bookshelfBook/bookshelfBook.datasource.impl';
 import {bookshelfBookPrisma, updateReadingProgressDtoObject} from '@tests/fixtures';
 
 describe('BookshelfBookDatasourceImpl.updateReadingProgress tests', () => {

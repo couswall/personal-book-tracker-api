@@ -1,5 +1,6 @@
-import {ReadingSessionRepositoryImpl} from '@infrastructure/repositories/readingSession.repository.impl';
 import {ReadingSessionDatasource} from '@domain/datasources/readingSession.datasource';
+import {ReadingSessionEntity} from '@domain/entities';
+import {ReadingSessionRepositoryImpl} from '@infrastructure/repositories/readingSession.repository.impl';
 import {
     createReadingSessionObject,
     finishedReadingObject,
@@ -8,7 +9,6 @@ import {
     readingSessionObject,
     yearRange2026,
 } from '@tests/fixtures';
-import {ReadingSessionEntity} from '@domain/entities';
 
 describe('readingSession.repository.impl tests', () => {
     const mockDatasource: jest.Mocked<ReadingSessionDatasource> = {

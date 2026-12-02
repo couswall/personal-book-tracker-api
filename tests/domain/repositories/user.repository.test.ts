@@ -1,6 +1,6 @@
-import {UserRepository} from '@domain/repositories/user.repository';
 import {CreateUserDto, GetUserByIdDto, LoginUserDto} from '@domain/dtos';
 import {UserEntity} from '@domain/entities/user.entity';
+import {UserRepository} from '@domain/repositories/user.repository';
 import {createUserDtoObj, loginUserDtoObj, userEntity, userObj} from '@tests/fixtures';
 
 describe('user.repository tests', () => {

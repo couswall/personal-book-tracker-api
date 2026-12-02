@@ -1,9 +1,9 @@
 import {NextFunction, Request, Response} from 'express';
-import {prisma} from '@data/postgres';
 import {JwtAdapter} from '@config/jwt.adapter';
-import {validateJWT} from '@presentation/middlewares/validate-jwt';
 import {CustomError} from '@domain/errors/custom.error';
 import {ERROR_MESSAGES} from '@infrastructure/constants';
+import {validateJWT} from '@presentation/middlewares/validate-jwt';
+import {prisma} from '@data/postgres';
 import {mockUserPrisma} from '@tests/fixtures';
 
 jest.mock('@config/jwt.adapter', () => ({

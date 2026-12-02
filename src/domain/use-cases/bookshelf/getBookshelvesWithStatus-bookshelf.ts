@@ -1,7 +1,7 @@
-import {BookshelfRepository} from '@domain/repositories/bookshelf.repository';
-import {UserRepository} from '@domain/repositories/user.repository';
 import {GetBookshelvesWithStatusDto} from '@domain/dtos/bookshelf/getBookshelvesWithStatus-bookshelf.dto';
 import {IBookshelvesStatus} from '@domain/interfaces/bookshelf.interfaces';
+import {BookshelfRepository} from '@domain/repositories/bookshelf.repository';
+import {UserRepository} from '@domain/repositories/user.repository';
 import {GetBookshelvesWithStatusUseCase} from '@domain/use-cases/interfaces/bookshelf.interfaces';
 
 export class GetBookshelvesWithStatus implements GetBookshelvesWithStatusUseCase {

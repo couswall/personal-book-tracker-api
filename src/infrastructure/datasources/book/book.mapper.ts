@@ -1,5 +1,5 @@
-import {ICreateBookEntityFromObject} from '@domain/interfaces/book.interfaces';
 import {IBookFromAPI} from '@domain/interfaces/apiBook.interfaces';
+import {ICreateBookEntityFromObject} from '@domain/interfaces/book.interfaces';
 
 export const resolveImageUrl = (
     imageLinks: IBookFromAPI['volumeInfo']['imageLinks']

@@ -1,6 +1,6 @@
 import {BookshelfBookEntity} from '@domain/entities';
-import {bookshelfBookObject} from '@tests/fixtures';
 import {IBookshelfBookFromObject} from '@domain/interfaces/bookshelfBook.interfaces';
+import {bookshelfBookObject} from '@tests/fixtures';
 
 describe('BookshelfBookEntity', () => {
     describe('constructor', () => {

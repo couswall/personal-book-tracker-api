@@ -1,13 +1,13 @@
-import {Request, Response} from 'express';
 import {prisma} from '@tests/setup';
-import {BCryptAdapter, JwtAdapter} from '@src/config';
-import {createAuthControllerSetup} from './setup';
-import {createUserDtoObj, mockUserPrisma} from '@tests/fixtures';
+import {Request, Response} from 'express';
 import {ERROR_MESSAGES} from '@infrastructure/constants';
 import {
     REFRESH_COOKIE_NAME,
     refreshCookieOptions,
 } from '@presentation/auth/cookie-options';
+import {BCryptAdapter, JwtAdapter} from '@src/config';
+import {createUserDtoObj, mockUserPrisma} from '@tests/fixtures';
+import {createAuthControllerSetup} from './setup';
 
 jest.mock('@config/bcrypt.adapter', () => ({
     BCryptAdapter: {

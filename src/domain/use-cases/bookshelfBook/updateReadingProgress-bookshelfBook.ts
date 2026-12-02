@@ -1,9 +1,9 @@
 import {BookshelfType} from '@/generated/prisma';
 import {UpdateReadingProgressDto} from '@domain/dtos';
 import {BookshelfBookEntity, BookshelfEntity} from '@domain/entities';
-import {BookshelfBookRepository} from '@domain/repositories/bookshelfBook.repository';
 import {BookRepository} from '@domain/repositories/book.repository';
 import {BookshelfRepository} from '@domain/repositories/bookshelf.repository';
+import {BookshelfBookRepository} from '@domain/repositories/bookshelfBook.repository';
 import {ReadingSessionRepository} from '@domain/repositories/readingSession.repository';
 import {getOwnedBookshelfBook} from '@domain/use-cases/bookshelfBook/ownership.helpers';
 import {finishReadingSession} from '@domain/use-cases/bookshelfBook/readingSession.helpers';

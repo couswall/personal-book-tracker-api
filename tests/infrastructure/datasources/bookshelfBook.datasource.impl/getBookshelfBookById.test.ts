@@ -1,9 +1,9 @@
 import {prisma} from '@tests/setup';
-import {BookshelfBookDatasourceImpl} from '@infrastructure/datasources/bookshelfBook/bookshelfBook.datasource.impl';
 import {BookshelfBookEntity} from '@domain/entities';
 import {CustomError} from '@domain/errors/custom.error';
-import {bookshelfBookPrisma} from '@tests/fixtures';
 import {ERROR_MESSAGES} from '@infrastructure/constants';
+import {BookshelfBookDatasourceImpl} from '@infrastructure/datasources/bookshelfBook/bookshelfBook.datasource.impl';
+import {bookshelfBookPrisma} from '@tests/fixtures';
 
 describe('BookshelfBookDatasourceImpl.getBookshelfBookById tests', () => {
     const datasourceImpl = new BookshelfBookDatasourceImpl();

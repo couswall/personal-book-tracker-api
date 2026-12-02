@@ -1,9 +1,9 @@
 import {BookshelfType} from '@/generated/prisma';
 import {UpdateBookshelfDto} from '@domain/dtos';
 import {BookshelfBookEntity} from '@domain/entities';
-import {BookshelfBookRepository} from '@domain/repositories/bookshelfBook.repository';
 import {BookRepository} from '@domain/repositories/book.repository';
 import {BookshelfRepository} from '@domain/repositories/bookshelf.repository';
+import {BookshelfBookRepository} from '@domain/repositories/bookshelfBook.repository';
 import {ReadingSessionRepository} from '@domain/repositories/readingSession.repository';
 import {
     getOwnedBookshelf,

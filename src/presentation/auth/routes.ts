@@ -1,7 +1,7 @@
 import {Router} from 'express';
-import {AuthController} from '@presentation/auth/controller';
 import {UserDatasourceImpl} from '@infrastructure/datasources/user.datasource.impl';
 import {UserRepositoryImpl} from '@infrastructure/repositories/user.repository.impl';
+import {AuthController} from '@presentation/auth/controller';
 
 export class AuthRoutes {
     static get routes(): Router {

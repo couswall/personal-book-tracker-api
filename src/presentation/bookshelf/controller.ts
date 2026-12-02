@@ -1,9 +1,9 @@
 import {Request, Response} from 'express';
+import {GetBookshelvesWithStatusDto} from '@domain/dtos/bookshelf/getBookshelvesWithStatus-bookshelf.dto';
 import {CustomError} from '@domain/errors/custom.error';
 import {BookshelfRepository} from '@domain/repositories/bookshelf.repository';
 import {UserRepository} from '@domain/repositories/user.repository';
 import {GetMyBookShelves, GetBookshelvesWithStatus} from '@domain/use-cases/index';
-import {GetBookshelvesWithStatusDto} from '@domain/dtos/bookshelf/getBookshelvesWithStatus-bookshelf.dto';
 import {requireAuthUserId} from '@presentation/helpers/auth.helpers';
 
 export class BookshelfController {

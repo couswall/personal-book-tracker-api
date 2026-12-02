@@ -1,15 +1,15 @@
-import {prisma} from '@data/postgres';
 import {BookshelfType} from '@/generated/prisma';
-import {CustomError} from '@domain/errors/custom.error';
-import {BookshelfBookEntity} from '@domain/entities';
-import {AddToBookshelfDto} from '@domain/dtos/bookshelfBook/addToBookshelf-bookshelfBook.dto';
 import {BookshelfBookDatasource} from '@domain/datasources/bookshelfbook.datasource';
-import {UpdateBookshelfDto} from '@domain/dtos/bookshelfBook/updateBookshelf-bookshelfBook.dto';
+import {AddToBookshelfDto} from '@domain/dtos/bookshelfBook/addToBookshelf-bookshelfBook.dto';
 import {RemoveFromBookshelfDto} from '@domain/dtos/bookshelfBook/removeFromBookshelf-bookshelfBook.dto';
+import {UpdateBookshelfDto} from '@domain/dtos/bookshelfBook/updateBookshelf-bookshelfBook.dto';
 import {UpdateReadingProgressDto} from '@domain/dtos/bookshelfBook/updateReadingProgress-bookshelfBook.dto';
+import {BookshelfBookEntity} from '@domain/entities';
+import {CustomError} from '@domain/errors/custom.error';
 import {ERROR_MESSAGES} from '@infrastructure/constants';
-import {isPrismaError} from '@infrastructure/helpers/prisma.helpers';
 import {computeProgress} from '@infrastructure/datasources/bookshelfBook/bookshelfBook.progress.helpers';
+import {isPrismaError} from '@infrastructure/helpers/prisma.helpers';
+import {prisma} from '@data/postgres';
 
 export class BookshelfBookDatasourceImpl implements BookshelfBookDatasource {
     async addToBookshelf(

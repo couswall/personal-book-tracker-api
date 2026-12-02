@@ -1,7 +1,7 @@
 import {BookshelfType} from '@/generated/prisma';
-import {BookshelfRepositoryImpl} from '@infrastructure/repositories/bookshelf.repository.impl';
 import {BookshelfDatasource} from '@domain/datasources/bookshelf.datasource';
 import {BookshelfEntity} from '@domain/entities';
+import {BookshelfRepositoryImpl} from '@infrastructure/repositories/bookshelf.repository.impl';
 import {
     bookshelfCount,
     bookshelfEntity,

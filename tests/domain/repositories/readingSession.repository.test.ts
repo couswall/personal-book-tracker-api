@@ -1,11 +1,11 @@
-import {ReadingSessionRepository} from '@domain/repositories/readingSession.repository';
+import {ReadingSessionEntity} from '@domain/entities';
 import {
     ICreateReadingSession,
     IDateRange,
     IFinishedReading,
     IFinishSessionDates,
 } from '@domain/interfaces/readingSession.interfaces';
-import {ReadingSessionEntity} from '@domain/entities';
+import {ReadingSessionRepository} from '@domain/repositories/readingSession.repository';
 import {
     createReadingSessionObject,
     finishedReadingObject,

@@ -1,7 +1,7 @@
-import {Request, Response} from 'express';
-import {AxiosError, AxiosHeaders, InternalAxiosRequestConfig} from 'axios';
 import {prisma} from '@tests/setup';
-import {createBookshelfBookControllerSetup} from '@tests/presentation/bookshelfBook/controller/setup';
+import {AxiosError, AxiosHeaders, InternalAxiosRequestConfig} from 'axios';
+import {Request, Response} from 'express';
+import {ERROR_MESSAGES} from '@infrastructure/constants';
 import {
     addToBookshelfDtoObject,
     bookshelfBookPrisma,
@@ -9,7 +9,7 @@ import {
     mockBookPrisma,
     searchAPIResponseObj,
 } from '@tests/fixtures';
-import {ERROR_MESSAGES} from '@infrastructure/constants';
+import {createBookshelfBookControllerSetup} from '@tests/presentation/bookshelfBook/controller/setup';
 
 describe('BookshelfBookController.addToBookshelf tests', () => {
     const {controller, mockRequest, mockResponse, mockHttpAdapter} =

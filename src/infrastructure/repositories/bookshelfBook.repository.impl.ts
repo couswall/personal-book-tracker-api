@@ -1,10 +1,10 @@
-import {BookshelfBookEntity} from '@domain/entities';
 import {BookshelfBookDatasource} from '@domain/datasources/bookshelfbook.datasource';
-import {BookshelfBookRepository} from '@domain/repositories/bookshelfBook.repository';
 import {AddToBookshelfDto} from '@domain/dtos/bookshelfBook/addToBookshelf-bookshelfBook.dto';
-import {UpdateBookshelfDto} from '@domain/dtos/bookshelfBook/updateBookshelf-bookshelfBook.dto';
 import {RemoveFromBookshelfDto} from '@domain/dtos/bookshelfBook/removeFromBookshelf-bookshelfBook.dto';
+import {UpdateBookshelfDto} from '@domain/dtos/bookshelfBook/updateBookshelf-bookshelfBook.dto';
 import {UpdateReadingProgressDto} from '@domain/dtos/bookshelfBook/updateReadingProgress-bookshelfBook.dto';
+import {BookshelfBookEntity} from '@domain/entities';
+import {BookshelfBookRepository} from '@domain/repositories/bookshelfBook.repository';
 
 export class BookshelfBookRepositoryImpl implements BookshelfBookRepository {
     constructor(private readonly datasource: BookshelfBookDatasource) {}

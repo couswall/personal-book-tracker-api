@@ -1,8 +1,8 @@
 import {prisma} from '@tests/setup';
 import {BookshelfType} from '@/generated/prisma';
 import {UpdateBookshelfDto} from '@domain/dtos';
-import {BookshelfBookDatasourceImpl} from '@infrastructure/datasources/bookshelfBook/bookshelfBook.datasource.impl';
 import {BookshelfBookEntity} from '@domain/entities';
+import {BookshelfBookDatasourceImpl} from '@infrastructure/datasources/bookshelfBook/bookshelfBook.datasource.impl';
 import {bookshelfBookPrisma, updateBookshelfDtoObject} from '@tests/fixtures';
 
 describe('BookshelfBookDatasourceImpl.updateBookshelf tests', () => {

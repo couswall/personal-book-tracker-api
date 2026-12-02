@@ -1,10 +1,10 @@
 import {Router} from 'express';
-import {ReadingChallengeController} from '@presentation/readingChallenge/controller';
 import {ReadingChallengeDatasourceImpl} from '@infrastructure/datasources/readingChallenge.datasource.impl';
-import {ReadingChallengeRepositoryImpl} from '@infrastructure/repositories/readingChallenge.repository.impl';
 import {ReadingSessionDatasourceImpl} from '@infrastructure/datasources/readingSession.datasource.impl';
+import {ReadingChallengeRepositoryImpl} from '@infrastructure/repositories/readingChallenge.repository.impl';
 import {ReadingSessionRepositoryImpl} from '@infrastructure/repositories/readingSession.repository.impl';
 import {validateJWT} from '@presentation/middlewares/validate-jwt';
+import {ReadingChallengeController} from '@presentation/readingChallenge/controller';
 
 export class ReadingChallengeRoutes {
     static get routes(): Router {

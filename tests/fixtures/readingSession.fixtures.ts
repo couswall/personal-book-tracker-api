@@ -1,3 +1,4 @@
+import {ReadingSessionEntity} from '@domain/entities';
 import {
     ICreateReadingSession,
     IDateRange,
@@ -5,7 +6,6 @@ import {
     IFinishSessionDates,
     IReadingSessionFromObject,
 } from '@domain/interfaces/readingSession.interfaces';
-import {ReadingSessionEntity} from '@domain/entities';
 
 export const readingSessionObject: IReadingSessionFromObject = {
     id: 1,

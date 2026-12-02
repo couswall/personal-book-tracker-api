@@ -1,19 +1,19 @@
 import {Request, Response} from 'express';
-import {CustomError} from '@domain/errors/custom.error';
 import {AddToBookshelfDto} from '@domain/dtos';
-import {BookshelfBookRepository} from '@domain/repositories/bookshelfBook.repository';
+import {RemoveFromBookshelfDto} from '@domain/dtos/bookshelfBook/removeFromBookshelf-bookshelfBook.dto';
+import {UpdateBookshelfDto} from '@domain/dtos/bookshelfBook/updateBookshelf-bookshelfBook.dto';
+import {UpdateReadingProgressDto} from '@domain/dtos/bookshelfBook/updateReadingProgress-bookshelfBook.dto';
+import {CustomError} from '@domain/errors/custom.error';
 import {BookRepository} from '@domain/repositories/book.repository';
+import {BookshelfRepository} from '@domain/repositories/bookshelf.repository';
+import {BookshelfBookRepository} from '@domain/repositories/bookshelfBook.repository';
+import {ReadingSessionRepository} from '@domain/repositories/readingSession.repository';
 import {
     AddToBookshelf,
     UpdateBookshelf,
     RemoveFromBookshelf,
     UpdateReadingProgress,
 } from '@domain/use-cases';
-import {BookshelfRepository} from '@domain/repositories/bookshelf.repository';
-import {ReadingSessionRepository} from '@domain/repositories/readingSession.repository';
-import {UpdateBookshelfDto} from '@domain/dtos/bookshelfBook/updateBookshelf-bookshelfBook.dto';
-import {RemoveFromBookshelfDto} from '@domain/dtos/bookshelfBook/removeFromBookshelf-bookshelfBook.dto';
-import {UpdateReadingProgressDto} from '@domain/dtos/bookshelfBook/updateReadingProgress-bookshelfBook.dto';
 import {requireAuthUserId} from '@presentation/helpers/auth.helpers';
 
 export class BookshelfBookController {

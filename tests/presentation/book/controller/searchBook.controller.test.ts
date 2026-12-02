@@ -1,6 +1,6 @@
 import {Request, Response} from 'express';
-import {createBookControllerSetup} from '@tests/presentation/book/controller/setup';
 import {searchAPIResponseObj, searchBookDtoObj} from '@tests/fixtures';
+import {createBookControllerSetup} from '@tests/presentation/book/controller/setup';
 
 describe('BookController.searchBook tests', () => {
     const {bookController, mockHttpAdapter, mockRequest, mockResponse} =

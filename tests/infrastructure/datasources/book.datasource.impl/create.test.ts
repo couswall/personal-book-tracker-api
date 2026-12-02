@@ -1,10 +1,10 @@
 import {prisma} from '@tests/setup/prisma.mock';
-import {createBookDatasource} from '@tests/infrastructure/datasources/book.datasource.impl/setup';
 import {CreateBookDto} from '@domain/dtos';
-import {createBookDtoObj, mockBookPrisma} from '@tests/fixtures';
 import {BookEntity} from '@domain/entities/book.entity';
 import {CustomError} from '@domain/errors/custom.error';
 import {ERROR_MESSAGES} from '@infrastructure/constants';
+import {createBookDtoObj, mockBookPrisma} from '@tests/fixtures';
+import {createBookDatasource} from '@tests/infrastructure/datasources/book.datasource.impl/setup';
 
 describe('BookDatasourceImpl.fetchByIdFromAPI', () => {
     const {bookDatasourceImpl} = createBookDatasource();

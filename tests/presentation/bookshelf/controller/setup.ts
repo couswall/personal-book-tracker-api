@@ -1,11 +1,11 @@
-import {bookshelfObj} from '@tests/fixtures';
-import {Request, Response} from 'express';
 import {createMockRequest, createMockResponse} from '@tests/setup';
+import {Request, Response} from 'express';
 import {BookshelfDatasourceImpl} from '@infrastructure/datasources/bookshelf.datasource.impl';
 import {UserDatasourceImpl} from '@infrastructure/datasources/user.datasource.impl';
 import {BookshelfRepositoryImpl} from '@infrastructure/repositories/bookshelf.repository.impl';
 import {UserRepositoryImpl} from '@infrastructure/repositories/user.repository.impl';
 import {BookshelfController} from '@presentation/bookshelf/controller';
+import {bookshelfObj} from '@tests/fixtures';
 
 export const AUTH_USER_ID = bookshelfObj.userId;
 

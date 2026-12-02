@@ -1,5 +1,5 @@
-import {prisma} from '@data/postgres';
 import {IBookRead} from '@domain/interfaces/bookshelf.interfaces';
+import {prisma} from '@data/postgres';
 
 /** Every finish of the book (newest first), flagged when its UTC year has a reading challenge. */
 export const findBookReads = async (

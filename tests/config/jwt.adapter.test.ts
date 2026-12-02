@@ -1,6 +1,6 @@
+import {envs} from '@config/envs';
 import {JwtAdapter} from '@config/jwt.adapter';
 import {CustomError} from '@domain/errors/custom.error';
-import {envs} from '@config/envs';
 import {ERROR_MESSAGES} from '@infrastructure/constants';
 
 const mockSign = jest.fn();

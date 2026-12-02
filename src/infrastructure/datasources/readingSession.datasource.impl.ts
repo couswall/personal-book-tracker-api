@@ -1,4 +1,3 @@
-import {prisma} from '@data/postgres';
 import {ReadingSessionDatasource} from '@domain/datasources/readingSession.datasource';
 import {ReadingSessionEntity} from '@domain/entities';
 import {
@@ -7,6 +6,7 @@ import {
     IFinishedReading,
     IFinishSessionDates,
 } from '@domain/interfaces/readingSession.interfaces';
+import {prisma} from '@data/postgres';
 
 export class ReadingSessionDatasourceImpl implements ReadingSessionDatasource {
     async findOpenSession(
