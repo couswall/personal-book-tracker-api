@@ -1,5 +1,10 @@
 import {ReviewEntity} from '@domain/entities';
-import {IReviewFromObject} from '@domain/interfaces/review.interfaces';
+import {
+    ICreateReviewData,
+    IReviewFromObject,
+    IReviewKey,
+    IUpdateReviewData,
+} from '@domain/interfaces/review.interfaces';
 
 export const reviewObject: IReviewFromObject = {
     id: 1,
@@ -12,3 +17,14 @@ export const reviewObject: IReviewFromObject = {
 };
 
 export const reviewEntity = ReviewEntity.fromObject(reviewObject);
+
+export const reviewKey: IReviewKey = {id: 1, userId: 1};
+
+export const createReviewData: ICreateReviewData = {
+    userId: 1,
+    bookId: 1,
+    rating: 4,
+    review: 'Great book',
+};
+
+export const updateReviewData: IUpdateReviewData = {...reviewKey, rating: 5};

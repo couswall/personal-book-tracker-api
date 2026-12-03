@@ -19,3 +19,22 @@ export interface IReviewFromObject {
     createdAt: Date;
     updatedAt: Date;
 }
+
+/** Identifies one review of one user: used for ownership checks. */
+export interface IReviewKey {
+    id: number;
+    userId: number;
+}
+
+export interface ICreateReviewData {
+    userId: number;
+    bookId: number;
+    rating: number;
+    review: string | null;
+}
+
+/** undefined fields are left unchanged. */
+export interface IUpdateReviewData extends IReviewKey {
+    rating?: number;
+    review?: string | null;
+}
