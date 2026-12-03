@@ -133,4 +133,22 @@ describe('UpdateReadingProgressDto.create() tests', () => {
             expect(dto?.isFinished).toBe(true);
         });
     });
+
+    describe('body numbers must be real JSON numbers', () => {
+        const fields = ['bookshelfBookId', 'value'];
+        const notNumbers: unknown[] = ['4', '', true, [4]];
+        const cases = fields.flatMap((field) =>
+            notNumbers.map((value): [string, unknown] => [field, value])
+        );
+
+        test.each(cases)('should reject %s = %j', (field, value) => {
+            const [error, dto] = UpdateReadingProgressDto.create({
+                ...updateReadingProgressDtoObject,
+                [field]: value,
+            });
+
+            expect(error).toBe(`${field} must be a number`);
+            expect(dto).toBeUndefined();
+        });
+    });
 });

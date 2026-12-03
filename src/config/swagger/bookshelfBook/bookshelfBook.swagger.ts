@@ -14,12 +14,6 @@ export const bookshelfBookPaths = {
                             properties: {
                                 bookshelfId: {type: 'integer', example: 1},
                                 apiBookId: {type: 'string', example: 'OXf3o_EBrxYC'},
-                                bookId: {type: 'integer', example: 42},
-                                totalPages: {
-                                    type: 'integer',
-                                    nullable: true,
-                                    example: 320,
-                                },
                                 bookshelfType: {type: 'string', example: 'READING'},
                                 finishedAt: {
                                     type: 'string',

@@ -95,4 +95,22 @@ describe('UpdateBookshelfDto.create() tests', () => {
             expect(dto).toBeUndefined();
         });
     });
+
+    describe('body numbers must be real JSON numbers', () => {
+        const fields = ['bookshelfBookId', 'bookshelfId'];
+        const notNumbers: unknown[] = ['4', '', true, [4]];
+        const cases = fields.flatMap((field) =>
+            notNumbers.map((value): [string, unknown] => [field, value])
+        );
+
+        test.each(cases)('should reject %s = %j', (field, value) => {
+            const [error, dto] = UpdateBookshelfDto.create({
+                ...updateBookshelfDtoObject,
+                [field]: value,
+            });
+
+            expect(error).toBe(`${field} must be a number`);
+            expect(dto).toBeUndefined();
+        });
+    });
 });

@@ -19,14 +19,28 @@ describe('readingChallenge DTOs', () => {
             expect(dto).toEqual({year: 2026, goal: 20});
         });
 
-        test('should accept next year and numeric strings', () => {
+        test('should accept next year', () => {
             const [error, dto] = CreateReadingChallengeDto.create(
-                {year: '2027', goal: '30'},
+                {year: 2027, goal: 30},
                 now
             );
 
             expect(error).toBeUndefined();
             expect(dto).toEqual({year: 2027, goal: 30});
+        });
+
+        test.each([
+            ['4', 'must be a number'],
+            [true, 'must be a number'],
+            [[4], 'must be a number'],
+            ['', 'is required'],
+        ])('should reject the body value %j for year and goal', (value, message) => {
+            expect(
+                CreateReadingChallengeDto.create({year: value, goal: 20}, now)
+            ).toEqual([`year ${message}`]);
+            expect(
+                CreateReadingChallengeDto.create({year: 2026, goal: value}, now)
+            ).toEqual([`goal ${message}`]);
         });
 
         test('should reject a past year', () => {
@@ -77,6 +91,17 @@ describe('readingChallenge DTOs', () => {
             expect(
                 UpdateReadingChallengeDto.create({year: 2026, goal: 1001}, now)
             ).toEqual([GOAL.INVALID]);
+        });
+
+        test.each([
+            ['4', 'goal must be a number'],
+            [true, 'goal must be a number'],
+            [[4], 'goal must be a number'],
+            ['', GOAL.REQUIRED],
+        ])('should reject the body goal %j', (goal, message) => {
+            expect(UpdateReadingChallengeDto.create({year: '2026', goal}, now)).toEqual([
+                message,
+            ]);
         });
 
         test('should return an error when the object is missing', () => {

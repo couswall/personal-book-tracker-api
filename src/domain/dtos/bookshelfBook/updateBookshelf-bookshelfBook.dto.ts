@@ -1,7 +1,7 @@
 import {BookshelfType} from '@/generated/prisma';
 import {INVALID_OBJECT_ERROR} from '@domain/constants/bookshelfBook.constants';
-import {isValidRequiredNumber} from '@domain/dtos/book/helpers';
 import {parseFinishedAt} from '@domain/dtos/bookshelfBook/helpers';
+import {parseNumber} from '@domain/dtos/shared';
 import {IUpdateBookshelfDto} from '@domain/interfaces/bookshelfBook.interfaces';
 
 export class UpdateBookshelfDto {
@@ -14,21 +14,17 @@ export class UpdateBookshelfDto {
 
     static create(object?: IUpdateBookshelfDto): [string?, UpdateBookshelfDto?] {
         if (!object) return [INVALID_OBJECT_ERROR];
-        let {bookshelfId, bookshelfBookId} = object;
-
-        const [bookshelfBookIdError, parsedBookshelfBookId = 0] = isValidRequiredNumber(
+        const [bookshelfBookIdError, bookshelfBookId = 0] = parseNumber(
             'bookshelfBookId',
-            bookshelfBookId
+            object.bookshelfBookId
         );
         if (bookshelfBookIdError) return [bookshelfBookIdError];
-        bookshelfBookId = parsedBookshelfBookId;
 
-        const [bookshelfIdError, parsedBookshelfId = 0] = isValidRequiredNumber(
+        const [bookshelfIdError, bookshelfId = 0] = parseNumber(
             'bookshelfId',
-            bookshelfId
+            object.bookshelfId
         );
         if (bookshelfIdError) return [bookshelfIdError];
-        bookshelfId = parsedBookshelfId;
 
         const [finishedAtError, finishedAt] = parseFinishedAt(object.finishedAt);
         if (finishedAtError) return [finishedAtError];

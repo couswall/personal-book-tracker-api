@@ -1,8 +1,6 @@
 export interface IAddToBookshelfDto {
-    bookshelfId?: number | string;
+    bookshelfId?: unknown;
     apiBookId?: string;
-    bookId?: number;
-    totalPages?: number | null;
     bookshelfType?: string;
     finishedAt?: string | null;
 }
@@ -18,8 +16,8 @@ export interface IBookshelfBookFromObject {
 }
 
 export interface IUpdateBookshelfDto {
-    bookshelfBookId?: number | string;
-    bookshelfId?: number | string;
+    bookshelfBookId?: unknown;
+    bookshelfId?: unknown;
     bookshelfType?: string;
     finishedAt?: string | null;
 }
@@ -31,9 +29,9 @@ export interface IRemoveFromBookshelfDto {
 export type ReadingProgressType = 'PAGE' | 'PERCENTAGE';
 
 export interface IUpdateReadingProgressDto {
-    bookshelfBookId?: number | string;
+    bookshelfBookId?: unknown;
     progressType?: string;
-    value?: number | string;
+    value?: unknown;
     isFinished?: boolean;
     finishedAt?: string | null;
 }

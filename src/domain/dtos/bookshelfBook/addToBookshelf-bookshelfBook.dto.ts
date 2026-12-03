@@ -1,8 +1,9 @@
-import {isValidRequiredNumber, isValidString} from '@domain/dtos/book/helpers';
 import {parseFinishedAt} from '@domain/dtos/bookshelfBook/helpers';
+import {parseNumber, parseString} from '@domain/dtos/shared';
 import {IAddToBookshelfDto} from '@domain/interfaces/bookshelfBook.interfaces';
 
 export class AddToBookshelfDto {
+    // bookId and totalPages are set by the use-case, never by the client.
     constructor(
         public readonly bookshelfId: number,
         public readonly apiBookId: string,
@@ -12,40 +13,27 @@ export class AddToBookshelfDto {
         public readonly finishedAt?: Date | null
     ) {}
 
-    private static parseBookId(bookId?: number): [string?, number?] {
-        if (!bookId) return [undefined, bookId];
-        return isValidRequiredNumber('bookId', bookId);
-    }
-
     private static parseBookshelfType(bookshelfType?: string): [string?, string?] {
         if (!bookshelfType) return [undefined, bookshelfType];
-        return isValidString('bookshelfType', bookshelfType);
+        return parseString('bookshelfType', bookshelfType);
     }
 
     static create(object: IAddToBookshelfDto): [string?, AddToBookshelfDto?] {
-        const {totalPages = null} = object;
-        let {bookshelfId, apiBookId, bookId, bookshelfType} = object;
+        let {apiBookId, bookshelfType} = object;
 
-        const [bookshelfIdError, parsedBookshelfId = 0] = isValidRequiredNumber(
+        const [bookshelfIdError, bookshelfId = 0] = parseNumber(
             'bookshelfId',
-            bookshelfId
+            object.bookshelfId
         );
         if (bookshelfIdError) return [bookshelfIdError];
-        bookshelfId = parsedBookshelfId;
 
-        const [apiBookIdError, trimmedApiBookId = ''] = isValidString(
+        const [apiBookIdError, trimmedApiBookId = ''] = parseString(
             'apiBookId',
             apiBookId,
-            0,
-            15,
-            true
+            {max: 15}
         );
         if (apiBookIdError) return [apiBookIdError];
         apiBookId = trimmedApiBookId;
-
-        const [bookIdError, parsedBookId] = AddToBookshelfDto.parseBookId(bookId);
-        if (bookIdError) return [bookIdError];
-        bookId = parsedBookId;
 
         const [bookshelfTypeError, trimmedBookshelfType] =
             AddToBookshelfDto.parseBookshelfType(bookshelfType);
@@ -60,8 +48,8 @@ export class AddToBookshelfDto {
             new AddToBookshelfDto(
                 bookshelfId,
                 apiBookId,
-                bookId,
-                totalPages,
+                undefined,
+                null,
                 bookshelfType,
                 finishedAt
             ),

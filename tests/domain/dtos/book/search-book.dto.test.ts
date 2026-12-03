@@ -77,6 +77,17 @@ describe('search-book.dto tests', () => {
             expect(dto).toBeInstanceOf(SearchBookDto);
             expect(dto?.page).toBe(1);
         });
+        test('should convert numeric query strings for page and maxResults', () => {
+            const [error, dto] = SearchBookDto.create({
+                ...searchBookDtoObj,
+                page: '7',
+                maxResults: '7',
+            });
+
+            expect(error).toBeUndefined();
+            expect(dto?.page).toBe(7);
+            expect(dto?.maxResults).toBe(7);
+        });
         test('should return an error if page is not a number or string', () => {
             const dtoObj = {...searchBookDtoObj, page: true} as unknown as ISearchBookDto;
             const [error, dto] = SearchBookDto.create(dtoObj);
