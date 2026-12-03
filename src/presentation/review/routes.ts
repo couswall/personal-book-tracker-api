@@ -16,6 +16,7 @@ export class ReviewRoutes {
         );
         const controller = new ReviewController(repository, bookRepository);
 
+        router.get('/book/:apiBookId', [validateJWT], controller.getBookReviews);
         router.post('/', [validateJWT], controller.createReview);
         router.patch('/:id', [validateJWT], controller.updateReview);
         router.delete('/:id', [validateJWT], controller.deleteReview);

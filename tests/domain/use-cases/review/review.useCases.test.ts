@@ -1,15 +1,26 @@
-import {CreateReviewDto, ReviewIdDto, UpdateReviewDto} from '@domain/dtos';
+import {
+    CreateReviewDto,
+    GetBookReviewsDto,
+    ReviewIdDto,
+    UpdateReviewDto,
+} from '@domain/dtos';
 import {CustomError} from '@domain/errors/custom.error';
 import {BookRepository} from '@domain/repositories/book.repository';
 import {ReviewRepository} from '@domain/repositories/review.repository';
-import {CreateReview, DeleteReview, UpdateReview} from '@domain/use-cases';
-import {bookEntity, reviewEntity} from '@tests/fixtures';
+import {
+    CreateReview,
+    DeleteReview,
+    GetBookReviews,
+    UpdateReview,
+} from '@domain/use-cases';
+import {bookEntity, bookReviewsPage, reviewEntity} from '@tests/fixtures';
 
 describe('review use cases', () => {
     const repository: jest.Mocked<ReviewRepository> = {
         create: jest.fn(),
         update: jest.fn(),
         delete: jest.fn(),
+        getByBook: jest.fn(),
     };
     const bookRepository: jest.Mocked<BookRepository> = {
         search: jest.fn(),
@@ -80,5 +91,22 @@ describe('review use cases', () => {
 
         expect(result).toBe(reviewEntity);
         expect(repository.delete).toHaveBeenCalledWith({id: 7, userId});
+    });
+
+    test('GetBookReviews should ask for one page of the book reviews', async () => {
+        repository.getByBook.mockResolvedValue(bookReviewsPage);
+
+        const result = await new GetBookReviews(repository).execute(
+            new GetBookReviewsDto('abc123', 2, 5),
+            userId
+        );
+
+        expect(result).toBe(bookReviewsPage);
+        expect(repository.getByBook).toHaveBeenCalledWith({
+            apiBookId: 'abc123',
+            userId,
+            page: 2,
+            limit: 5,
+        });
     });
 });

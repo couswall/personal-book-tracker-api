@@ -1,5 +1,12 @@
-import {CreateReviewDto, ReviewIdDto, UpdateReviewDto} from '@domain/dtos';
+import {
+    CreateReviewDto,
+    GetBookReviewsDto,
+    ReviewIdDto,
+    UpdateReviewDto,
+} from '@domain/dtos';
 import {ReviewEntity} from '@domain/entities';
+import {IPaginatedResult} from '@domain/interfaces/pagination.interfaces';
+import {IReviewListItem} from '@domain/interfaces/review.interfaces';
 
 export interface CreateReviewUseCase {
     execute(dto: CreateReviewDto, userId: number): Promise<ReviewEntity>;
@@ -11,4 +18,11 @@ export interface UpdateReviewUseCase {
 
 export interface DeleteReviewUseCase {
     execute(dto: ReviewIdDto, userId: number): Promise<ReviewEntity>;
+}
+
+export interface GetBookReviewsUseCase {
+    execute(
+        dto: GetBookReviewsDto,
+        userId: number
+    ): Promise<IPaginatedResult<IReviewListItem>>;
 }

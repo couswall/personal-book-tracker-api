@@ -24,3 +24,4 @@ export * from './dashboard/getDashboard-dashboard';
 export * from './review/create-review';
 export * from './review/update-review';
 export * from './review/delete-review';
+export * from './review/getBookReviews-review';
