@@ -20,3 +20,7 @@ export * from './readingChallenge/getProgress-readingChallenge';
 export * from './readingChallenge/getHistory-readingChallenge';
 
 export * from './dashboard/getDashboard-dashboard';
+
+export * from './review/create-review';
+export * from './review/update-review';
+export * from './review/delete-review';

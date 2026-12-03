@@ -1,6 +1,6 @@
 import {INVALID_OBJECT_ERROR} from '@domain/constants/bookshelfBook.constants';
 import {REVIEW_DTO_ERRORS} from '@domain/constants/review.constants';
-import {CreateReviewDto, UpdateReviewDto} from '@domain/dtos';
+import {CreateReviewDto, ReviewIdDto, UpdateReviewDto} from '@domain/dtos';
 import {VALIDATION_MESSAGES} from '@domain/dtos/shared';
 
 describe('review DTOs', () => {
@@ -135,5 +135,26 @@ describe('review DTOs', () => {
                 REVIEW_TOO_LONG,
             ]);
         });
+    });
+});
+
+describe('ReviewIdDto.create()', () => {
+    test('should convert the id from the URL', () => {
+        const [error, dto] = ReviewIdDto.create({id: '7'});
+
+        expect(error).toBeUndefined();
+        expect(dto).toBeInstanceOf(ReviewIdDto);
+        expect(dto).toEqual({id: 7});
+    });
+
+    test('should reject a missing object', () => {
+        expect(ReviewIdDto.create()).toEqual([INVALID_OBJECT_ERROR]);
+    });
+
+    test('should reject a missing or invalid id', () => {
+        expect(ReviewIdDto.create({})).toEqual([VALIDATION_MESSAGES.required('id')]);
+        expect(ReviewIdDto.create({id: 'abc'})).toEqual([
+            VALIDATION_MESSAGES.number('id'),
+        ]);
     });
 });

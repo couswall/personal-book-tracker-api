@@ -38,3 +38,7 @@ export interface IUpdateReviewData extends IReviewKey {
     rating?: number;
     review?: string | null;
 }
+
+export interface IReviewIdDto {
+    id?: unknown;
+}

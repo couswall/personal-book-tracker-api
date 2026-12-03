@@ -1,0 +1,84 @@
+import {CreateReviewDto, ReviewIdDto, UpdateReviewDto} from '@domain/dtos';
+import {CustomError} from '@domain/errors/custom.error';
+import {BookRepository} from '@domain/repositories/book.repository';
+import {ReviewRepository} from '@domain/repositories/review.repository';
+import {CreateReview, DeleteReview, UpdateReview} from '@domain/use-cases';
+import {bookEntity, reviewEntity} from '@tests/fixtures';
+
+describe('review use cases', () => {
+    const repository: jest.Mocked<ReviewRepository> = {
+        create: jest.fn(),
+        update: jest.fn(),
+        delete: jest.fn(),
+    };
+    const bookRepository: jest.Mocked<BookRepository> = {
+        search: jest.fn(),
+        getBookById: jest.fn(),
+        fetchByIdFromAPI: jest.fn(),
+        create: jest.fn(),
+        findOrCreateByApiId: jest.fn(),
+    };
+    const userId = 1;
+
+    beforeEach(() => {
+        jest.clearAllMocks();
+    });
+
+    describe('CreateReview', () => {
+        const useCase = new CreateReview(repository, bookRepository);
+        const dto = new CreateReviewDto('abc123', 4, 'Great book');
+
+        test('should find the local book and create the review with its id', async () => {
+            bookRepository.findOrCreateByApiId.mockResolvedValue(bookEntity);
+            repository.create.mockResolvedValue(reviewEntity);
+
+            const result = await useCase.execute(dto, userId);
+
+            expect(result).toBe(reviewEntity);
+            expect(bookRepository.findOrCreateByApiId).toHaveBeenCalledWith('abc123');
+            expect(repository.create).toHaveBeenCalledWith({
+                userId,
+                bookId: bookEntity.id,
+                rating: 4,
+                review: 'Great book',
+            });
+        });
+
+        test('should not create the review when the book cannot be found', async () => {
+            const error = CustomError.notFound('Book not found');
+            bookRepository.findOrCreateByApiId.mockRejectedValue(error);
+
+            await expect(useCase.execute(dto, userId)).rejects.toThrow(error);
+            expect(repository.create).not.toHaveBeenCalled();
+        });
+    });
+
+    test('UpdateReview should update the review of the authenticated user', async () => {
+        repository.update.mockResolvedValue(reviewEntity);
+
+        const result = await new UpdateReview(repository).execute(
+            new UpdateReviewDto(7, 5, undefined),
+            userId
+        );
+
+        expect(result).toBe(reviewEntity);
+        expect(repository.update).toHaveBeenCalledWith({
+            id: 7,
+            userId,
+            rating: 5,
+            review: undefined,
+        });
+    });
+
+    test('DeleteReview should delete the review of the authenticated user', async () => {
+        repository.delete.mockResolvedValue(reviewEntity);
+
+        const result = await new DeleteReview(repository).execute(
+            new ReviewIdDto(7),
+            userId
+        );
+
+        expect(result).toBe(reviewEntity);
+        expect(repository.delete).toHaveBeenCalledWith({id: 7, userId});
+    });
+});

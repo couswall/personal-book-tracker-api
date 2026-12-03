@@ -19,3 +19,4 @@ export * from './readingChallenge/readingChallengeYear.dto';
 
 export * from './review/create-review.dto';
 export * from './review/update-review.dto';
+export * from './review/reviewId.dto';
