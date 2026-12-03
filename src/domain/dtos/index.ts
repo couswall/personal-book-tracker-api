@@ -16,3 +16,6 @@ export * from './bookshelfBook/updateReadingProgress-bookshelfBook.dto';
 export * from './readingChallenge/create-readingChallenge.dto';
 export * from './readingChallenge/update-readingChallenge.dto';
 export * from './readingChallenge/readingChallengeYear.dto';
+
+export * from './review/create-review.dto';
+export * from './review/update-review.dto';

@@ -25,6 +25,8 @@ model User{
   bookshelves       Bookshelf[]
   notes             Note[]
   reviews           Review[]
+  reviewLikes       ReviewLike[]
+  reviewComments    ReviewComment[]
   readingSessions   ReadingSession[]
   readingChallenges ReadingChallenge[]
 }
@@ -120,14 +122,42 @@ model Book{
 model Review{
   id          Int       @id @default(autoincrement())
   bookId      Int
-  book        Book      @relation(fields: [bookId], references: [id])
+  book        Book      @relation(fields: [bookId], references: [id], onDelete: Cascade)
   userId      Int
-  user        User      @relation(fields: [userId], references: [id])
-  rating      Int       
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  rating      Int
   review      String?
   createdAt   DateTime  @default(now())
   updatedAt   DateTime  @updatedAt
-  deletedAt   DateTime?
+  likes       ReviewLike[]
+  comments    ReviewComment[]
+
+  @@unique([userId, bookId])
+  @@index([bookId])
+}
+
+model ReviewLike{
+  id          Int       @id @default(autoincrement())
+  reviewId    Int
+  review      Review    @relation(fields: [reviewId], references: [id], onDelete: Cascade)
+  userId      Int
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt   DateTime  @default(now())
+
+  @@unique([reviewId, userId])
+}
+
+model ReviewComment{
+  id          Int       @id @default(autoincrement())
+  reviewId    Int
+  review      Review    @relation(fields: [reviewId], references: [id], onDelete: Cascade)
+  userId      Int
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  content     String
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([reviewId, createdAt])
 }
 
 model Note{
