@@ -1,9 +1,13 @@
 import {INVALID_OBJECT_ERROR} from '@domain/constants/bookshelfBook.constants';
 import {REVIEW_DTO_ERRORS} from '@domain/constants/review.constants';
 import {CreateReviewDto, UpdateReviewDto} from '@domain/dtos';
+import {VALIDATION_MESSAGES} from '@domain/dtos/shared';
 
 describe('review DTOs', () => {
-    const {RATING, REVIEW} = REVIEW_DTO_ERRORS;
+    const RATING_REQUIRED = VALIDATION_MESSAGES.required('rating');
+    const RATING_NOT_A_NUMBER = VALIDATION_MESSAGES.number('rating');
+    const RATING_OUT_OF_RANGE = VALIDATION_MESSAGES.intInRange('rating', 1, 5);
+    const REVIEW_TOO_LONG = VALIDATION_MESSAGES.maxLength('review', 5000);
 
     describe('CreateReviewDto.create()', () => {
         test('should create the dto with trimmed text', () => {
@@ -41,34 +45,46 @@ describe('review DTOs', () => {
 
         test('should reject a missing apiBookId', () => {
             expect(CreateReviewDto.create({rating: 3})).toEqual([
-                'apiBookId is required',
+                VALIDATION_MESSAGES.required('apiBookId'),
             ]);
         });
 
         test('should reject a missing rating', () => {
-            expect(CreateReviewDto.create({apiBookId: 'abc'})).toEqual([RATING.REQUIRED]);
+            expect(CreateReviewDto.create({apiBookId: 'abc'})).toEqual([RATING_REQUIRED]);
         });
 
-        test.each([0, 6, 2.5, 'abc', '4', '0x5', '', true, [4]])(
-            'should reject the rating %p',
+        test.each(['4', '0x5', 'abc', '', true, [4]])(
+            'should reject the non-number rating %p',
             (rating) => {
                 expect(CreateReviewDto.create({apiBookId: 'abc', rating})).toEqual([
-                    RATING.INVALID,
+                    RATING_NOT_A_NUMBER,
                 ]);
             }
         );
+
+        test.each([0, 6, 2.5])('should reject the out-of-range rating %p', (rating) => {
+            expect(CreateReviewDto.create({apiBookId: 'abc', rating})).toEqual([
+                RATING_OUT_OF_RANGE,
+            ]);
+        });
+
+        test('should reject text that is not a string', () => {
+            expect(
+                CreateReviewDto.create({apiBookId: 'abc', rating: 3, review: 123})
+            ).toEqual([VALIDATION_MESSAGES.stringOrNull('review')]);
+        });
 
         test('should reject text that is too long', () => {
             const review = 'a'.repeat(5001);
 
             expect(CreateReviewDto.create({apiBookId: 'abc', rating: 3, review})).toEqual(
-                [REVIEW.TOO_LONG]
+                [REVIEW_TOO_LONG]
             );
         });
     });
 
     describe('UpdateReviewDto.create()', () => {
-        test('should update only the rating and leave review undefined', () => {
+        test('should convert the id from the URL and update only the rating', () => {
             const [error, dto] = UpdateReviewDto.create({id: '7', rating: 2});
 
             expect(error).toBeUndefined();
@@ -94,9 +110,11 @@ describe('review DTOs', () => {
         });
 
         test('should reject a missing or invalid id', () => {
-            expect(UpdateReviewDto.create({rating: 3})).toEqual(['id is required']);
+            expect(UpdateReviewDto.create({rating: 3})).toEqual([
+                VALIDATION_MESSAGES.required('id'),
+            ]);
             expect(UpdateReviewDto.create({id: 'abc', rating: 3})).toEqual([
-                'id must be a number',
+                VALIDATION_MESSAGES.number('id'),
             ]);
         });
 
@@ -107,12 +125,14 @@ describe('review DTOs', () => {
         });
 
         test('should reject an invalid rating or text', () => {
-            expect(UpdateReviewDto.create({id: 7, rating: 9})).toEqual([RATING.INVALID]);
+            expect(UpdateReviewDto.create({id: 7, rating: 9})).toEqual([
+                RATING_OUT_OF_RANGE,
+            ]);
             expect(UpdateReviewDto.create({id: 7, rating: '3'})).toEqual([
-                RATING.INVALID,
+                RATING_NOT_A_NUMBER,
             ]);
             expect(UpdateReviewDto.create({id: 7, review: 'a'.repeat(5001)})).toEqual([
-                REVIEW.TOO_LONG,
+                REVIEW_TOO_LONG,
             ]);
         });
     });

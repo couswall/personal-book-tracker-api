@@ -1,6 +1,6 @@
 import {INVALID_OBJECT_ERROR} from '@domain/constants/bookshelfBook.constants';
-import {isValidString} from '@domain/dtos/book/helpers';
 import {parseRating, parseReviewText} from '@domain/dtos/review/helpers';
+import {parseString} from '@domain/dtos/shared';
 import {ICreateReviewDto} from '@domain/interfaces/review.interfaces';
 
 export class CreateReviewDto {
@@ -13,11 +13,10 @@ export class CreateReviewDto {
     static create(object?: ICreateReviewDto): [string?, CreateReviewDto?] {
         if (!object) return [INVALID_OBJECT_ERROR];
 
-        const [apiBookIdError, apiBookId = ''] = isValidString(
+        const [apiBookIdError, apiBookId = ''] = parseString(
             'apiBookId',
             object.apiBookId,
-            0,
-            15
+            {max: 15}
         );
         if (apiBookIdError) return [apiBookIdError];
 

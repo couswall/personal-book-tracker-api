@@ -1,11 +1,11 @@
 export interface ICreateReviewDto {
-    apiBookId?: string;
+    apiBookId?: unknown;
     rating?: unknown;
-    review?: string | null;
+    review?: unknown;
 }
 
 export interface IUpdateReviewDto {
-    id?: number | string;
+    id?: unknown;
     rating?: unknown;
-    review?: string | null;
+    review?: unknown;
 }
