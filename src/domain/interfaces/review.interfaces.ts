@@ -1,3 +1,5 @@
+import {IPagination} from '@domain/interfaces/pagination.interfaces';
+
 export interface ICreateReviewDto {
     apiBookId?: unknown;
     rating?: unknown;
@@ -47,4 +49,21 @@ export interface IGetBookReviewsDto {
     apiBookId?: unknown;
     page?: unknown;
     limit?: unknown;
+}
+
+export interface IGetBookReviewsQuery extends IPagination {
+    apiBookId: string;
+    userId: number;
+}
+
+export interface IReviewListItem {
+    id: number;
+    rating: number;
+    review: string | null;
+    createdAt: Date;
+    updatedAt: Date;
+    user: {id: number; username: string};
+    likeCount: number;
+    commentCount: number;
+    likedByMe: boolean;
 }

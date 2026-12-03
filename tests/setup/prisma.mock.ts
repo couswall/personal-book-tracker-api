@@ -44,6 +44,8 @@ jest.mock('@data/postgres', () => {
             update: jest.fn(),
             delete: jest.fn(),
             aggregate: jest.fn(),
+            findMany: jest.fn(),
+            count: jest.fn(),
         },
     };
     mockPrisma.$transaction = jest.fn((callback: (tx: unknown) => unknown) =>

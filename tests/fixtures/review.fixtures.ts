@@ -1,8 +1,11 @@
 import {ReviewEntity} from '@domain/entities';
+import {IPaginatedResult} from '@domain/interfaces/pagination.interfaces';
 import {
     ICreateReviewData,
+    IGetBookReviewsQuery,
     IReviewFromObject,
     IReviewKey,
+    IReviewListItem,
     IUpdateReviewData,
 } from '@domain/interfaces/review.interfaces';
 
@@ -28,3 +31,36 @@ export const createReviewData: ICreateReviewData = {
 };
 
 export const updateReviewData: IUpdateReviewData = {...reviewKey, rating: 5};
+
+export const getBookReviewsQuery: IGetBookReviewsQuery = {
+    apiBookId: 'abc123',
+    userId: 1,
+    page: 1,
+    limit: 10,
+};
+
+export const reviewListRow = {
+    ...reviewObject,
+    user: {id: 1, username: 'reader'},
+    _count: {likes: 3, comments: 2},
+    likes: [{id: 7}],
+};
+
+export const reviewListItem: IReviewListItem = {
+    id: reviewObject.id,
+    rating: reviewObject.rating,
+    review: reviewObject.review,
+    createdAt: reviewObject.createdAt,
+    updatedAt: reviewObject.updatedAt,
+    user: {id: 1, username: 'reader'},
+    likeCount: 3,
+    commentCount: 2,
+    likedByMe: true,
+};
+
+export const bookReviewsPage: IPaginatedResult<IReviewListItem> = {
+    page: 1,
+    limit: 10,
+    total: 1,
+    items: [reviewListItem],
+};

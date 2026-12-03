@@ -1,12 +1,17 @@
 import {ReviewEntity} from '@domain/entities';
+import {IPaginatedResult} from '@domain/interfaces/pagination.interfaces';
 import {
     ICreateReviewData,
+    IGetBookReviewsQuery,
     IReviewKey,
+    IReviewListItem,
     IUpdateReviewData,
 } from '@domain/interfaces/review.interfaces';
 import {ReviewRepository} from '@domain/repositories/review.repository';
 import {
+    bookReviewsPage,
     createReviewData,
+    getBookReviewsQuery,
     reviewEntity,
     reviewKey,
     updateReviewData,
@@ -23,6 +28,11 @@ describe('review.repository tests', () => {
         async delete(_key: IReviewKey): Promise<ReviewEntity> {
             return reviewEntity;
         }
+        async getByBook(
+            _query: IGetBookReviewsQuery
+        ): Promise<IPaginatedResult<IReviewListItem>> {
+            return bookReviewsPage;
+        }
     }
 
     const repository = new MockReviewRepository();
@@ -31,6 +41,7 @@ describe('review.repository tests', () => {
         expect(typeof repository.create).toBe('function');
         expect(typeof repository.update).toBe('function');
         expect(typeof repository.delete).toBe('function');
+        expect(typeof repository.getByBook).toBe('function');
     });
 
     test.each([
@@ -39,5 +50,11 @@ describe('review.repository tests', () => {
         ['delete', () => repository.delete(reviewKey)],
     ])('%s() should return a ReviewEntity', async (_name, call) => {
         await expect(call()).resolves.toBeInstanceOf(ReviewEntity);
+    });
+
+    test('getByBook() should return a page of reviews', async () => {
+        await expect(repository.getByBook(getBookReviewsQuery)).resolves.toEqual(
+            bookReviewsPage
+        );
     });
 });

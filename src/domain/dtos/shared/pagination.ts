@@ -1,11 +1,7 @@
 import {PAGINATION} from '@domain/constants/pagination.constants';
 import {parseIntInRange, parseNumericParam} from '@domain/dtos/shared/number.validators';
 import {ParseResult} from '@domain/dtos/shared/types';
-
-export interface IPagination {
-    page: number;
-    limit: number;
-}
+import {IPagination} from '@domain/interfaces/pagination.interfaces';
 
 export interface IPaginationQuery {
     page?: unknown;

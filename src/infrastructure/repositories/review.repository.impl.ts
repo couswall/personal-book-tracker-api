@@ -1,8 +1,11 @@
 import {ReviewDatasource} from '@domain/datasources/review.datasource';
 import {ReviewEntity} from '@domain/entities';
+import {IPaginatedResult} from '@domain/interfaces/pagination.interfaces';
 import {
     ICreateReviewData,
+    IGetBookReviewsQuery,
     IReviewKey,
+    IReviewListItem,
     IUpdateReviewData,
 } from '@domain/interfaces/review.interfaces';
 import {ReviewRepository} from '@domain/repositories/review.repository';
@@ -20,5 +23,9 @@ export class ReviewRepositoryImpl implements ReviewRepository {
 
     delete(key: IReviewKey): Promise<ReviewEntity> {
         return this.datasource.delete(key);
+    }
+
+    getByBook(query: IGetBookReviewsQuery): Promise<IPaginatedResult<IReviewListItem>> {
+        return this.datasource.getByBook(query);
     }
 }

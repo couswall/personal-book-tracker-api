@@ -2,9 +2,13 @@ import {Prisma} from '@/generated/prisma';
 import {ReviewDatasource} from '@domain/datasources/review.datasource';
 import {ReviewEntity} from '@domain/entities';
 import {CustomError} from '@domain/errors/custom.error';
+import {IPaginatedResult} from '@domain/interfaces/pagination.interfaces';
 import {
     ICreateReviewData,
+    IGetBookReviewsQuery,
+    IReviewFromObject,
     IReviewKey,
+    IReviewListItem,
     IUpdateReviewData,
 } from '@domain/interfaces/review.interfaces';
 import {ERROR_MESSAGES} from '@infrastructure/constants';
@@ -16,6 +20,25 @@ const {ALREADY_EXISTS, NOT_FOUND} = ERROR_MESSAGES.REVIEW;
 /** P2025 = "no row matched the where": the review doesn't exist or isn't the user's. */
 const toNotFound = (error: unknown): unknown =>
     isPrismaError(error, 'P2025') ? CustomError.notFound(NOT_FOUND) : error;
+
+interface IReviewListRow extends IReviewFromObject {
+    user: {id: number; username: string};
+    _count: {likes: number; comments: number};
+    likes: {id: number}[];
+}
+
+const toReviewListItem = ({
+    bookId: _bookId,
+    userId: _userId,
+    _count,
+    likes,
+    ...review
+}: IReviewListRow): IReviewListItem => ({
+    ...review,
+    likeCount: _count.likes,
+    commentCount: _count.comments,
+    likedByMe: likes.length > 0,
+});
 
 export class ReviewDatasourceImpl implements ReviewDatasource {
     async create(data: ICreateReviewData): Promise<ReviewEntity> {
@@ -57,6 +80,32 @@ export class ReviewDatasourceImpl implements ReviewDatasource {
         } catch (error) {
             throw toNotFound(error);
         }
+    }
+
+    async getByBook({
+        apiBookId,
+        userId,
+        page,
+        limit,
+    }: IGetBookReviewsQuery): Promise<IPaginatedResult<IReviewListItem>> {
+        const where = {book: {apiBookId, deletedAt: null}};
+
+        const [rows, total] = await Promise.all([
+            prisma.review.findMany({
+                where,
+                orderBy: [{createdAt: 'desc'}, {id: 'desc'}],
+                skip: (page - 1) * limit,
+                take: limit,
+                include: {
+                    user: {select: {id: true, username: true}},
+                    _count: {select: {likes: true, comments: true}},
+                    likes: {where: {userId}, select: {id: true}},
+                },
+            }),
+            prisma.review.count({where}),
+        ]);
+
+        return {page, limit, total, items: rows.map(toReviewListItem)};
     }
 
     /**
