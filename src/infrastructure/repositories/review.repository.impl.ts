@@ -1,0 +1,24 @@
+import {ReviewDatasource} from '@domain/datasources/review.datasource';
+import {ReviewEntity} from '@domain/entities';
+import {
+    ICreateReviewData,
+    IReviewKey,
+    IUpdateReviewData,
+} from '@domain/interfaces/review.interfaces';
+import {ReviewRepository} from '@domain/repositories/review.repository';
+
+export class ReviewRepositoryImpl implements ReviewRepository {
+    constructor(private readonly datasource: ReviewDatasource) {}
+
+    create(data: ICreateReviewData): Promise<ReviewEntity> {
+        return this.datasource.create(data);
+    }
+
+    update(data: IUpdateReviewData): Promise<ReviewEntity> {
+        return this.datasource.update(data);
+    }
+
+    delete(key: IReviewKey): Promise<ReviewEntity> {
+        return this.datasource.delete(key);
+    }
+}

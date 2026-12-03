@@ -4,6 +4,7 @@ jest.mock('@data/postgres', () => {
             findFirst: jest.fn(),
             findUnique: jest.fn(),
             create: jest.fn(),
+            update: jest.fn(),
         },
         bookshelfBook: {
             findFirst: jest.fn(),
@@ -37,6 +38,12 @@ jest.mock('@data/postgres', () => {
             delete: jest.fn(),
             findUnique: jest.fn(),
             findMany: jest.fn(),
+        },
+        review: {
+            create: jest.fn(),
+            update: jest.fn(),
+            delete: jest.fn(),
+            aggregate: jest.fn(),
         },
     };
     mockPrisma.$transaction = jest.fn((callback: (tx: unknown) => unknown) =>
