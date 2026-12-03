@@ -42,3 +42,9 @@ export interface IUpdateReviewData extends IReviewKey {
 export interface IReviewIdDto {
     id?: unknown;
 }
+
+export interface IGetBookReviewsDto {
+    apiBookId?: unknown;
+    page?: unknown;
+    limit?: unknown;
+}
