@@ -19,13 +19,13 @@ export interface IReadingChallengeData extends IReadingChallengeKey {
 }
 
 export interface ICreateReadingChallengeDto {
-    year?: number | string;
-    goal?: number | string;
+    year?: unknown;
+    goal?: unknown;
 }
 
 export interface IUpdateReadingChallengeDto {
     year?: number | string;
-    goal?: number | string;
+    goal?: unknown;
 }
 
 export interface IReadingChallengeYearDto {

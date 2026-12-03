@@ -58,6 +58,19 @@ describe('ReadingChallengeController.createReadingChallenge tests', () => {
         });
     });
 
+    test('should return 400 when the goal is a numeric string in the body', async () => {
+        mockRequest.body = {goal: '20'};
+
+        await run(controller.createReadingChallenge);
+
+        expect(prisma.readingChallenge.create).not.toHaveBeenCalled();
+        expect(mockResponse.status).toHaveBeenCalledWith(400);
+        expect(mockResponse.json).toHaveBeenCalledWith({
+            success: false,
+            error: {message: 'goal must be a number'},
+        });
+    });
+
     test('should return 400 when the user already has a challenge that year', async () => {
         mockRequest.body = {goal: 20};
         (prisma.readingChallenge.create as jest.Mock).mockRejectedValue(

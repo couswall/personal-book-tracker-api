@@ -1,6 +1,6 @@
 import {BOOK_DTO_ERRORS} from '@domain/constants/book.constants';
 import {INVALID_OBJECT_ERROR} from '@domain/constants/bookshelfBook.constants';
-import {isValidRequiredNumber, isValidString} from '@domain/dtos/book/helpers';
+import {optional, parseNumericParam, parseString} from '@domain/dtos/shared';
 import {ISearchBookDto, PrintTypeEnum} from '@domain/interfaces/book.interfaces';
 
 export class SearchBookDto {
@@ -14,32 +14,28 @@ export class SearchBookDto {
     static create(object: ISearchBookDto | undefined): [string?, SearchBookDto?] {
         if (!object) return [INVALID_OBJECT_ERROR];
         const {printType} = object;
-        let {searchText, page, maxResults} = object;
 
-        const [searchTextError, trimmedSearchText = ''] = isValidString(
+        const [searchTextError, searchText = ''] = parseString(
             'searchText',
-            searchText,
-            1,
-            50,
-            true
+            object.searchText,
+            {min: 1, max: 50}
         );
         if (searchTextError) return [searchTextError];
-        searchText = trimmedSearchText;
 
-        const [pageError, parsedPage] = isValidRequiredNumber('page', page, true);
+        // A null page/maxResults means "use the default".
+        const [pageError, page] = optional(object.page ?? undefined, (value) =>
+            parseNumericParam('page', value)
+        );
         if (pageError) return [pageError];
-        page = parsedPage;
 
         if (printType && !Object.values(PrintTypeEnum).includes(printType))
             return [BOOK_DTO_ERRORS.SEARCH_BOOK.PRINT_TYPE.TYPE];
 
-        const [maxResultError, parsedMaxResult] = isValidRequiredNumber(
-            'maxResults',
-            maxResults,
-            true
+        const [maxResultError, maxResults] = optional(
+            object.maxResults ?? undefined,
+            (value) => parseNumericParam('maxResults', value)
         );
         if (maxResultError) return [maxResultError];
-        maxResults = parsedMaxResult;
 
         return [undefined, new SearchBookDto(searchText, page, printType, maxResults)];
     }

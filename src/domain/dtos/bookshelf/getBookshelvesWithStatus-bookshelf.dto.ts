@@ -1,15 +1,13 @@
-import {isValidString} from '@domain/dtos/book/helpers';
+import {parseString} from '@domain/dtos/shared';
 
 export class GetBookshelvesWithStatusDto {
     constructor(public readonly apiBookId: string) {}
 
     static create(object: {apiBookId?: string}): [string?, GetBookshelvesWithStatusDto?] {
-        const [apiBookIdError, trimmedApiBookId = ''] = isValidString(
+        const [apiBookIdError, trimmedApiBookId = ''] = parseString(
             'apiBookId',
             object.apiBookId,
-            0,
-            15,
-            true
+            {max: 15}
         );
         if (apiBookIdError) return [apiBookIdError];
 

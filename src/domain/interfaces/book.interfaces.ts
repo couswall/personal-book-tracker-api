@@ -15,9 +15,9 @@ export enum PrintTypeEnum {
 
 export interface ISearchBookDto {
     searchText?: string;
-    page?: number;
+    page?: number | string;
     printType?: PrintTypeEnum;
-    maxResults?: number;
+    maxResults?: number | string;
 }
 
 export interface ISearchBookResponse {

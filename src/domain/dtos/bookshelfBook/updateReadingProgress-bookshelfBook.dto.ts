@@ -2,8 +2,8 @@ import {
     INVALID_OBJECT_ERROR,
     BOOKSHELF_BOOK_DTO_ERRORS,
 } from '@domain/constants/bookshelfBook.constants';
-import {isValidRequiredNumber} from '@domain/dtos/book/helpers';
 import {isReadingProgressType, parseFinishedAt} from '@domain/dtos/bookshelfBook/helpers';
+import {parseNumber} from '@domain/dtos/shared';
 import {
     IParsedFinish,
     IUpdateReadingProgressDto,
@@ -50,7 +50,7 @@ export class UpdateReadingProgressDto {
         if (!object) return [INVALID_OBJECT_ERROR];
         const {bookshelfBookId, value} = object;
 
-        const [bookshelfBookIdError, parsedBookshelfBookId = 0] = isValidRequiredNumber(
+        const [bookshelfBookIdError, parsedBookshelfBookId = 0] = parseNumber(
             'bookshelfBookId',
             bookshelfBookId
         );
@@ -60,7 +60,7 @@ export class UpdateReadingProgressDto {
             UpdateReadingProgressDto.parseProgressType(object.progressType);
         if (progressTypeError || !progressType) return [progressTypeError];
 
-        const [valueError, parsedValue = 0] = isValidRequiredNumber('value', value);
+        const [valueError, parsedValue = 0] = parseNumber('value', value);
         if (valueError) return [valueError];
 
         const [finishError, finish] = UpdateReadingProgressDto.parseFinish(object);

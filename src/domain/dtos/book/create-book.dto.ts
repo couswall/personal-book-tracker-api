@@ -1,9 +1,5 @@
 import {BOOK_DTO_ERRORS} from '@domain/constants/book.constants';
-import {
-    isValidNullString,
-    isValidString,
-    isValidStringArray,
-} from '@domain/dtos/book/helpers';
+import {parseNullableString, parseString, parseStringArray} from '@domain/dtos/shared';
 import {ICreateBookDtoObj} from '@domain/interfaces/book.interfaces';
 
 export class CreateBookDto {
@@ -32,27 +28,36 @@ export class CreateBookDto {
     }
 
     private static validateStrings(object: ICreateBookDtoObj): string | undefined {
-        const [apiBookIdError] = isValidString(
-            'apiBookId',
-            object.apiBookId,
-            2,
-            50,
-            true
-        );
+        const [apiBookIdError] = parseString('apiBookId', object.apiBookId, {
+            min: 2,
+            max: 50,
+        });
         if (apiBookIdError) return apiBookIdError;
-        const [titleError] = isValidString('title', object.title, 1, 80, true);
+        const [titleError] = parseString('title', object.title, {min: 1, max: 80});
         if (titleError) return titleError;
-        const subtitleError = isValidNullString('subtitle', object.subtitle, 3, 100);
+        const [subtitleError] = parseNullableString('subtitle', object.subtitle, {
+            min: 3,
+            max: 100,
+        });
         if (subtitleError) return subtitleError;
-        const authorsError = isValidStringArray('authors', object.authors);
+        const [authorsError] = parseStringArray('authors', object.authors);
         if (authorsError) return authorsError;
-        const descriptionError = isValidNullString('description', object.description, 3);
+        const [descriptionError] = parseNullableString(
+            'description',
+            object.description,
+            {min: 3}
+        );
         if (descriptionError) return descriptionError;
         if (object.publishedDate !== null && !(object.publishedDate instanceof Date))
             return BOOK_DTO_ERRORS.CREATE_BOOK.PUBLISHED_DATE.REQUIRED;
-        const categoriesError = isValidStringArray('categories', object.categories);
+        const [categoriesError] = parseStringArray('categories', object.categories);
         if (categoriesError) return categoriesError;
-        return isValidNullString('coverImageUrl', object.coverImageUrl, 3);
+        const [coverImageUrlError] = parseNullableString(
+            'coverImageUrl',
+            object.coverImageUrl,
+            {min: 3}
+        );
+        return coverImageUrlError;
     }
 
     static validate(object: ICreateBookDtoObj): string | undefined {

@@ -15,7 +15,7 @@ export class CreateReadingChallengeDto {
         if (!object) return [INVALID_OBJECT_ERROR];
         const {year = now.getUTCFullYear(), goal} = object;
 
-        const [yearError, parsedYear = 0] = parseEditableYear(year, now);
+        const [yearError, parsedYear = 0] = parseEditableYear(year, now, 'body');
         if (yearError) return [yearError];
 
         const [goalError, parsedGoal = 0] = parseGoal(goal);

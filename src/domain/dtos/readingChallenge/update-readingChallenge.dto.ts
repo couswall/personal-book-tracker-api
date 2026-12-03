@@ -14,7 +14,7 @@ export class UpdateReadingChallengeDto {
     ): [string?, UpdateReadingChallengeDto?] {
         if (!object) return [INVALID_OBJECT_ERROR];
 
-        const [yearError, parsedYear = 0] = parseEditableYear(object.year, now);
+        const [yearError, parsedYear = 0] = parseEditableYear(object.year, now, 'param');
         if (yearError) return [yearError];
 
         const [goalError, parsedGoal = 0] = parseGoal(object.goal);

@@ -11,7 +11,7 @@ export class ReadingChallengeYearDto {
     ): [string?, ReadingChallengeYearDto?] {
         if (!object) return [INVALID_OBJECT_ERROR];
 
-        const [yearError, parsedYear = 0] = parseYear(object.year);
+        const [yearError, parsedYear = 0] = parseYear(object.year, 'param');
         if (yearError) return [yearError];
 
         return [undefined, new ReadingChallengeYearDto(parsedYear)];
