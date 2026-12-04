@@ -65,6 +65,9 @@ export const ERROR_MESSAGES = {
         ALREADY_EXISTS: 'You have already reviewed this book',
         NOT_FOUND: 'Review not found',
     },
+    REVIEW_COMMENT: {
+        NOT_FOUND: 'Comment not found',
+    },
     READING_SESSION: {
         FINISHED_BEFORE_STARTED:
             'finishedAt cannot be earlier than the day the book was started',

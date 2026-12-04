@@ -6,3 +6,4 @@ export * from './bookshelfBook.fixtures';
 export * from './readingSession.fixtures';
 export * from './readingChallenge.fixtures';
 export * from './review.fixtures';
+export * from './reviewComment.fixtures';
