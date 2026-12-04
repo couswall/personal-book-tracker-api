@@ -25,3 +25,5 @@ export * from './review/create-review';
 export * from './review/update-review';
 export * from './review/delete-review';
 export * from './review/getBookReviews-review';
+export * from './review/like-review';
+export * from './review/unlike-review';

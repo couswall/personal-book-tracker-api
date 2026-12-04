@@ -12,6 +12,8 @@ import {
     CreateReview,
     DeleteReview,
     GetBookReviews,
+    LikeReview,
+    UnlikeReview,
     UpdateReview,
 } from '@domain/use-cases';
 import {requireAuthUserId, sendBadRequest} from '@presentation/helpers';
@@ -113,6 +115,50 @@ export class ReviewController {
                     success: true,
                     message: 'Review deleted successfully',
                     data: {review},
+                })
+            )
+            .catch((error) => CustomError.handleError(error, res));
+    };
+
+    public likeReview = (req: Request, res: Response) => {
+        const userId = requireAuthUserId(res);
+        if (!userId) return;
+
+        const [errorMsg, dto] = ReviewIdDto.create({id: req.params.id});
+        if (errorMsg || !dto) {
+            sendBadRequest(res, errorMsg);
+            return;
+        }
+
+        new LikeReview(this.repository)
+            .execute(dto, userId)
+            .then((like) =>
+                res.status(200).json({
+                    success: true,
+                    message: 'Review liked successfully',
+                    data: {like},
+                })
+            )
+            .catch((error) => CustomError.handleError(error, res));
+    };
+
+    public unlikeReview = (req: Request, res: Response) => {
+        const userId = requireAuthUserId(res);
+        if (!userId) return;
+
+        const [errorMsg, dto] = ReviewIdDto.create({id: req.params.id});
+        if (errorMsg || !dto) {
+            sendBadRequest(res, errorMsg);
+            return;
+        }
+
+        new UnlikeReview(this.repository)
+            .execute(dto, userId)
+            .then((like) =>
+                res.status(200).json({
+                    success: true,
+                    message: 'Review unliked successfully',
+                    data: {like},
                 })
             )
             .catch((error) => CustomError.handleError(error, res));

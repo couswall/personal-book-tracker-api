@@ -11,9 +11,17 @@ import {
     CreateReview,
     DeleteReview,
     GetBookReviews,
+    LikeReview,
+    UnlikeReview,
     UpdateReview,
 } from '@domain/use-cases';
-import {bookEntity, bookReviewsPage, reviewEntity} from '@tests/fixtures';
+import {
+    bookEntity,
+    bookReviewsPage,
+    likedStatus,
+    reviewEntity,
+    unlikedStatus,
+} from '@tests/fixtures';
 
 describe('review use cases', () => {
     const repository: jest.Mocked<ReviewRepository> = {
@@ -110,5 +118,29 @@ describe('review use cases', () => {
             page: 2,
             limit: 5,
         });
+    });
+
+    test('LikeReview should like the review for the authenticated user', async () => {
+        repository.like.mockResolvedValue(likedStatus);
+
+        const result = await new LikeReview(repository).execute(
+            new ReviewIdDto(7),
+            userId
+        );
+
+        expect(result).toBe(likedStatus);
+        expect(repository.like).toHaveBeenCalledWith({id: 7, userId});
+    });
+
+    test('UnlikeReview should remove the like of the authenticated user', async () => {
+        repository.unlike.mockResolvedValue(unlikedStatus);
+
+        const result = await new UnlikeReview(repository).execute(
+            new ReviewIdDto(7),
+            userId
+        );
+
+        expect(result).toBe(unlikedStatus);
+        expect(repository.unlike).toHaveBeenCalledWith({id: 7, userId});
     });
 });

@@ -20,6 +20,8 @@ export class ReviewRoutes {
         router.post('/', [validateJWT], controller.createReview);
         router.patch('/:id', [validateJWT], controller.updateReview);
         router.delete('/:id', [validateJWT], controller.deleteReview);
+        router.post('/:id/like', [validateJWT], controller.likeReview);
+        router.delete('/:id/like', [validateJWT], controller.unlikeReview);
 
         return router;
     }
