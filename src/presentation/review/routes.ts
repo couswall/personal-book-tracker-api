@@ -23,6 +23,7 @@ export class ReviewRoutes {
         );
 
         router.get('/book/:apiBookId', [validateJWT], controller.getBookReviews);
+        router.get('/book/:apiBookId/mine', [validateJWT], controller.getMyBookReview);
         router.post('/', [validateJWT], controller.createReview);
         router.patch('/:id', [validateJWT], controller.updateReview);
         router.delete('/:id', [validateJWT], controller.deleteReview);

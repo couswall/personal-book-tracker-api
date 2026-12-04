@@ -4,6 +4,8 @@ import {
     reviewIdParameter,
     successResponse,
 } from '@config/swagger/review/review.helpers.swagger';
+import {REVIEW_COMMENT_MAX_LENGTH} from '@domain/constants/reviewComment.constants';
+import {MAX_DB_INT} from '@domain/dtos/shared';
 
 const tags = ['ReviewComment'];
 const security = [{bearerAuth: []}];
@@ -12,7 +14,7 @@ const commentIdParameter = {
     name: 'commentId',
     in: 'path',
     required: true,
-    schema: {type: 'integer', minimum: 1, maximum: 2147483647},
+    schema: {type: 'integer', minimum: 1, maximum: MAX_DB_INT},
     example: 1,
 };
 
@@ -27,7 +29,7 @@ const contentBody = {
                     content: {
                         type: 'string',
                         minLength: 1,
-                        maxLength: 1000,
+                        maxLength: REVIEW_COMMENT_MAX_LENGTH,
                         example: 'I agree with this review',
                     },
                 },

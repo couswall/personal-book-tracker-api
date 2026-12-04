@@ -2,6 +2,8 @@ import {IBookReviewStats} from '@domain/interfaces/book.interfaces';
 
 export const EMPTY_REVIEW_STATS: IBookReviewStats = {averageRating: 0, reviewCount: 0};
 
+export const API_BOOK_ID_MAX_LENGTH = 15;
+
 export const BOOK_DTO_ERRORS = {
     SEARCH_BOOK: {
         SEARCH_TEXT: {

@@ -3,6 +3,7 @@ import {ReviewEntity} from '@domain/entities';
 import {CustomError} from '@domain/errors/custom.error';
 import {IPaginatedResult} from '@domain/interfaces/pagination.interfaces';
 import {
+    IBookReviewKey,
     ICreateReviewData,
     IGetBookReviewsQuery,
     IReviewKey,
@@ -87,6 +88,17 @@ export class ReviewDatasourceImpl implements ReviewDatasource {
         ]);
 
         return {page, limit, total, items: rows.map(toReviewListItem)};
+    }
+
+    async getMineByBook({
+        apiBookId,
+        userId,
+    }: IBookReviewKey): Promise<IReviewListItem | null> {
+        const row = await prisma.review.findFirst({
+            where: {userId, book: {apiBookId, deletedAt: null}},
+            include: reviewListInclude(userId),
+        });
+        return row ? toReviewListItem(row) : null;
     }
 
     async like({id, userId}: IReviewKey): Promise<IReviewLikeStatus> {

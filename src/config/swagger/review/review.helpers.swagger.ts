@@ -1,17 +1,38 @@
+import {API_BOOK_ID_MAX_LENGTH} from '@domain/constants/book.constants';
+import {PAGINATION} from '@domain/constants/pagination.constants';
+import {MAX_DB_INT} from '@domain/dtos/shared';
+
 export const reviewIdParameter = {
     name: 'id',
     in: 'path',
     required: true,
-    schema: {type: 'integer', minimum: 1, maximum: 2147483647},
+    schema: {type: 'integer', minimum: 1, maximum: MAX_DB_INT},
     example: 1,
 };
 
+export const apiBookIdParameter = {
+    name: 'apiBookId',
+    in: 'path',
+    required: true,
+    schema: {type: 'string', maxLength: API_BOOK_ID_MAX_LENGTH},
+    example: 'OXf3o_EBrxYC',
+};
+
 export const paginationParameters = [
-    {name: 'page', in: 'query', schema: {type: 'integer', minimum: 1, default: 1}},
+    {
+        name: 'page',
+        in: 'query',
+        schema: {type: 'integer', minimum: 1, default: PAGINATION.DEFAULT_PAGE},
+    },
     {
         name: 'limit',
         in: 'query',
-        schema: {type: 'integer', minimum: 1, maximum: 50, default: 10},
+        schema: {
+            type: 'integer',
+            minimum: 1,
+            maximum: PAGINATION.MAX_LIMIT,
+            default: PAGINATION.DEFAULT_LIMIT,
+        },
     },
 ];
 
@@ -25,7 +46,8 @@ export const successResponse = (
     description: string,
     message: string,
     dataKey: string,
-    schema: string
+    schema: string,
+    nullable = false
 ) => ({
     description,
     content: {
@@ -38,7 +60,12 @@ export const successResponse = (
                     data: {
                         type: 'object',
                         properties: {
-                            [dataKey]: {$ref: `#/components/schemas/${schema}`},
+                            [dataKey]: nullable
+                                ? {
+                                      allOf: [{$ref: `#/components/schemas/${schema}`}],
+                                      nullable: true,
+                                  }
+                                : {$ref: `#/components/schemas/${schema}`},
                         },
                     },
                 },

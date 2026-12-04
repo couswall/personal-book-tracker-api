@@ -1,6 +1,7 @@
 import {
     CreateReviewDto,
     GetBookReviewsDto,
+    GetMyBookReviewDto,
     ReviewIdDto,
     UpdateReviewDto,
 } from '@domain/dtos';
@@ -25,6 +26,10 @@ export interface GetBookReviewsUseCase {
         dto: GetBookReviewsDto,
         userId: number
     ): Promise<IPaginatedResult<IReviewListItem>>;
+}
+
+export interface GetMyBookReviewUseCase {
+    execute(dto: GetMyBookReviewDto, userId: number): Promise<IReviewListItem | null>;
 }
 
 export interface LikeReviewUseCase {

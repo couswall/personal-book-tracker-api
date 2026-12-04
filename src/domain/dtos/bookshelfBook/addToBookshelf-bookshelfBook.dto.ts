@@ -1,5 +1,5 @@
 import {parseFinishedAt} from '@domain/dtos/bookshelfBook/helpers';
-import {parseNumber, parseString} from '@domain/dtos/shared';
+import {parseApiBookId, parseNumber, parseString} from '@domain/dtos/shared';
 import {IAddToBookshelfDto} from '@domain/interfaces/bookshelfBook.interfaces';
 
 export class AddToBookshelfDto {
@@ -27,11 +27,7 @@ export class AddToBookshelfDto {
         );
         if (bookshelfIdError) return [bookshelfIdError];
 
-        const [apiBookIdError, trimmedApiBookId = ''] = parseString(
-            'apiBookId',
-            apiBookId,
-            {max: 15}
-        );
+        const [apiBookIdError, trimmedApiBookId = ''] = parseApiBookId(apiBookId);
         if (apiBookIdError) return [apiBookIdError];
         apiBookId = trimmedApiBookId;
 

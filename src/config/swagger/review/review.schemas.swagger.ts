@@ -1,3 +1,5 @@
+import {REVIEW_RATING} from '@domain/constants/review.constants';
+
 const timestamps = {
     createdAt: {type: 'string', format: 'date-time'},
     updatedAt: {type: 'string', format: 'date-time'},
@@ -29,7 +31,12 @@ export const reviewSchemas = {
             id: {type: 'integer', example: 1},
             bookId: {type: 'integer', example: 5},
             userId: {type: 'integer', example: 2},
-            rating: {type: 'integer', minimum: 1, maximum: 5, example: 4},
+            rating: {
+                type: 'integer',
+                minimum: REVIEW_RATING.MIN,
+                maximum: REVIEW_RATING.MAX,
+                example: 4,
+            },
             review: {type: 'string', nullable: true, example: 'Great book'},
             ...timestamps,
         },

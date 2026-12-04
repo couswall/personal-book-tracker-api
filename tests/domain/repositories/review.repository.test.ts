@@ -1,6 +1,7 @@
 import {ReviewEntity} from '@domain/entities';
 import {IPaginatedResult} from '@domain/interfaces/pagination.interfaces';
 import {
+    IBookReviewKey,
     ICreateReviewData,
     IGetBookReviewsQuery,
     IReviewKey,
@@ -10,6 +11,7 @@ import {
 } from '@domain/interfaces/review.interfaces';
 import {ReviewRepository} from '@domain/repositories/review.repository';
 import {
+    bookReviewKey,
     bookReviewsPage,
     createReviewData,
     getBookReviewsQuery,
@@ -37,6 +39,9 @@ describe('review.repository tests', () => {
         ): Promise<IPaginatedResult<IReviewListItem>> {
             return bookReviewsPage;
         }
+        async getMineByBook(_key: IBookReviewKey): Promise<IReviewListItem | null> {
+            return reviewListItem;
+        }
         async like(_key: IReviewKey): Promise<IReviewLikeStatus> {
             return likedStatus;
         }
@@ -52,6 +57,7 @@ describe('review.repository tests', () => {
         expect(typeof repository.update).toBe('function');
         expect(typeof repository.delete).toBe('function');
         expect(typeof repository.getByBook).toBe('function');
+        expect(typeof repository.getMineByBook).toBe('function');
         expect(typeof repository.like).toBe('function');
         expect(typeof repository.unlike).toBe('function');
     });
@@ -70,6 +76,12 @@ describe('review.repository tests', () => {
     test('getByBook() should return a page of reviews', async () => {
         await expect(repository.getByBook(getBookReviewsQuery)).resolves.toEqual(
             bookReviewsPage
+        );
+    });
+
+    test('getMineByBook() should return the user review', async () => {
+        await expect(repository.getMineByBook(bookReviewKey)).resolves.toEqual(
+            reviewListItem
         );
     });
 

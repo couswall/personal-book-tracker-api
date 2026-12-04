@@ -1,6 +1,7 @@
 import {ReviewEntity} from '@domain/entities';
 import {IPaginatedResult} from '@domain/interfaces/pagination.interfaces';
 import {
+    IBookReviewKey,
     ICreateReviewData,
     IGetBookReviewsQuery,
     IReviewKey,
@@ -16,6 +17,7 @@ export abstract class ReviewRepository {
     abstract getByBook(
         query: IGetBookReviewsQuery
     ): Promise<IPaginatedResult<IReviewListItem>>;
+    abstract getMineByBook(key: IBookReviewKey): Promise<IReviewListItem | null>;
     abstract like(key: IReviewKey): Promise<IReviewLikeStatus>;
     abstract unlike(key: IReviewKey): Promise<IReviewLikeStatus>;
 }

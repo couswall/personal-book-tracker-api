@@ -1,17 +1,19 @@
 import {
+    apiBookIdParameter,
     errorResponses,
     paginationParameters,
     reviewIdParameter,
     successResponse,
 } from '@config/swagger/review/review.helpers.swagger';
+import {REVIEW_RATING, REVIEW_TEXT_MAX_LENGTH} from '@domain/constants/review.constants';
 
 const tags = ['Review'];
 const security = [{bearerAuth: []}];
 
 const ratingProperty = {
     type: 'integer',
-    minimum: 1,
-    maximum: 5,
+    minimum: REVIEW_RATING.MIN,
+    maximum: REVIEW_RATING.MAX,
     example: 4,
     description: 'Must be a JSON number; "4" is rejected',
 };
@@ -19,7 +21,7 @@ const ratingProperty = {
 const reviewTextProperty = {
     type: 'string',
     nullable: true,
-    maxLength: 5000,
+    maxLength: REVIEW_TEXT_MAX_LENGTH,
     example: 'Great book',
     description: 'Blank text is saved as null',
 };
@@ -73,22 +75,32 @@ export const reviewPaths = {
             tags,
             summary: 'List the reviews of a book, newest first',
             security,
-            parameters: [
-                {
-                    name: 'apiBookId',
-                    in: 'path',
-                    required: true,
-                    schema: {type: 'string'},
-                    example: 'OXf3o_EBrxYC',
-                },
-                ...paginationParameters,
-            ],
+            parameters: [apiBookIdParameter, ...paginationParameters],
             responses: {
                 200: successResponse(
                     'A page of reviews (empty when the book has none)',
                     'Reviews fetched successfully',
                     'reviews',
                     'ReviewPage'
+                ),
+                400: errorResponses[400],
+                401: errorResponses[401],
+            },
+        },
+    },
+    '/api/review/book/{apiBookId}/mine': {
+        get: {
+            tags,
+            summary: "Get the logged-in user's review of a book",
+            security,
+            parameters: [apiBookIdParameter],
+            responses: {
+                200: successResponse(
+                    'Your review, or null when you have not reviewed this book',
+                    'Review fetched successfully',
+                    'review',
+                    'ReviewListItem',
+                    true
                 ),
                 400: errorResponses[400],
                 401: errorResponses[401],

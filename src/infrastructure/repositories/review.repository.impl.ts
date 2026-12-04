@@ -2,6 +2,7 @@ import {ReviewDatasource} from '@domain/datasources/review.datasource';
 import {ReviewEntity} from '@domain/entities';
 import {IPaginatedResult} from '@domain/interfaces/pagination.interfaces';
 import {
+    IBookReviewKey,
     ICreateReviewData,
     IGetBookReviewsQuery,
     IReviewKey,
@@ -28,6 +29,10 @@ export class ReviewRepositoryImpl implements ReviewRepository {
 
     getByBook(query: IGetBookReviewsQuery): Promise<IPaginatedResult<IReviewListItem>> {
         return this.datasource.getByBook(query);
+    }
+
+    getMineByBook(key: IBookReviewKey): Promise<IReviewListItem | null> {
+        return this.datasource.getMineByBook(key);
     }
 
     like(key: IReviewKey): Promise<IReviewLikeStatus> {

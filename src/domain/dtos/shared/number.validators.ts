@@ -23,7 +23,7 @@ export const parseNumericParam = (field: string, value: unknown): ParseResult<nu
     return [undefined, parsed];
 };
 
-const MAX_DB_INT = 2_147_483_647;
+export const MAX_DB_INT = 2_147_483_647;
 
 const toIdCandidate = (value: unknown): number => {
     if (typeof value === 'number') return value;

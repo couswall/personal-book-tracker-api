@@ -49,6 +49,15 @@ export interface IGetBookReviewsDto {
     limit?: unknown;
 }
 
+export interface IGetMyBookReviewDto {
+    apiBookId?: unknown;
+}
+
+export interface IBookReviewKey {
+    apiBookId: string;
+    userId: number;
+}
+
 export interface IGetBookReviewsQuery extends IPagination {
     apiBookId: string;
     userId: number;

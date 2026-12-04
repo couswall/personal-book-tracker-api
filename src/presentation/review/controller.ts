@@ -2,6 +2,7 @@ import {Request, Response} from 'express';
 import {
     CreateReviewDto,
     GetBookReviewsDto,
+    GetMyBookReviewDto,
     ReviewIdDto,
     UpdateReviewDto,
 } from '@domain/dtos';
@@ -12,6 +13,7 @@ import {
     CreateReview,
     DeleteReview,
     GetBookReviews,
+    GetMyBookReview,
     LikeReview,
     UnlikeReview,
     UpdateReview,
@@ -67,6 +69,30 @@ export class ReviewController {
                     success: true,
                     message: 'Reviews fetched successfully',
                     data: {reviews},
+                })
+            )
+            .catch((error) => CustomError.handleError(error, res));
+    };
+
+    public getMyBookReview = (req: Request, res: Response) => {
+        const userId = requireAuthUserId(res);
+        if (!userId) return;
+
+        const [errorMsg, dto] = GetMyBookReviewDto.create({
+            apiBookId: req.params.apiBookId,
+        });
+        if (errorMsg || !dto) {
+            sendBadRequest(res, errorMsg);
+            return;
+        }
+
+        new GetMyBookReview(this.repository)
+            .execute(dto, userId)
+            .then((review) =>
+                res.status(200).json({
+                    success: true,
+                    message: 'Review fetched successfully',
+                    data: {review},
                 })
             )
             .catch((error) => CustomError.handleError(error, res));

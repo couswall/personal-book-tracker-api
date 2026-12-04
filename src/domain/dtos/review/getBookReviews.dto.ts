@@ -1,5 +1,5 @@
 import {INVALID_OBJECT_ERROR} from '@domain/constants/bookshelfBook.constants';
-import {parsePagination, parseString} from '@domain/dtos/shared';
+import {parseApiBookId, parsePagination} from '@domain/dtos/shared';
 import {IGetBookReviewsDto} from '@domain/interfaces/review.interfaces';
 
 export class GetBookReviewsDto {
@@ -12,11 +12,7 @@ export class GetBookReviewsDto {
     static create(object?: IGetBookReviewsDto): [string?, GetBookReviewsDto?] {
         if (!object) return [INVALID_OBJECT_ERROR];
 
-        const [apiBookIdError, apiBookId = ''] = parseString(
-            'apiBookId',
-            object.apiBookId,
-            {max: 15}
-        );
+        const [apiBookIdError, apiBookId = ''] = parseApiBookId(object.apiBookId);
         if (apiBookIdError) return [apiBookIdError];
 
         const [paginationError, pagination] = parsePagination(object);

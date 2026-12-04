@@ -1,6 +1,7 @@
 import {
     CreateReviewDto,
     GetBookReviewsDto,
+    GetMyBookReviewDto,
     ReviewIdDto,
     UpdateReviewDto,
 } from '@domain/dtos';
@@ -11,6 +12,7 @@ import {
     CreateReview,
     DeleteReview,
     GetBookReviews,
+    GetMyBookReview,
     LikeReview,
     UnlikeReview,
     UpdateReview,
@@ -30,6 +32,7 @@ describe('review use cases', () => {
         update: jest.fn(),
         delete: jest.fn(),
         getByBook: jest.fn(),
+        getMineByBook: jest.fn(),
         like: jest.fn(),
         unlike: jest.fn(),
     };
@@ -119,6 +122,32 @@ describe('review use cases', () => {
             page: 2,
             limit: 5,
         });
+    });
+
+    test("GetMyBookReview should ask for the authenticated user's review of the book", async () => {
+        repository.getMineByBook.mockResolvedValue(reviewListItem);
+
+        const result = await new GetMyBookReview(repository).execute(
+            new GetMyBookReviewDto('abc123'),
+            userId
+        );
+
+        expect(result).toBe(reviewListItem);
+        expect(repository.getMineByBook).toHaveBeenCalledWith({
+            apiBookId: 'abc123',
+            userId,
+        });
+    });
+
+    test('GetMyBookReview should return null when the user has not reviewed the book', async () => {
+        repository.getMineByBook.mockResolvedValue(null);
+
+        const result = await new GetMyBookReview(repository).execute(
+            new GetMyBookReviewDto('abc123'),
+            userId
+        );
+
+        expect(result).toBeNull();
     });
 
     test('LikeReview should like the review for the authenticated user', async () => {

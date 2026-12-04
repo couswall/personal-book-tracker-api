@@ -2,6 +2,7 @@ import {ReviewDatasource} from '@domain/datasources/review.datasource';
 import {ReviewEntity} from '@domain/entities';
 import {IPaginatedResult} from '@domain/interfaces/pagination.interfaces';
 import {
+    IBookReviewKey,
     ICreateReviewData,
     IGetBookReviewsQuery,
     IReviewKey,
@@ -10,6 +11,7 @@ import {
     IUpdateReviewData,
 } from '@domain/interfaces/review.interfaces';
 import {
+    bookReviewKey,
     bookReviewsPage,
     createReviewData,
     getBookReviewsQuery,
@@ -37,6 +39,9 @@ describe('review.datasource tests', () => {
         ): Promise<IPaginatedResult<IReviewListItem>> {
             return bookReviewsPage;
         }
+        async getMineByBook(_key: IBookReviewKey): Promise<IReviewListItem | null> {
+            return reviewListItem;
+        }
         async like(_key: IReviewKey): Promise<IReviewLikeStatus> {
             return likedStatus;
         }
@@ -52,6 +57,7 @@ describe('review.datasource tests', () => {
         expect(typeof datasource.update).toBe('function');
         expect(typeof datasource.delete).toBe('function');
         expect(typeof datasource.getByBook).toBe('function');
+        expect(typeof datasource.getMineByBook).toBe('function');
         expect(typeof datasource.like).toBe('function');
         expect(typeof datasource.unlike).toBe('function');
     });
@@ -70,6 +76,12 @@ describe('review.datasource tests', () => {
     test('getByBook() should return a page of reviews', async () => {
         await expect(datasource.getByBook(getBookReviewsQuery)).resolves.toEqual(
             bookReviewsPage
+        );
+    });
+
+    test('getMineByBook() should return the user review', async () => {
+        await expect(datasource.getMineByBook(bookReviewKey)).resolves.toEqual(
+            reviewListItem
         );
     });
 

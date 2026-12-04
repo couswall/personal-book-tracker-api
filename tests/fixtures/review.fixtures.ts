@@ -1,6 +1,7 @@
 import {ReviewEntity} from '@domain/entities';
 import {IPaginatedResult} from '@domain/interfaces/pagination.interfaces';
 import {
+    IBookReviewKey,
     ICreateReviewData,
     IGetBookReviewsQuery,
     IReviewFromObject,
@@ -39,6 +40,8 @@ export const getBookReviewsQuery: IGetBookReviewsQuery = {
     page: 1,
     limit: 10,
 };
+
+export const bookReviewKey: IBookReviewKey = {apiBookId: 'abc123', userId: 1};
 
 export const reviewListRow = {
     ...reviewObject,
