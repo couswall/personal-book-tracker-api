@@ -48,7 +48,7 @@ describe('BookDatasourceImpl.fetchByIdFromAPI', () => {
         expect(result.subtitle).toBe(apiBook.volumeInfo.subtitle ?? null);
         expect(result.description).toBe(apiBook.volumeInfo.description ?? null);
         expect(result.pageCount).toBe(apiBook.volumeInfo.pageCount ?? 0);
-        expect(result.averageRating).toBe(apiBook.volumeInfo.averageRating ?? 0);
+        expect(result.averageRating).toBe(0);
         expect(result.reviewCount).toBe(0);
         expect(result.deletedAt).toBeNull();
     });

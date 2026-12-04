@@ -1,5 +1,8 @@
 import {IBookFromAPI} from '@domain/interfaces/apiBook.interfaces';
-import {ICreateBookEntityFromObject} from '@domain/interfaces/book.interfaces';
+import {
+    IBookReviewStats,
+    ICreateBookEntityFromObject,
+} from '@domain/interfaces/book.interfaces';
 
 export const resolveImageUrl = (
     imageLinks: IBookFromAPI['volumeInfo']['imageLinks']
@@ -30,8 +33,21 @@ export const mapApiBookToObject = (
         coverImageUrl: resolveImageUrl(volumeInfo.imageLinks) ?? null,
         categories: volumeInfo.categories ?? [],
         pageCount: volumeInfo.pageCount ?? 0,
-        averageRating: volumeInfo.averageRating ?? 0,
-        reviewCount: volumeInfo.ratingsCount ?? 0,
+        averageRating: 0,
+        reviewCount: 0,
         deletedAt: null,
     };
 };
+
+export const toReviewStatsMap = (
+    localBooks: Pick<
+        ICreateBookEntityFromObject,
+        'apiBookId' | 'averageRating' | 'reviewCount'
+    >[]
+): Map<string, IBookReviewStats> =>
+    new Map(
+        localBooks.map(({apiBookId, averageRating, reviewCount}) => [
+            apiBookId,
+            {averageRating: averageRating ?? 0, reviewCount},
+        ])
+    );

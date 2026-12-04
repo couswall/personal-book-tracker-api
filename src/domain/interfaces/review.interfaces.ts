@@ -56,6 +56,12 @@ export interface IGetBookReviewsQuery extends IPagination {
     userId: number;
 }
 
+export interface IReviewListRow extends IReviewFromObject {
+    user: {id: number; username: string};
+    _count: {likes: number; comments: number};
+    likes: {id: number}[];
+}
+
 export interface IReviewListItem {
     id: number;
     rating: number;

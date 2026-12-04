@@ -2,6 +2,7 @@ jest.mock('@data/postgres', () => {
     const mockPrisma: Record<string, unknown> = {
         book: {
             findFirst: jest.fn(),
+            findMany: jest.fn(),
             findUnique: jest.fn(),
             create: jest.fn(),
             update: jest.fn(),

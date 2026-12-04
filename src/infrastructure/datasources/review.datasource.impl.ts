@@ -6,39 +6,14 @@ import {IPaginatedResult} from '@domain/interfaces/pagination.interfaces';
 import {
     ICreateReviewData,
     IGetBookReviewsQuery,
-    IReviewFromObject,
     IReviewKey,
     IReviewListItem,
     IUpdateReviewData,
 } from '@domain/interfaces/review.interfaces';
 import {ERROR_MESSAGES} from '@infrastructure/constants';
+import {toNotFound, toReviewListItem} from '@infrastructure/datasources/review.helpers';
 import {isPrismaError} from '@infrastructure/helpers/prisma.helpers';
 import {prisma} from '@data/postgres';
-
-const {ALREADY_EXISTS, NOT_FOUND} = ERROR_MESSAGES.REVIEW;
-
-/** P2025 = "no row matched the where": the review doesn't exist or isn't the user's. */
-const toNotFound = (error: unknown): unknown =>
-    isPrismaError(error, 'P2025') ? CustomError.notFound(NOT_FOUND) : error;
-
-interface IReviewListRow extends IReviewFromObject {
-    user: {id: number; username: string};
-    _count: {likes: number; comments: number};
-    likes: {id: number}[];
-}
-
-const toReviewListItem = ({
-    bookId: _bookId,
-    userId: _userId,
-    _count,
-    likes,
-    ...review
-}: IReviewListRow): IReviewListItem => ({
-    ...review,
-    likeCount: _count.likes,
-    commentCount: _count.comments,
-    likedByMe: likes.length > 0,
-});
 
 export class ReviewDatasourceImpl implements ReviewDatasource {
     async create(data: ICreateReviewData): Promise<ReviewEntity> {
@@ -50,7 +25,7 @@ export class ReviewDatasourceImpl implements ReviewDatasource {
             });
         } catch (error) {
             if (isPrismaError(error, 'P2002'))
-                throw CustomError.badRequest(ALREADY_EXISTS);
+                throw CustomError.badRequest(ERROR_MESSAGES.REVIEW.ALREADY_EXISTS);
             throw error;
         }
     }

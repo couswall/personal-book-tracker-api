@@ -7,6 +7,11 @@ export interface ISearchGoogleBook {
     imageCover?: string;
 }
 
+export interface IBookReviewStats {
+    averageRating: number;
+    reviewCount: number;
+}
+
 export enum PrintTypeEnum {
     All = 'all',
     Books = 'books',
