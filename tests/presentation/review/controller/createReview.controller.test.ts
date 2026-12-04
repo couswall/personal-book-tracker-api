@@ -76,7 +76,7 @@ describe('ReviewController.createReview tests', () => {
         expect(mockResponse.status).toHaveBeenCalledWith(400);
         expect(mockResponse.json).toHaveBeenCalledWith({
             success: false,
-            error: {message: 'rating must be a whole number between 1 and 5'},
+            error: {message: 'rating must be between 1 and 5 in steps of 0.5'},
         });
     });
 

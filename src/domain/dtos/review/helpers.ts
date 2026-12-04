@@ -1,8 +1,14 @@
 import {REVIEW_RATING, REVIEW_TEXT_MAX_LENGTH} from '@domain/constants/review.constants';
-import {parseIntInRange, parseNullableString, ParseResult} from '@domain/dtos/shared';
+import {parseNullableString, parseNumberInSteps, ParseResult} from '@domain/dtos/shared';
 
 export const parseRating = (rating: unknown): ParseResult<number> =>
-    parseIntInRange('rating', rating, REVIEW_RATING.MIN, REVIEW_RATING.MAX);
+    parseNumberInSteps(
+        'rating',
+        rating,
+        REVIEW_RATING.MIN,
+        REVIEW_RATING.MAX,
+        REVIEW_RATING.STEP
+    );
 
 export const parseReviewText = (review: unknown): ParseResult<string | null> => {
     if (review === undefined || review === null) return [undefined, null];

@@ -6,7 +6,7 @@ import {VALIDATION_MESSAGES} from '@domain/dtos/shared';
 describe('review DTOs', () => {
     const RATING_REQUIRED = VALIDATION_MESSAGES.required('rating');
     const RATING_NOT_A_NUMBER = VALIDATION_MESSAGES.number('rating');
-    const RATING_OUT_OF_RANGE = VALIDATION_MESSAGES.intInRange('rating', 1, 5);
+    const RATING_OUT_OF_RANGE = VALIDATION_MESSAGES.numberInSteps('rating', 1, 5, 0.5);
     const REVIEW_TOO_LONG = VALIDATION_MESSAGES.maxLength('review', 5000);
 
     describe('CreateReviewDto.create()', () => {
@@ -27,6 +27,13 @@ describe('review DTOs', () => {
 
             expect(error).toBeUndefined();
             expect(dto).toEqual({apiBookId: 'abc', rating: 5, review: null});
+        });
+
+        test('should accept a half-star rating', () => {
+            const [error, dto] = CreateReviewDto.create({apiBookId: 'abc', rating: 4.5});
+
+            expect(error).toBeUndefined();
+            expect(dto?.rating).toBe(4.5);
         });
 
         test('should save blank text as null', () => {
@@ -62,7 +69,7 @@ describe('review DTOs', () => {
             }
         );
 
-        test.each([0, 6, 2.5])('should reject the out-of-range rating %p', (rating) => {
+        test.each([0, 0.5, 6, 4.3])('should reject the invalid rating %p', (rating) => {
             expect(CreateReviewDto.create({apiBookId: 'abc', rating})).toEqual([
                 RATING_OUT_OF_RANGE,
             ]);
@@ -90,6 +97,13 @@ describe('review DTOs', () => {
             expect(error).toBeUndefined();
             expect(dto).toBeInstanceOf(UpdateReviewDto);
             expect(dto).toEqual({id: 7, rating: 2, review: undefined});
+        });
+
+        test('should accept a half-star rating', () => {
+            const [error, dto] = UpdateReviewDto.create({id: 7, rating: 3.5});
+
+            expect(error).toBeUndefined();
+            expect(dto?.rating).toBe(3.5);
         });
 
         test('should update only the text', () => {
@@ -126,6 +140,9 @@ describe('review DTOs', () => {
 
         test('should reject an invalid rating or text', () => {
             expect(UpdateReviewDto.create({id: 7, rating: 9})).toEqual([
+                RATING_OUT_OF_RANGE,
+            ]);
+            expect(UpdateReviewDto.create({id: 7, rating: 2.7})).toEqual([
                 RATING_OUT_OF_RANGE,
             ]);
             expect(UpdateReviewDto.create({id: 7, rating: '3'})).toEqual([

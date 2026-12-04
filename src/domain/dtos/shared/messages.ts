@@ -16,4 +16,6 @@ export const VALIDATION_MESSAGES = {
     id: (field: string): string => `${field} must be a positive whole number`,
     intInRange: (field: string, min: number, max: number): string =>
         `${field} must be a whole number between ${min} and ${max}`,
+    numberInSteps: (field: string, min: number, max: number, step: number): string =>
+        `${field} must be between ${min} and ${max} in steps of ${step}`,
 };

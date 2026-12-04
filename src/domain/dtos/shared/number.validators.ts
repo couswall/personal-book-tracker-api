@@ -54,3 +54,18 @@ export const parseIntInRange = (
     if (!isInRange) return [VALIDATION_MESSAGES.intInRange(field, min, max)];
     return [undefined, parsed];
 };
+
+export const parseNumberInSteps = (
+    field: string,
+    value: unknown,
+    min: number,
+    max: number,
+    step: number
+): ParseResult<number> => {
+    const [error, parsed] = parseNumber(field, value);
+    if (error || parsed === undefined) return [error];
+
+    const isValid = parsed >= min && parsed <= max && Number.isInteger(parsed / step);
+    if (!isValid) return [VALIDATION_MESSAGES.numberInSteps(field, min, max, step)];
+    return [undefined, parsed];
+};
