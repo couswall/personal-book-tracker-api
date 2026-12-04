@@ -2,7 +2,7 @@ import {prisma, prismaError} from '@tests/setup';
 import {Request, Response} from 'express';
 import {REVIEW_DTO_ERRORS} from '@domain/constants/review.constants';
 import {ERROR_MESSAGES} from '@infrastructure/constants';
-import {reviewEntity, reviewObject} from '@tests/fixtures';
+import {reviewEntity, reviewListItem, reviewListRow, reviewObject} from '@tests/fixtures';
 import {
     AUTH_USER_ID,
     createReviewControllerSetup,
@@ -36,7 +36,7 @@ describe('ReviewController update/delete tests', () => {
         test('should return 200 after changing the rating', async () => {
             mockRequest.body = {rating: 5};
             (prisma.review.update as jest.Mock).mockResolvedValue({
-                ...reviewObject,
+                ...reviewListRow,
                 rating: 5,
             });
 
@@ -45,18 +45,19 @@ describe('ReviewController update/delete tests', () => {
             expect(prisma.review.update).toHaveBeenCalledWith({
                 where: ownedReview,
                 data: {rating: 5, review: undefined},
+                include: expect.any(Object),
             });
             expect(mockResponse.status).toHaveBeenCalledWith(200);
             expect(mockResponse.json).toHaveBeenCalledWith({
                 success: true,
                 message: 'Review updated successfully',
-                data: {review: {...reviewEntity, rating: 5}},
+                data: {review: {...reviewListItem, rating: 5}},
             });
         });
 
         test('should use the id from the URL, not an id sent in the body', async () => {
             mockRequest.body = {id: 999, rating: 5};
-            (prisma.review.update as jest.Mock).mockResolvedValue(reviewObject);
+            (prisma.review.update as jest.Mock).mockResolvedValue(reviewListRow);
 
             await run(controller.updateReview);
 

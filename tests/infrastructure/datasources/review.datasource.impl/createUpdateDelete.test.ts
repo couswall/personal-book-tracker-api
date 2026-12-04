@@ -6,6 +6,8 @@ import {ReviewDatasourceImpl} from '@infrastructure/datasources/review/review.da
 import {
     createReviewData,
     reviewKey,
+    reviewListItem,
+    reviewListRow,
     reviewObject,
     updateReviewData,
 } from '@tests/fixtures';
@@ -14,6 +16,11 @@ describe('review.datasource.impl tests', () => {
     const datasource = new ReviewDatasourceImpl();
     const {ALREADY_EXISTS, NOT_FOUND} = ERROR_MESSAGES.REVIEW;
     const ownedReview = {where: {id: reviewKey.id, userId: reviewKey.userId}};
+    const include = {
+        user: {select: {id: true, username: true}},
+        _count: {select: {likes: true, comments: true}},
+        likes: {where: {userId: reviewKey.userId}, select: {id: true}},
+    };
 
     beforeEach(() => {
         jest.clearAllMocks();
@@ -36,13 +43,16 @@ describe('review.datasource.impl tests', () => {
     };
 
     describe('create()', () => {
-        test('should create the review, update the book rating and return a ReviewEntity', async () => {
-            (prisma.review.create as jest.Mock).mockResolvedValue(reviewObject);
+        test('should create the review, update the book rating and return it with its author and counts', async () => {
+            (prisma.review.create as jest.Mock).mockResolvedValue(reviewListRow);
 
             const result = await datasource.create(createReviewData);
 
-            expect(result).toBeInstanceOf(ReviewEntity);
-            expect(prisma.review.create).toHaveBeenCalledWith({data: createReviewData});
+            expect(result).toEqual(reviewListItem);
+            expect(prisma.review.create).toHaveBeenCalledWith({
+                data: createReviewData,
+                include,
+            });
             expectBookRatingUpdated(4.5, 2);
         });
 
@@ -64,14 +74,15 @@ describe('review.datasource.impl tests', () => {
 
     describe('update()', () => {
         test('should update only the user own review and recompute the book rating', async () => {
-            (prisma.review.update as jest.Mock).mockResolvedValue(reviewObject);
+            (prisma.review.update as jest.Mock).mockResolvedValue(reviewListRow);
 
             const result = await datasource.update(updateReviewData);
 
-            expect(result).toBeInstanceOf(ReviewEntity);
+            expect(result).toEqual(reviewListItem);
             expect(prisma.review.update).toHaveBeenCalledWith({
                 ...ownedReview,
                 data: {rating: updateReviewData.rating, review: undefined},
+                include,
             });
             expectBookRatingUpdated(4.5, 2);
         });

@@ -11,7 +11,11 @@ import {
     GetReviewComments,
     UpdateReviewComment,
 } from '@domain/use-cases';
-import {reviewCommentEntity, reviewCommentsPage} from '@tests/fixtures';
+import {
+    reviewCommentEntity,
+    reviewCommentListItem,
+    reviewCommentsPage,
+} from '@tests/fixtures';
 
 describe('review comment use cases', () => {
     const repository: jest.Mocked<ReviewCommentRepository> = {
@@ -27,14 +31,14 @@ describe('review comment use cases', () => {
     });
 
     test('CreateReviewComment should create the comment as the authenticated user', async () => {
-        repository.create.mockResolvedValue(reviewCommentEntity);
+        repository.create.mockResolvedValue(reviewCommentListItem);
 
         const result = await new CreateReviewComment(repository).execute(
             new CreateReviewCommentDto(7, 'Nice review'),
             userId
         );
 
-        expect(result).toBe(reviewCommentEntity);
+        expect(result).toBe(reviewCommentListItem);
         expect(repository.create).toHaveBeenCalledWith({
             reviewId: 7,
             userId,
@@ -43,14 +47,14 @@ describe('review comment use cases', () => {
     });
 
     test('UpdateReviewComment should pass the commentId as the id to update', async () => {
-        repository.update.mockResolvedValue(reviewCommentEntity);
+        repository.update.mockResolvedValue(reviewCommentListItem);
 
         const result = await new UpdateReviewComment(repository).execute(
             new UpdateReviewCommentDto(7, 3, 'Edited'),
             userId
         );
 
-        expect(result).toBe(reviewCommentEntity);
+        expect(result).toBe(reviewCommentListItem);
         expect(repository.update).toHaveBeenCalledWith({
             id: 3,
             reviewId: 7,

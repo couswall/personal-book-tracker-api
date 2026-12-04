@@ -1,5 +1,5 @@
 import {CreateReviewCommentDto} from '@domain/dtos';
-import {ReviewCommentEntity} from '@domain/entities';
+import {IReviewCommentListItem} from '@domain/interfaces/reviewComment.interfaces';
 import {ReviewCommentRepository} from '@domain/repositories/reviewComment.repository';
 import {CreateReviewCommentUseCase} from '@domain/use-cases/interfaces/reviewComment.interfaces';
 
@@ -9,7 +9,7 @@ export class CreateReviewComment implements CreateReviewCommentUseCase {
     execute(
         {reviewId, content}: CreateReviewCommentDto,
         userId: number
-    ): Promise<ReviewCommentEntity> {
+    ): Promise<IReviewCommentListItem> {
         return this.repository.create({reviewId, userId, content});
     }
 }

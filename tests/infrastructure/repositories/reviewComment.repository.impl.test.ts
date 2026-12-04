@@ -4,6 +4,7 @@ import {
     createReviewCommentData,
     getReviewCommentsQuery,
     reviewCommentEntity,
+    reviewCommentListItem,
     reviewCommentKey,
     reviewCommentsPage,
     updateReviewCommentData,
@@ -23,20 +24,20 @@ describe('reviewComment.repository.impl tests', () => {
     });
 
     test('create() should call datasource.create() and return its result', async () => {
-        mockDatasource.create.mockResolvedValue(reviewCommentEntity);
+        mockDatasource.create.mockResolvedValue(reviewCommentListItem);
 
         const result = await repository.create(createReviewCommentData);
 
-        expect(result).toBe(reviewCommentEntity);
+        expect(result).toBe(reviewCommentListItem);
         expect(mockDatasource.create).toHaveBeenCalledWith(createReviewCommentData);
     });
 
     test('update() should call datasource.update() and return its result', async () => {
-        mockDatasource.update.mockResolvedValue(reviewCommentEntity);
+        mockDatasource.update.mockResolvedValue(reviewCommentListItem);
 
         const result = await repository.update(updateReviewCommentData);
 
-        expect(result).toBe(reviewCommentEntity);
+        expect(result).toBe(reviewCommentListItem);
         expect(mockDatasource.update).toHaveBeenCalledWith(updateReviewCommentData);
     });
 

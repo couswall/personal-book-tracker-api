@@ -1,5 +1,4 @@
 import {Prisma} from '@/generated/prisma';
-import {ReviewEntity} from '@domain/entities';
 import {CustomError} from '@domain/errors/custom.error';
 import {
     IReviewFromObject,
@@ -32,13 +31,20 @@ export const recomputeBookRating = async (
     });
 };
 
-export const writeReviewAndRecomputeRating = (
-    write: (tx: Prisma.TransactionClient) => Promise<IReviewFromObject>
-): Promise<ReviewEntity> =>
+export const reviewListInclude = (userId: number) =>
+    ({
+        user: {select: {id: true, username: true}},
+        _count: {select: {likes: true, comments: true}},
+        likes: {where: {userId}, select: {id: true}},
+    }) satisfies Prisma.ReviewInclude;
+
+export const writeReviewAndRecomputeRating = <T extends IReviewFromObject>(
+    write: (tx: Prisma.TransactionClient) => Promise<T>
+): Promise<T> =>
     prisma.$transaction(async (tx) => {
         const review = await write(tx);
         await recomputeBookRating(tx, review.bookId);
-        return ReviewEntity.fromObject(review);
+        return review;
     });
 
 export const toReviewListItem = ({

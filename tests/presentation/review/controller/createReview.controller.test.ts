@@ -1,7 +1,7 @@
 import {prisma, prismaError} from '@tests/setup';
 import {Request, Response} from 'express';
 import {ERROR_MESSAGES} from '@infrastructure/constants';
-import {bookObj, reviewEntity, reviewObject} from '@tests/fixtures';
+import {bookObj, reviewListItem, reviewListRow} from '@tests/fixtures';
 import {
     AUTH_USER_ID,
     createReviewControllerSetup,
@@ -29,7 +29,7 @@ describe('ReviewController.createReview tests', () => {
     });
 
     test('should return 201 and save the review with the local book id', async () => {
-        (prisma.review.create as jest.Mock).mockResolvedValue(reviewObject);
+        (prisma.review.create as jest.Mock).mockResolvedValue(reviewListRow);
 
         await run(controller.createReview);
 
@@ -44,12 +44,13 @@ describe('ReviewController.createReview tests', () => {
                 rating: 4,
                 review: 'Great book',
             },
+            include: expect.any(Object),
         });
         expect(mockResponse.status).toHaveBeenCalledWith(201);
         expect(mockResponse.json).toHaveBeenCalledWith({
             success: true,
             message: 'Review created successfully',
-            data: {review: reviewEntity},
+            data: {review: reviewListItem},
         });
     });
 

@@ -16,17 +16,18 @@ import {
     likedStatus,
     reviewEntity,
     reviewKey,
+    reviewListItem,
     unlikedStatus,
     updateReviewData,
 } from '@tests/fixtures';
 
 describe('review.datasource tests', () => {
     class MockReviewDatasource implements ReviewDatasource {
-        async create(_data: ICreateReviewData): Promise<ReviewEntity> {
-            return reviewEntity;
+        async create(_data: ICreateReviewData): Promise<IReviewListItem> {
+            return reviewListItem;
         }
-        async update(_data: IUpdateReviewData): Promise<ReviewEntity> {
-            return reviewEntity;
+        async update(_data: IUpdateReviewData): Promise<IReviewListItem> {
+            return reviewListItem;
         }
         async delete(_key: IReviewKey): Promise<ReviewEntity> {
             return reviewEntity;
@@ -58,9 +59,12 @@ describe('review.datasource tests', () => {
     test.each([
         ['create', () => datasource.create(createReviewData)],
         ['update', () => datasource.update(updateReviewData)],
-        ['delete', () => datasource.delete(reviewKey)],
-    ])('%s() should return a ReviewEntity', async (_name, call) => {
-        await expect(call()).resolves.toBeInstanceOf(ReviewEntity);
+    ])('%s() should return the saved item with its author', async (_name, call) => {
+        await expect(call()).resolves.toEqual(reviewListItem);
+    });
+
+    test('delete() should return a ReviewEntity', async () => {
+        await expect(datasource.delete(reviewKey)).resolves.toBeInstanceOf(ReviewEntity);
     });
 
     test('getByBook() should return a page of reviews', async () => {

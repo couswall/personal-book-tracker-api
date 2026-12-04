@@ -6,6 +6,7 @@ import {
     getBookReviewsQuery,
     likedStatus,
     reviewEntity,
+    reviewListItem,
     reviewKey,
     updateReviewData,
 } from '@tests/fixtures';
@@ -26,20 +27,20 @@ describe('review.repository.impl tests', () => {
     });
 
     test('create() should call datasource.create() and return its result', async () => {
-        mockDatasource.create.mockResolvedValue(reviewEntity);
+        mockDatasource.create.mockResolvedValue(reviewListItem);
 
         const result = await repository.create(createReviewData);
 
-        expect(result).toBe(reviewEntity);
+        expect(result).toBe(reviewListItem);
         expect(mockDatasource.create).toHaveBeenCalledWith(createReviewData);
     });
 
     test('update() should call datasource.update() and return its result', async () => {
-        mockDatasource.update.mockResolvedValue(reviewEntity);
+        mockDatasource.update.mockResolvedValue(reviewListItem);
 
         const result = await repository.update(updateReviewData);
 
-        expect(result).toBe(reviewEntity);
+        expect(result).toBe(reviewListItem);
         expect(mockDatasource.update).toHaveBeenCalledWith(updateReviewData);
     });
 

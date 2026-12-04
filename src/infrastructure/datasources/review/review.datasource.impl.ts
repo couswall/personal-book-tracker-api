@@ -13,6 +13,7 @@ import {
 import {ERROR_MESSAGES, PRISMA_ERROR} from '@infrastructure/constants';
 import {
     mapReviewNotFoundError,
+    reviewListInclude,
     toLikeStatus,
     toReviewListItem,
     writeLikeAndGetStatus,
@@ -22,9 +23,12 @@ import {isPrismaError} from '@infrastructure/helpers/prisma.helpers';
 import {prisma} from '@data/postgres';
 
 export class ReviewDatasourceImpl implements ReviewDatasource {
-    async create(data: ICreateReviewData): Promise<ReviewEntity> {
+    async create(data: ICreateReviewData): Promise<IReviewListItem> {
         try {
-            return await writeReviewAndRecomputeRating((tx) => tx.review.create({data}));
+            const review = await writeReviewAndRecomputeRating((tx) =>
+                tx.review.create({data, include: reviewListInclude(data.userId)})
+            );
+            return toReviewListItem(review);
         } catch (error) {
             if (isPrismaError(error, PRISMA_ERROR.UNIQUE_VIOLATION))
                 throw CustomError.badRequest(ERROR_MESSAGES.REVIEW.ALREADY_EXISTS);
@@ -32,11 +36,21 @@ export class ReviewDatasourceImpl implements ReviewDatasource {
         }
     }
 
-    async update({id, userId, rating, review}: IUpdateReviewData): Promise<ReviewEntity> {
+    async update({
+        id,
+        userId,
+        rating,
+        review,
+    }: IUpdateReviewData): Promise<IReviewListItem> {
         try {
-            return await writeReviewAndRecomputeRating((tx) =>
-                tx.review.update({where: {id, userId}, data: {rating, review}})
+            const updated = await writeReviewAndRecomputeRating((tx) =>
+                tx.review.update({
+                    where: {id, userId},
+                    data: {rating, review},
+                    include: reviewListInclude(userId),
+                })
             );
+            return toReviewListItem(updated);
         } catch (error) {
             throw mapReviewNotFoundError(error);
         }
@@ -44,9 +58,10 @@ export class ReviewDatasourceImpl implements ReviewDatasource {
 
     async delete({id, userId}: IReviewKey): Promise<ReviewEntity> {
         try {
-            return await writeReviewAndRecomputeRating((tx) =>
+            const review = await writeReviewAndRecomputeRating((tx) =>
                 tx.review.delete({where: {id, userId}})
             );
+            return ReviewEntity.fromObject(review);
         } catch (error) {
             throw mapReviewNotFoundError(error);
         }
@@ -66,11 +81,7 @@ export class ReviewDatasourceImpl implements ReviewDatasource {
                 orderBy: [{createdAt: 'desc'}, {id: 'desc'}],
                 skip: (page - 1) * limit,
                 take: limit,
-                include: {
-                    user: {select: {id: true, username: true}},
-                    _count: {select: {likes: true, comments: true}},
-                    likes: {where: {userId}, select: {id: true}},
-                },
+                include: reviewListInclude(userId),
             }),
             prisma.review.count({where}),
         ]);

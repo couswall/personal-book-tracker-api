@@ -20,6 +20,7 @@ import {
     bookReviewsPage,
     likedStatus,
     reviewEntity,
+    reviewListItem,
     unlikedStatus,
 } from '@tests/fixtures';
 
@@ -51,11 +52,11 @@ describe('review use cases', () => {
 
         test('should find the local book and create the review with its id', async () => {
             bookRepository.findOrCreateByApiId.mockResolvedValue(bookEntity);
-            repository.create.mockResolvedValue(reviewEntity);
+            repository.create.mockResolvedValue(reviewListItem);
 
             const result = await useCase.execute(dto, userId);
 
-            expect(result).toBe(reviewEntity);
+            expect(result).toBe(reviewListItem);
             expect(bookRepository.findOrCreateByApiId).toHaveBeenCalledWith('abc123');
             expect(repository.create).toHaveBeenCalledWith({
                 userId,
@@ -75,14 +76,14 @@ describe('review use cases', () => {
     });
 
     test('UpdateReview should update the review of the authenticated user', async () => {
-        repository.update.mockResolvedValue(reviewEntity);
+        repository.update.mockResolvedValue(reviewListItem);
 
         const result = await new UpdateReview(repository).execute(
             new UpdateReviewDto(7, 5, undefined),
             userId
         );
 
-        expect(result).toBe(reviewEntity);
+        expect(result).toBe(reviewListItem);
         expect(repository.update).toHaveBeenCalledWith({
             id: 7,
             userId,

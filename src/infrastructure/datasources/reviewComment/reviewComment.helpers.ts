@@ -1,7 +1,16 @@
+import {Prisma} from '@/generated/prisma';
 import {CustomError} from '@domain/errors/custom.error';
 import {ERROR_MESSAGES, PRISMA_ERROR} from '@infrastructure/constants';
 import {isPrismaError} from '@infrastructure/helpers/prisma.helpers';
 import {prisma} from '@data/postgres';
+
+export const reviewCommentListSelect = {
+    id: true,
+    content: true,
+    createdAt: true,
+    updatedAt: true,
+    user: {select: {id: true, username: true}},
+} satisfies Prisma.ReviewCommentSelect;
 
 export const mapReviewCommentError = (error: unknown): unknown => {
     if (isPrismaError(error, PRISMA_ERROR.FOREIGN_KEY_VIOLATION))

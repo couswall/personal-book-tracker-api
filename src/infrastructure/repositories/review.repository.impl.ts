@@ -14,11 +14,11 @@ import {ReviewRepository} from '@domain/repositories/review.repository';
 export class ReviewRepositoryImpl implements ReviewRepository {
     constructor(private readonly datasource: ReviewDatasource) {}
 
-    create(data: ICreateReviewData): Promise<ReviewEntity> {
+    create(data: ICreateReviewData): Promise<IReviewListItem> {
         return this.datasource.create(data);
     }
 
-    update(data: IUpdateReviewData): Promise<ReviewEntity> {
+    update(data: IUpdateReviewData): Promise<IReviewListItem> {
         return this.datasource.update(data);
     }
 

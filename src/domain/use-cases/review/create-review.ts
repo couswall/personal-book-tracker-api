@@ -1,5 +1,5 @@
 import {CreateReviewDto} from '@domain/dtos';
-import {ReviewEntity} from '@domain/entities';
+import {IReviewListItem} from '@domain/interfaces/review.interfaces';
 import {BookRepository} from '@domain/repositories/book.repository';
 import {ReviewRepository} from '@domain/repositories/review.repository';
 import {CreateReviewUseCase} from '@domain/use-cases/interfaces/review.interfaces';
@@ -13,7 +13,7 @@ export class CreateReview implements CreateReviewUseCase {
     async execute(
         {apiBookId, rating, review}: CreateReviewDto,
         userId: number
-    ): Promise<ReviewEntity> {
+    ): Promise<IReviewListItem> {
         const {id: bookId} = await this.bookRepository.findOrCreateByApiId(apiBookId);
 
         return this.repository.create({userId, bookId, rating, review});

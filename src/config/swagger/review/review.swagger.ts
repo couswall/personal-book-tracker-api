@@ -62,7 +62,7 @@ export const reviewPaths = {
                     'Review created; the book rating is recomputed',
                     'Review created successfully',
                     'review',
-                    'Review'
+                    'ReviewListItem'
                 ),
                 ...errorResponses,
             },
@@ -121,7 +121,7 @@ export const reviewPaths = {
                     'Review updated; the book rating is recomputed',
                     'Review updated successfully',
                     'review',
-                    'Review'
+                    'ReviewListItem'
                 ),
                 ...errorResponses,
             },

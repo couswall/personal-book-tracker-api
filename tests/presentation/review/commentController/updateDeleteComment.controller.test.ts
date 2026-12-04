@@ -1,7 +1,11 @@
 import {prisma, prismaError} from '@tests/setup';
 import {Request, Response} from 'express';
 import {ERROR_MESSAGES} from '@infrastructure/constants';
-import {reviewCommentEntity, reviewCommentObject} from '@tests/fixtures';
+import {
+    reviewCommentEntity,
+    reviewCommentListItem,
+    reviewCommentObject,
+} from '@tests/fixtures';
 import {
     AUTH_USER_ID,
     COMMENT_ID,
@@ -38,7 +42,7 @@ describe('ReviewCommentController update/delete tests', () => {
         test('should return 200 and the edited comment', async () => {
             mockRequest.body = {content: 'Edited'};
             (prisma.reviewComment.update as jest.Mock).mockResolvedValue({
-                ...reviewCommentObject,
+                ...reviewCommentListItem,
                 content: 'Edited',
             });
 
@@ -47,12 +51,13 @@ describe('ReviewCommentController update/delete tests', () => {
             expect(prisma.reviewComment.update).toHaveBeenCalledWith({
                 where: ownedComment,
                 data: {content: 'Edited'},
+                select: expect.any(Object),
             });
             expect(mockResponse.status).toHaveBeenCalledWith(200);
             expect(mockResponse.json).toHaveBeenCalledWith({
                 success: true,
                 message: 'Comment updated successfully',
-                data: {comment: {...reviewCommentEntity, content: 'Edited'}},
+                data: {comment: {...reviewCommentListItem, content: 'Edited'}},
             });
         });
 

@@ -13,11 +13,11 @@ import {ReviewCommentRepository} from '@domain/repositories/reviewComment.reposi
 export class ReviewCommentRepositoryImpl implements ReviewCommentRepository {
     constructor(private readonly datasource: ReviewCommentDatasource) {}
 
-    create(data: ICreateReviewCommentData): Promise<ReviewCommentEntity> {
+    create(data: ICreateReviewCommentData): Promise<IReviewCommentListItem> {
         return this.datasource.create(data);
     }
 
-    update(data: IUpdateReviewCommentData): Promise<ReviewCommentEntity> {
+    update(data: IUpdateReviewCommentData): Promise<IReviewCommentListItem> {
         return this.datasource.update(data);
     }
 

@@ -66,7 +66,7 @@ export const reviewCommentPaths = {
                     'Comment created',
                     'Comment created successfully',
                     'comment',
-                    'ReviewComment'
+                    'ReviewCommentListItem'
                 ),
                 ...errorResponses,
             },
@@ -84,7 +84,7 @@ export const reviewCommentPaths = {
                     'Comment updated',
                     'Comment updated successfully',
                     'comment',
-                    'ReviewComment'
+                    'ReviewCommentListItem'
                 ),
                 ...errorResponses,
             },

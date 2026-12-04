@@ -13,17 +13,18 @@ import {
     getReviewCommentsQuery,
     reviewCommentEntity,
     reviewCommentKey,
+    reviewCommentListItem,
     reviewCommentsPage,
     updateReviewCommentData,
 } from '@tests/fixtures';
 
 describe('reviewComment.datasource tests', () => {
     class MockReviewCommentDatasource implements ReviewCommentDatasource {
-        async create(_data: ICreateReviewCommentData): Promise<ReviewCommentEntity> {
-            return reviewCommentEntity;
+        async create(_data: ICreateReviewCommentData): Promise<IReviewCommentListItem> {
+            return reviewCommentListItem;
         }
-        async update(_data: IUpdateReviewCommentData): Promise<ReviewCommentEntity> {
-            return reviewCommentEntity;
+        async update(_data: IUpdateReviewCommentData): Promise<IReviewCommentListItem> {
+            return reviewCommentListItem;
         }
         async delete(_key: IReviewCommentKey): Promise<ReviewCommentEntity> {
             return reviewCommentEntity;
@@ -47,9 +48,14 @@ describe('reviewComment.datasource tests', () => {
     test.each([
         ['create', () => datasource.create(createReviewCommentData)],
         ['update', () => datasource.update(updateReviewCommentData)],
-        ['delete', () => datasource.delete(reviewCommentKey)],
-    ])('%s() should return a ReviewCommentEntity', async (_name, call) => {
-        await expect(call()).resolves.toBeInstanceOf(ReviewCommentEntity);
+    ])('%s() should return the saved item with its author', async (_name, call) => {
+        await expect(call()).resolves.toEqual(reviewCommentListItem);
+    });
+
+    test('delete() should return a ReviewCommentEntity', async () => {
+        await expect(datasource.delete(reviewCommentKey)).resolves.toBeInstanceOf(
+            ReviewCommentEntity
+        );
     });
 
     test('getByReview() should return a page of comments', async () => {

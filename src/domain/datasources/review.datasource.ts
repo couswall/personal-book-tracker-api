@@ -10,8 +10,8 @@ import {
 } from '@domain/interfaces/review.interfaces';
 
 export abstract class ReviewDatasource {
-    abstract create(data: ICreateReviewData): Promise<ReviewEntity>;
-    abstract update(data: IUpdateReviewData): Promise<ReviewEntity>;
+    abstract create(data: ICreateReviewData): Promise<IReviewListItem>;
+    abstract update(data: IUpdateReviewData): Promise<IReviewListItem>;
     abstract delete(key: IReviewKey): Promise<ReviewEntity>;
     abstract getByBook(
         query: IGetBookReviewsQuery

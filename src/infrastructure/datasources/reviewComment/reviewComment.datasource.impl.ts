@@ -11,15 +11,18 @@ import {
 import {
     assertReviewIsVisible,
     mapReviewCommentError,
+    reviewCommentListSelect,
 } from '@infrastructure/datasources/reviewComment/reviewComment.helpers';
 import {prisma} from '@data/postgres';
 
 export class ReviewCommentDatasourceImpl implements ReviewCommentDatasource {
-    async create(data: ICreateReviewCommentData): Promise<ReviewCommentEntity> {
+    async create(data: ICreateReviewCommentData): Promise<IReviewCommentListItem> {
         try {
             await assertReviewIsVisible(data.reviewId);
-            const comment = await prisma.reviewComment.create({data});
-            return ReviewCommentEntity.fromObject(comment);
+            return await prisma.reviewComment.create({
+                data,
+                select: reviewCommentListSelect,
+            });
         } catch (error) {
             throw mapReviewCommentError(error);
         }
@@ -30,13 +33,13 @@ export class ReviewCommentDatasourceImpl implements ReviewCommentDatasource {
         reviewId,
         userId,
         content,
-    }: IUpdateReviewCommentData): Promise<ReviewCommentEntity> {
+    }: IUpdateReviewCommentData): Promise<IReviewCommentListItem> {
         try {
-            const comment = await prisma.reviewComment.update({
+            return await prisma.reviewComment.update({
                 where: {id, reviewId, userId, review: {book: {deletedAt: null}}},
                 data: {content},
+                select: reviewCommentListSelect,
             });
-            return ReviewCommentEntity.fromObject(comment);
         } catch (error) {
             throw mapReviewCommentError(error);
         }
@@ -71,13 +74,7 @@ export class ReviewCommentDatasourceImpl implements ReviewCommentDatasource {
                 orderBy: [{createdAt: 'asc'}, {id: 'asc'}],
                 skip: (page - 1) * limit,
                 take: limit,
-                select: {
-                    id: true,
-                    content: true,
-                    createdAt: true,
-                    updatedAt: true,
-                    user: {select: {id: true, username: true}},
-                },
+                select: reviewCommentListSelect,
             }),
             prisma.reviewComment.count({where}),
         ]);

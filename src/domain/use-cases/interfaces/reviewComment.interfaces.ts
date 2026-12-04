@@ -9,11 +9,11 @@ import {IPaginatedResult} from '@domain/interfaces/pagination.interfaces';
 import {IReviewCommentListItem} from '@domain/interfaces/reviewComment.interfaces';
 
 export interface CreateReviewCommentUseCase {
-    execute(dto: CreateReviewCommentDto, userId: number): Promise<ReviewCommentEntity>;
+    execute(dto: CreateReviewCommentDto, userId: number): Promise<IReviewCommentListItem>;
 }
 
 export interface UpdateReviewCommentUseCase {
-    execute(dto: UpdateReviewCommentDto, userId: number): Promise<ReviewCommentEntity>;
+    execute(dto: UpdateReviewCommentDto, userId: number): Promise<IReviewCommentListItem>;
 }
 
 export interface DeleteReviewCommentUseCase {

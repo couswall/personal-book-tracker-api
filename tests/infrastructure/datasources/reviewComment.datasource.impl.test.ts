@@ -19,6 +19,13 @@ describe('reviewComment.datasource.impl tests', () => {
     const ownedComment = {
         where: {...reviewCommentKey, review: {book: {deletedAt: null}}},
     };
+    const select = {
+        id: true,
+        content: true,
+        createdAt: true,
+        updatedAt: true,
+        user: {select: {id: true, username: true}},
+    };
     const visibleReviewQuery = {
         where: {id: reviewCommentKey.reviewId, book: {deletedAt: null}},
         select: {id: true},
@@ -32,17 +39,18 @@ describe('reviewComment.datasource.impl tests', () => {
     });
 
     describe('create()', () => {
-        test('should create the comment and return a ReviewCommentEntity', async () => {
+        test('should create the comment and return it with its author', async () => {
             (prisma.reviewComment.create as jest.Mock).mockResolvedValue(
-                reviewCommentObject
+                reviewCommentListItem
             );
 
             const result = await datasource.create(createReviewCommentData);
 
             expect(prisma.review.findUnique).toHaveBeenCalledWith(visibleReviewQuery);
-            expect(result).toBeInstanceOf(ReviewCommentEntity);
+            expect(result).toEqual(reviewCommentListItem);
             expect(prisma.reviewComment.create).toHaveBeenCalledWith({
                 data: createReviewCommentData,
+                select,
             });
         });
 
@@ -78,17 +86,16 @@ describe('reviewComment.datasource.impl tests', () => {
 
     describe('update()', () => {
         test('should update only a comment the user wrote on that review', async () => {
-            (prisma.reviewComment.update as jest.Mock).mockResolvedValue({
-                ...reviewCommentObject,
-                content: 'Edited comment',
-            });
+            const edited = {...reviewCommentListItem, content: 'Edited comment'};
+            (prisma.reviewComment.update as jest.Mock).mockResolvedValue(edited);
 
             const result = await datasource.update(updateReviewCommentData);
 
-            expect(result.content).toBe('Edited comment');
+            expect(result).toEqual(edited);
             expect(prisma.reviewComment.update).toHaveBeenCalledWith({
                 ...ownedComment,
                 data: {content: 'Edited comment'},
+                select,
             });
         });
 
@@ -150,13 +157,7 @@ describe('reviewComment.datasource.impl tests', () => {
                 orderBy: [{createdAt: 'asc'}, {id: 'asc'}],
                 skip: 0,
                 take: 10,
-                select: {
-                    id: true,
-                    content: true,
-                    createdAt: true,
-                    updatedAt: true,
-                    user: {select: {id: true, username: true}},
-                },
+                select,
             });
         });
 

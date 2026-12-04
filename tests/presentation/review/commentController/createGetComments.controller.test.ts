@@ -2,11 +2,7 @@ import {prisma, prismaError} from '@tests/setup';
 import {Request, Response} from 'express';
 import {VALIDATION_MESSAGES} from '@domain/dtos/shared';
 import {ERROR_MESSAGES} from '@infrastructure/constants';
-import {
-    reviewCommentEntity,
-    reviewCommentListItem,
-    reviewCommentObject,
-} from '@tests/fixtures';
+import {reviewCommentListItem} from '@tests/fixtures';
 import {
     AUTH_USER_ID,
     createCommentControllerSetup,
@@ -34,7 +30,7 @@ describe('ReviewCommentController create/get tests', () => {
         test('should return 201 and the new comment', async () => {
             mockRequest.body = {content: '  I agree with this review  '};
             (prisma.reviewComment.create as jest.Mock).mockResolvedValue(
-                reviewCommentObject
+                reviewCommentListItem
             );
 
             await run(controller.createComment);
@@ -45,25 +41,27 @@ describe('ReviewCommentController create/get tests', () => {
                     userId: AUTH_USER_ID,
                     content: 'I agree with this review',
                 },
+                select: expect.any(Object),
             });
             expect(mockResponse.status).toHaveBeenCalledWith(201);
             expect(mockResponse.json).toHaveBeenCalledWith({
                 success: true,
                 message: 'Comment created successfully',
-                data: {comment: reviewCommentEntity},
+                data: {comment: reviewCommentListItem},
             });
         });
 
         test('should use the review id from the URL, not one sent in the body', async () => {
             mockRequest.body = {reviewId: 999, content: 'Hi'};
             (prisma.reviewComment.create as jest.Mock).mockResolvedValue(
-                reviewCommentObject
+                reviewCommentListItem
             );
 
             await run(controller.createComment);
 
             expect(prisma.reviewComment.create).toHaveBeenCalledWith({
                 data: expect.objectContaining({reviewId: REVIEW_ID}),
+                select: expect.any(Object),
             });
         });
 
