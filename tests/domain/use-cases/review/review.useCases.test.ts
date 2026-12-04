@@ -21,6 +21,8 @@ describe('review use cases', () => {
         update: jest.fn(),
         delete: jest.fn(),
         getByBook: jest.fn(),
+        like: jest.fn(),
+        unlike: jest.fn(),
     };
     const bookRepository: jest.Mocked<BookRepository> = {
         search: jest.fn(),

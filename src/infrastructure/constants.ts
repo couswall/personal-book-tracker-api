@@ -70,3 +70,9 @@ export const ERROR_MESSAGES = {
             'finishedAt cannot be earlier than the day the book was started',
     },
 };
+
+export const PRISMA_ERROR = {
+    UNIQUE_VIOLATION: 'P2002',
+    FOREIGN_KEY_VIOLATION: 'P2003',
+    RECORD_NOT_FOUND: 'P2025',
+};

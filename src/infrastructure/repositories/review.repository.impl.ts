@@ -5,6 +5,7 @@ import {
     ICreateReviewData,
     IGetBookReviewsQuery,
     IReviewKey,
+    IReviewLikeStatus,
     IReviewListItem,
     IUpdateReviewData,
 } from '@domain/interfaces/review.interfaces';
@@ -27,5 +28,13 @@ export class ReviewRepositoryImpl implements ReviewRepository {
 
     getByBook(query: IGetBookReviewsQuery): Promise<IPaginatedResult<IReviewListItem>> {
         return this.datasource.getByBook(query);
+    }
+
+    like(key: IReviewKey): Promise<IReviewLikeStatus> {
+        return this.datasource.like(key);
+    }
+
+    unlike(key: IReviewKey): Promise<IReviewLikeStatus> {
+        return this.datasource.unlike(key);
     }
 }

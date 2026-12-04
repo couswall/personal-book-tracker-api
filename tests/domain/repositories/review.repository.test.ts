@@ -4,6 +4,7 @@ import {
     ICreateReviewData,
     IGetBookReviewsQuery,
     IReviewKey,
+    IReviewLikeStatus,
     IReviewListItem,
     IUpdateReviewData,
 } from '@domain/interfaces/review.interfaces';
@@ -12,8 +13,10 @@ import {
     bookReviewsPage,
     createReviewData,
     getBookReviewsQuery,
+    likedStatus,
     reviewEntity,
     reviewKey,
+    unlikedStatus,
     updateReviewData,
 } from '@tests/fixtures';
 
@@ -33,6 +36,12 @@ describe('review.repository tests', () => {
         ): Promise<IPaginatedResult<IReviewListItem>> {
             return bookReviewsPage;
         }
+        async like(_key: IReviewKey): Promise<IReviewLikeStatus> {
+            return likedStatus;
+        }
+        async unlike(_key: IReviewKey): Promise<IReviewLikeStatus> {
+            return unlikedStatus;
+        }
     }
 
     const repository = new MockReviewRepository();
@@ -42,6 +51,8 @@ describe('review.repository tests', () => {
         expect(typeof repository.update).toBe('function');
         expect(typeof repository.delete).toBe('function');
         expect(typeof repository.getByBook).toBe('function');
+        expect(typeof repository.like).toBe('function');
+        expect(typeof repository.unlike).toBe('function');
     });
 
     test.each([
@@ -56,5 +67,12 @@ describe('review.repository tests', () => {
         await expect(repository.getByBook(getBookReviewsQuery)).resolves.toEqual(
             bookReviewsPage
         );
+    });
+
+    test.each([
+        ['like', () => repository.like(reviewKey), likedStatus],
+        ['unlike', () => repository.unlike(reviewKey), unlikedStatus],
+    ])('%s() should return the like status', async (_name, call, expected) => {
+        await expect(call()).resolves.toEqual(expected);
     });
 });

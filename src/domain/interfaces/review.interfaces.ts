@@ -76,3 +76,8 @@ export interface IReviewListItem {
     commentCount: number;
     likedByMe: boolean;
 }
+
+export interface IReviewLikeStatus {
+    likeCount: number;
+    likedByMe: boolean;
+}

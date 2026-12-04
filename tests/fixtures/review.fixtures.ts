@@ -5,6 +5,7 @@ import {
     IGetBookReviewsQuery,
     IReviewFromObject,
     IReviewKey,
+    IReviewLikeStatus,
     IReviewListItem,
     IUpdateReviewData,
 } from '@domain/interfaces/review.interfaces';
@@ -64,3 +65,6 @@ export const bookReviewsPage: IPaginatedResult<IReviewListItem> = {
     total: 1,
     items: [reviewListItem],
 };
+
+export const likedStatus: IReviewLikeStatus = {likeCount: 3, likedByMe: true};
+export const unlikedStatus: IReviewLikeStatus = {likeCount: 2, likedByMe: false};

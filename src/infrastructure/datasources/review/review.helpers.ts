@@ -3,15 +3,16 @@ import {ReviewEntity} from '@domain/entities';
 import {CustomError} from '@domain/errors/custom.error';
 import {
     IReviewFromObject,
+    IReviewLikeStatus,
     IReviewListItem,
     IReviewListRow,
 } from '@domain/interfaces/review.interfaces';
-import {ERROR_MESSAGES} from '@infrastructure/constants';
+import {ERROR_MESSAGES, PRISMA_ERROR} from '@infrastructure/constants';
 import {isPrismaError} from '@infrastructure/helpers/prisma.helpers';
 import {prisma} from '@data/postgres';
 
 export const mapReviewNotFoundError = (error: unknown): unknown =>
-    isPrismaError(error, 'P2025')
+    isPrismaError(error, PRISMA_ERROR.RECORD_NOT_FOUND)
         ? CustomError.notFound(ERROR_MESSAGES.REVIEW.NOT_FOUND)
         : error;
 
@@ -52,3 +53,27 @@ export const toReviewListItem = ({
     commentCount: _count.comments,
     likedByMe: likes.length > 0,
 });
+
+export const toLikeStatus = async (
+    client: Prisma.TransactionClient,
+    reviewId: number,
+    likedByMe: boolean
+): Promise<IReviewLikeStatus> => {
+    const review = await client.review.findUnique({
+        where: {id: reviewId, book: {deletedAt: null}},
+        select: {_count: {select: {likes: true}}},
+    });
+    if (!review) throw CustomError.notFound(ERROR_MESSAGES.REVIEW.NOT_FOUND);
+
+    return {likeCount: review._count.likes, likedByMe};
+};
+
+export const writeLikeAndGetStatus = (
+    reviewId: number,
+    likedByMe: boolean,
+    write: (tx: Prisma.TransactionClient) => Promise<unknown>
+): Promise<IReviewLikeStatus> =>
+    prisma.$transaction(async (tx) => {
+        await write(tx);
+        return toLikeStatus(tx, reviewId, likedByMe);
+    });

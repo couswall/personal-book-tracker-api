@@ -5,7 +5,7 @@ import {
     IReadingChallengeData,
     IReadingChallengeKey,
 } from '@domain/interfaces/readingChallenge.interfaces';
-import {ERROR_MESSAGES} from '@infrastructure/constants';
+import {ERROR_MESSAGES, PRISMA_ERROR} from '@infrastructure/constants';
 import {isPrismaError} from '@infrastructure/helpers/prisma.helpers';
 import {prisma} from '@data/postgres';
 
@@ -17,7 +17,7 @@ export class ReadingChallengeDatasourceImpl implements ReadingChallengeDatasourc
             const challenge = await prisma.readingChallenge.create({data});
             return ReadingChallengeEntity.fromObject(challenge);
         } catch (error) {
-            if (isPrismaError(error, 'P2002'))
+            if (isPrismaError(error, PRISMA_ERROR.UNIQUE_VIOLATION))
                 throw CustomError.badRequest(ALREADY_EXISTS);
             throw error;
         }
@@ -35,7 +35,8 @@ export class ReadingChallengeDatasourceImpl implements ReadingChallengeDatasourc
             });
             return ReadingChallengeEntity.fromObject(challenge);
         } catch (error) {
-            if (isPrismaError(error, 'P2025')) throw CustomError.notFound(NOT_FOUND);
+            if (isPrismaError(error, PRISMA_ERROR.RECORD_NOT_FOUND))
+                throw CustomError.notFound(NOT_FOUND);
             throw error;
         }
     }
@@ -47,7 +48,8 @@ export class ReadingChallengeDatasourceImpl implements ReadingChallengeDatasourc
             });
             return ReadingChallengeEntity.fromObject(challenge);
         } catch (error) {
-            if (isPrismaError(error, 'P2025')) throw CustomError.notFound(NOT_FOUND);
+            if (isPrismaError(error, PRISMA_ERROR.RECORD_NOT_FOUND))
+                throw CustomError.notFound(NOT_FOUND);
             throw error;
         }
     }

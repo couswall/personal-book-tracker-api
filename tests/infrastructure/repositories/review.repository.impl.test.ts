@@ -4,6 +4,7 @@ import {
     bookReviewsPage,
     createReviewData,
     getBookReviewsQuery,
+    likedStatus,
     reviewEntity,
     reviewKey,
     updateReviewData,
@@ -15,6 +16,8 @@ describe('review.repository.impl tests', () => {
         update: jest.fn(),
         delete: jest.fn(),
         getByBook: jest.fn(),
+        like: jest.fn(),
+        unlike: jest.fn(),
     };
     const repository = new ReviewRepositoryImpl(mockDatasource);
 
@@ -57,4 +60,16 @@ describe('review.repository.impl tests', () => {
         expect(result).toBe(bookReviewsPage);
         expect(mockDatasource.getByBook).toHaveBeenCalledWith(getBookReviewsQuery);
     });
+
+    test.each(['like', 'unlike'] as const)(
+        '%s() should call the datasource and return its result',
+        async (method) => {
+            mockDatasource[method].mockResolvedValue(likedStatus);
+
+            const result = await repository[method](reviewKey);
+
+            expect(result).toBe(likedStatus);
+            expect(mockDatasource[method]).toHaveBeenCalledWith(reviewKey);
+        }
+    );
 });

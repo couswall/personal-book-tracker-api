@@ -6,13 +6,16 @@ import {
     ICreateReviewData,
     IGetBookReviewsQuery,
     IReviewKey,
+    IReviewLikeStatus,
     IReviewListItem,
     IUpdateReviewData,
 } from '@domain/interfaces/review.interfaces';
-import {ERROR_MESSAGES} from '@infrastructure/constants';
+import {ERROR_MESSAGES, PRISMA_ERROR} from '@infrastructure/constants';
 import {
     mapReviewNotFoundError,
+    toLikeStatus,
     toReviewListItem,
+    writeLikeAndGetStatus,
     writeReviewAndRecomputeRating,
 } from '@infrastructure/datasources/review/review.helpers';
 import {isPrismaError} from '@infrastructure/helpers/prisma.helpers';
@@ -23,7 +26,7 @@ export class ReviewDatasourceImpl implements ReviewDatasource {
         try {
             return await writeReviewAndRecomputeRating((tx) => tx.review.create({data}));
         } catch (error) {
-            if (isPrismaError(error, 'P2002'))
+            if (isPrismaError(error, PRISMA_ERROR.UNIQUE_VIOLATION))
                 throw CustomError.badRequest(ERROR_MESSAGES.REVIEW.ALREADY_EXISTS);
             throw error;
         }
@@ -73,5 +76,29 @@ export class ReviewDatasourceImpl implements ReviewDatasource {
         ]);
 
         return {page, limit, total, items: rows.map(toReviewListItem)};
+    }
+
+    async like({id, userId}: IReviewKey): Promise<IReviewLikeStatus> {
+        try {
+            return await writeLikeAndGetStatus(id, true, (tx) =>
+                tx.reviewLike.upsert({
+                    where: {reviewId_userId: {reviewId: id, userId}},
+                    create: {reviewId: id, userId},
+                    update: {},
+                })
+            );
+        } catch (error) {
+            if (isPrismaError(error, PRISMA_ERROR.UNIQUE_VIOLATION))
+                return toLikeStatus(prisma, id, true);
+            if (isPrismaError(error, PRISMA_ERROR.FOREIGN_KEY_VIOLATION))
+                throw CustomError.notFound(ERROR_MESSAGES.REVIEW.NOT_FOUND);
+            throw error;
+        }
+    }
+
+    async unlike({id, userId}: IReviewKey): Promise<IReviewLikeStatus> {
+        return writeLikeAndGetStatus(id, false, (tx) =>
+            tx.reviewLike.deleteMany({where: {reviewId: id, userId}})
+        );
     }
 }
