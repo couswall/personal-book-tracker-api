@@ -1,4 +1,4 @@
-import {prisma} from '@tests/setup';
+import {prisma, prismaError} from '@tests/setup';
 import {Request, Response} from 'express';
 import {REVIEW_DTO_ERRORS} from '@domain/constants/review.constants';
 import {ERROR_MESSAGES} from '@infrastructure/constants';
@@ -6,12 +6,10 @@ import {reviewEntity, reviewObject} from '@tests/fixtures';
 import {
     AUTH_USER_ID,
     createReviewControllerSetup,
-    prismaError,
 } from '@tests/presentation/review/controller/setup';
 
 describe('ReviewController update/delete tests', () => {
     const {controller, mockRequest, mockResponse} = createReviewControllerSetup();
-    // Handlers resolve their promise chain asynchronously, so wait a tick.
     const run = (handler: (req: Request, res: Response) => void) =>
         new Promise<void>((resolve) => {
             handler(mockRequest as Request, mockResponse as Response);
@@ -26,7 +24,6 @@ describe('ReviewController update/delete tests', () => {
     beforeEach(() => {
         jest.clearAllMocks();
         mockResponse.locals = {userId: AUTH_USER_ID};
-        // URL params are always strings: the DTO turns "1" into 1.
         mockRequest.params = {id: String(reviewObject.id)};
         mockRequest.body = {};
         (prisma.review.aggregate as jest.Mock).mockResolvedValue({

@@ -22,7 +22,6 @@ export interface IReviewFromObject {
     updatedAt: Date;
 }
 
-/** Identifies one review of one user: used for ownership checks. */
 export interface IReviewKey {
     id: number;
     userId: number;
@@ -35,7 +34,6 @@ export interface ICreateReviewData {
     review: string | null;
 }
 
-/** undefined fields are left unchanged. */
 export interface IUpdateReviewData extends IReviewKey {
     rating?: number;
     review?: string | null;
@@ -56,8 +54,13 @@ export interface IGetBookReviewsQuery extends IPagination {
     userId: number;
 }
 
+export interface IReviewAuthor {
+    id: number;
+    username: string;
+}
+
 export interface IReviewListRow extends IReviewFromObject {
-    user: {id: number; username: string};
+    user: IReviewAuthor;
     _count: {likes: number; comments: number};
     likes: {id: number}[];
 }
@@ -68,7 +71,7 @@ export interface IReviewListItem {
     review: string | null;
     createdAt: Date;
     updatedAt: Date;
-    user: {id: number; username: string};
+    user: IReviewAuthor;
     likeCount: number;
     commentCount: number;
     likedByMe: boolean;

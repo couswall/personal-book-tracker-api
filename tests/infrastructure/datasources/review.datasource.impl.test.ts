@@ -1,21 +1,14 @@
-import {prisma} from '@tests/setup';
-import {Prisma} from '@/generated/prisma';
+import {prisma, prismaError} from '@tests/setup';
 import {ReviewEntity} from '@domain/entities';
 import {CustomError} from '@domain/errors/custom.error';
 import {ERROR_MESSAGES} from '@infrastructure/constants';
-import {ReviewDatasourceImpl} from '@infrastructure/datasources/review.datasource.impl';
+import {ReviewDatasourceImpl} from '@infrastructure/datasources/review/review.datasource.impl';
 import {
     createReviewData,
     reviewKey,
     reviewObject,
     updateReviewData,
 } from '@tests/fixtures';
-
-const prismaError = (code: string) =>
-    new Prisma.PrismaClientKnownRequestError('Prisma error', {
-        code,
-        clientVersion: '0.0.0',
-    });
 
 describe('review.datasource.impl tests', () => {
     const datasource = new ReviewDatasourceImpl();
@@ -24,7 +17,6 @@ describe('review.datasource.impl tests', () => {
 
     beforeEach(() => {
         jest.clearAllMocks();
-        // Default aggregate: the book has 2 reviews averaging 4.5
         (prisma.review.aggregate as jest.Mock).mockResolvedValue({
             _avg: {rating: 4.5},
             _count: {_all: 2},

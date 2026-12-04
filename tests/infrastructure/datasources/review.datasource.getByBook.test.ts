@@ -1,5 +1,5 @@
 import {prisma} from '@tests/setup';
-import {ReviewDatasourceImpl} from '@infrastructure/datasources/review.datasource.impl';
+import {ReviewDatasourceImpl} from '@infrastructure/datasources/review/review.datasource.impl';
 import {getBookReviewsQuery, reviewListItem, reviewListRow} from '@tests/fixtures';
 
 describe('review.datasource.impl getByBook() tests', () => {

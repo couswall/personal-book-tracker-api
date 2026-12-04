@@ -2,7 +2,6 @@ import {INVALID_OBJECT_ERROR} from '@domain/constants/bookshelfBook.constants';
 import {parseNumericParam} from '@domain/dtos/shared';
 import {IReviewIdDto} from '@domain/interfaces/review.interfaces';
 
-/** The review id from the URL (/api/review/:id), so "7" is converted to 7. */
 export class ReviewIdDto {
     constructor(public readonly id: number) {}
 

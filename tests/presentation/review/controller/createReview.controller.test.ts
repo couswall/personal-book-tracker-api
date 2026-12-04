@@ -1,17 +1,15 @@
-import {prisma} from '@tests/setup';
+import {prisma, prismaError} from '@tests/setup';
 import {Request, Response} from 'express';
 import {ERROR_MESSAGES} from '@infrastructure/constants';
 import {bookObj, reviewEntity, reviewObject} from '@tests/fixtures';
 import {
     AUTH_USER_ID,
     createReviewControllerSetup,
-    prismaError,
 } from '@tests/presentation/review/controller/setup';
 
 describe('ReviewController.createReview tests', () => {
     const {controller, mockHttpAdapter, mockRequest, mockResponse} =
         createReviewControllerSetup();
-    // Handlers resolve their promise chain asynchronously, so wait a tick.
     const run = (handler: (req: Request, res: Response) => void) =>
         new Promise<void>((resolve) => {
             handler(mockRequest as Request, mockResponse as Response);
@@ -23,7 +21,6 @@ describe('ReviewController.createReview tests', () => {
         jest.clearAllMocks();
         mockResponse.locals = {userId: AUTH_USER_ID};
         mockRequest.body = validBody;
-        // The book is already saved locally, so Google is never called.
         (prisma.book.findFirst as jest.Mock).mockResolvedValue(bookObj);
         (prisma.review.aggregate as jest.Mock).mockResolvedValue({
             _avg: {rating: 4},

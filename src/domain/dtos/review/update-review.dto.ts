@@ -4,10 +4,6 @@ import {parseRating, parseReviewText} from '@domain/dtos/review/helpers';
 import {optional, parseNumericParam} from '@domain/dtos/shared';
 import {IUpdateReviewDto} from '@domain/interfaces/review.interfaces';
 
-/**
- * A field left undefined means "don't change it".
- * `review: null` (or blank text) means "remove the text".
- */
 export class UpdateReviewDto {
     constructor(
         public readonly id: number,
@@ -18,7 +14,6 @@ export class UpdateReviewDto {
     static create(object?: IUpdateReviewDto): [string?, UpdateReviewDto?] {
         if (!object) return [INVALID_OBJECT_ERROR];
 
-        // id comes from the URL (/api/review/:id), so "7" is converted to 7.
         const [idError, id = 0] = parseNumericParam('id', object.id);
         if (idError) return [idError];
 

@@ -14,7 +14,6 @@ export class CreateReview implements CreateReviewUseCase {
         {apiBookId, rating, review}: CreateReviewDto,
         userId: number
     ): Promise<ReviewEntity> {
-        // The client sends the Google id; our tables use the local book id.
         const {id: bookId} = await this.bookRepository.findOrCreateByApiId(apiBookId);
 
         return this.repository.create({userId, bookId, rating, review});

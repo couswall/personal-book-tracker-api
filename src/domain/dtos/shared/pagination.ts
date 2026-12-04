@@ -1,17 +1,8 @@
 import {PAGINATION} from '@domain/constants/pagination.constants';
 import {parseIntInRange, parseNumericParam} from '@domain/dtos/shared/number.validators';
 import {ParseResult} from '@domain/dtos/shared/types';
-import {IPagination} from '@domain/interfaces/pagination.interfaces';
+import {IPagination, IPaginationQuery} from '@domain/interfaces/pagination.interfaces';
 
-export interface IPaginationQuery {
-    page?: unknown;
-    limit?: unknown;
-}
-
-/**
- * Query values arrive as strings ("2"), so they are converted first,
- * then checked to be whole numbers in range. Missing values use the default.
- */
 const parseQueryInt = (
     field: string,
     value: unknown,

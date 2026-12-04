@@ -1,4 +1,3 @@
-import {Prisma} from '@/generated/prisma';
 import {ReviewDatasource} from '@domain/datasources/review.datasource';
 import {ReviewEntity} from '@domain/entities';
 import {CustomError} from '@domain/errors/custom.error';
@@ -11,18 +10,18 @@ import {
     IUpdateReviewData,
 } from '@domain/interfaces/review.interfaces';
 import {ERROR_MESSAGES} from '@infrastructure/constants';
-import {toNotFound, toReviewListItem} from '@infrastructure/datasources/review.helpers';
+import {
+    mapReviewNotFoundError,
+    toReviewListItem,
+    writeReviewAndRecomputeRating,
+} from '@infrastructure/datasources/review/review.helpers';
 import {isPrismaError} from '@infrastructure/helpers/prisma.helpers';
 import {prisma} from '@data/postgres';
 
 export class ReviewDatasourceImpl implements ReviewDatasource {
     async create(data: ICreateReviewData): Promise<ReviewEntity> {
         try {
-            return await prisma.$transaction(async (tx) => {
-                const review = await tx.review.create({data});
-                await this.recomputeBookRating(tx, review.bookId);
-                return ReviewEntity.fromObject(review);
-            });
+            return await writeReviewAndRecomputeRating((tx) => tx.review.create({data}));
         } catch (error) {
             if (isPrismaError(error, 'P2002'))
                 throw CustomError.badRequest(ERROR_MESSAGES.REVIEW.ALREADY_EXISTS);
@@ -32,28 +31,21 @@ export class ReviewDatasourceImpl implements ReviewDatasource {
 
     async update({id, userId, rating, review}: IUpdateReviewData): Promise<ReviewEntity> {
         try {
-            return await prisma.$transaction(async (tx) => {
-                const updated = await tx.review.update({
-                    where: {id, userId},
-                    data: {rating, review},
-                });
-                await this.recomputeBookRating(tx, updated.bookId);
-                return ReviewEntity.fromObject(updated);
-            });
+            return await writeReviewAndRecomputeRating((tx) =>
+                tx.review.update({where: {id, userId}, data: {rating, review}})
+            );
         } catch (error) {
-            throw toNotFound(error);
+            throw mapReviewNotFoundError(error);
         }
     }
 
     async delete({id, userId}: IReviewKey): Promise<ReviewEntity> {
         try {
-            return await prisma.$transaction(async (tx) => {
-                const deleted = await tx.review.delete({where: {id, userId}});
-                await this.recomputeBookRating(tx, deleted.bookId);
-                return ReviewEntity.fromObject(deleted);
-            });
+            return await writeReviewAndRecomputeRating((tx) =>
+                tx.review.delete({where: {id, userId}})
+            );
         } catch (error) {
-            throw toNotFound(error);
+            throw mapReviewNotFoundError(error);
         }
     }
 
@@ -81,25 +73,5 @@ export class ReviewDatasourceImpl implements ReviewDatasource {
         ]);
 
         return {page, limit, total, items: rows.map(toReviewListItem)};
-    }
-
-    /**
-     * Recalculates the book's average and count from all its reviews.
-     * Safer than +1/-1, because the stored numbers can never drift.
-     */
-    private async recomputeBookRating(
-        tx: Prisma.TransactionClient,
-        bookId: number
-    ): Promise<void> {
-        const {_avg, _count} = await tx.review.aggregate({
-            where: {bookId},
-            _avg: {rating: true},
-            _count: {_all: true},
-        });
-
-        await tx.book.update({
-            where: {id: bookId},
-            data: {averageRating: _avg.rating ?? 0, reviewCount: _count._all},
-        });
     }
 }

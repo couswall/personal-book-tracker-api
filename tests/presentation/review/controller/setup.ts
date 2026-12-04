@@ -1,9 +1,8 @@
 import {createMockRequest, createMockResponse, getMockHttpAdapter} from '@tests/setup';
 import {Request, Response} from 'express';
-import {Prisma} from '@/generated/prisma';
 import {HttpClient} from '@config/interfaces';
 import {BookDatasourceImpl} from '@infrastructure/datasources/book/book.datasource.impl';
-import {ReviewDatasourceImpl} from '@infrastructure/datasources/review.datasource.impl';
+import {ReviewDatasourceImpl} from '@infrastructure/datasources/review/review.datasource.impl';
 import {BookRepositoryImpl} from '@infrastructure/repositories/book.repository.impl';
 import {ReviewRepositoryImpl} from '@infrastructure/repositories/review.repository.impl';
 import {ReviewController} from '@presentation/review/controller';
@@ -17,12 +16,6 @@ interface IReviewControllerSetup {
     mockRequest: Partial<Request>;
     mockResponse: Partial<Response>;
 }
-
-export const prismaError = (code: string) =>
-    new Prisma.PrismaClientKnownRequestError('Prisma error', {
-        code,
-        clientVersion: '0.0.0',
-    });
 
 export const createReviewControllerSetup = (): IReviewControllerSetup => {
     const mockHttpAdapter = getMockHttpAdapter();

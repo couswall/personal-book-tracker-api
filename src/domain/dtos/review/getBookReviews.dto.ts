@@ -2,7 +2,6 @@ import {INVALID_OBJECT_ERROR} from '@domain/constants/bookshelfBook.constants';
 import {parsePagination, parseString} from '@domain/dtos/shared';
 import {IGetBookReviewsDto} from '@domain/interfaces/review.interfaces';
 
-/** GET /api/review/book/:apiBookId?page&limit */
 export class GetBookReviewsDto {
     constructor(
         public readonly apiBookId: string,
