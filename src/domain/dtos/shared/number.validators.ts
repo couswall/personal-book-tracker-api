@@ -23,6 +23,24 @@ export const parseNumericParam = (field: string, value: unknown): ParseResult<nu
     return [undefined, parsed];
 };
 
+const MAX_DB_INT = 2_147_483_647;
+
+const toIdCandidate = (value: unknown): number => {
+    if (typeof value === 'number') return value;
+    if (typeof value === 'string' && /^\d+$/.test(value)) return Number(value);
+    return NaN;
+};
+
+/** For URL id params: a positive whole number that fits a Postgres int. */
+export const parseIdParam = (field: string, value: unknown): ParseResult<number> => {
+    if (isMissing(value)) return [VALIDATION_MESSAGES.required(field)];
+
+    const id = toIdCandidate(value);
+    const isValid = Number.isInteger(id) && id > 0 && id <= MAX_DB_INT;
+    if (!isValid) return [VALIDATION_MESSAGES.id(field)];
+    return [undefined, id];
+};
+
 export const parseIntInRange = (
     field: string,
     value: unknown,

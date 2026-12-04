@@ -16,7 +16,12 @@ describe('ReviewCommentController update/delete tests', () => {
             handler(mockRequest as Request, mockResponse as Response);
             setImmediate(resolve);
         });
-    const ownedComment = {id: COMMENT_ID, reviewId: REVIEW_ID, userId: AUTH_USER_ID};
+    const ownedComment = {
+        id: COMMENT_ID,
+        reviewId: REVIEW_ID,
+        userId: AUTH_USER_ID,
+        review: {book: {deletedAt: null}},
+    };
     const notFoundBody = {
         success: false,
         error: {message: ERROR_MESSAGES.REVIEW_COMMENT.NOT_FOUND},
@@ -61,7 +66,7 @@ describe('ReviewCommentController update/delete tests', () => {
             expect(mockResponse.status).toHaveBeenCalledWith(400);
             expect(mockResponse.json).toHaveBeenCalledWith({
                 success: false,
-                error: {message: 'commentId must be a number'},
+                error: {message: 'commentId must be a positive whole number'},
             });
         });
 

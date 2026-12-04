@@ -83,7 +83,7 @@ describe('BookshelfBookController.removeFromBookshelf tests', () => {
         expect(mockResponse.status).toHaveBeenCalledWith(400);
         expect(mockResponse.json).toHaveBeenCalledWith({
             success: false,
-            error: {message: 'bookshelfBookId must be a number'},
+            error: {message: 'bookshelfBookId must be a positive whole number'},
         });
     });
 

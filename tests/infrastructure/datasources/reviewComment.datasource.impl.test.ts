@@ -16,10 +16,19 @@ describe('reviewComment.datasource.impl tests', () => {
     const datasource = new ReviewCommentDatasourceImpl();
     const reviewNotFound = CustomError.notFound(ERROR_MESSAGES.REVIEW.NOT_FOUND);
     const commentNotFound = CustomError.notFound(ERROR_MESSAGES.REVIEW_COMMENT.NOT_FOUND);
-    const ownedComment = {where: reviewCommentKey};
+    const ownedComment = {
+        where: {...reviewCommentKey, review: {book: {deletedAt: null}}},
+    };
+    const visibleReviewQuery = {
+        where: {id: reviewCommentKey.reviewId, book: {deletedAt: null}},
+        select: {id: true},
+    };
 
     beforeEach(() => {
         jest.clearAllMocks();
+        (prisma.review.findUnique as jest.Mock).mockResolvedValue({
+            id: reviewCommentKey.reviewId,
+        });
     });
 
     describe('create()', () => {
@@ -30,13 +39,23 @@ describe('reviewComment.datasource.impl tests', () => {
 
             const result = await datasource.create(createReviewCommentData);
 
+            expect(prisma.review.findUnique).toHaveBeenCalledWith(visibleReviewQuery);
             expect(result).toBeInstanceOf(ReviewCommentEntity);
             expect(prisma.reviewComment.create).toHaveBeenCalledWith({
                 data: createReviewCommentData,
             });
         });
 
-        test('should throw review NOT_FOUND when the review does not exist', async () => {
+        test('should throw review NOT_FOUND when the review or its book is gone', async () => {
+            (prisma.review.findUnique as jest.Mock).mockResolvedValue(null);
+
+            await expect(datasource.create(createReviewCommentData)).rejects.toThrow(
+                reviewNotFound
+            );
+            expect(prisma.reviewComment.create).not.toHaveBeenCalled();
+        });
+
+        test('should throw review NOT_FOUND when the review is deleted while commenting', async () => {
             (prisma.reviewComment.create as jest.Mock).mockRejectedValue(
                 prismaError('P2003')
             );
@@ -108,7 +127,7 @@ describe('reviewComment.datasource.impl tests', () => {
     });
 
     describe('getByReview()', () => {
-        const where = {reviewId: 1, review: {book: {deletedAt: null}}};
+        const where = {reviewId: 1};
 
         test('should return a page of comments, oldest first, with their author', async () => {
             (prisma.reviewComment.findMany as jest.Mock).mockResolvedValue([
@@ -124,6 +143,7 @@ describe('reviewComment.datasource.impl tests', () => {
                 total: 1,
                 items: [reviewCommentListItem],
             });
+            expect(prisma.review.findUnique).toHaveBeenCalledWith(visibleReviewQuery);
             expect(prisma.reviewComment.count).toHaveBeenCalledWith({where});
             expect(prisma.reviewComment.findMany).toHaveBeenCalledWith({
                 where,
@@ -138,6 +158,15 @@ describe('reviewComment.datasource.impl tests', () => {
                     user: {select: {id: true, username: true}},
                 },
             });
+        });
+
+        test('should throw review NOT_FOUND when the review or its book is gone', async () => {
+            (prisma.review.findUnique as jest.Mock).mockResolvedValue(null);
+
+            await expect(datasource.getByReview(getReviewCommentsQuery)).rejects.toThrow(
+                reviewNotFound
+            );
+            expect(prisma.reviewComment.findMany).not.toHaveBeenCalled();
         });
 
         test('should skip the comments of earlier pages', async () => {

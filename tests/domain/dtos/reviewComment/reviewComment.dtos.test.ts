@@ -11,8 +11,8 @@ describe('review comment DTOs', () => {
     const CONTENT_REQUIRED = VALIDATION_MESSAGES.required('content');
     const CONTENT_BLANK = VALIDATION_MESSAGES.blank('content');
     const CONTENT_TOO_LONG = VALIDATION_MESSAGES.maxLength('content', 1000);
-    const REVIEW_ID_NOT_A_NUMBER = 'reviewId must be a number';
-    const COMMENT_ID_NOT_A_NUMBER = 'commentId must be a number';
+    const REVIEW_ID_NOT_A_NUMBER = 'reviewId must be a positive whole number';
+    const COMMENT_ID_NOT_A_NUMBER = 'commentId must be a positive whole number';
 
     describe('CreateReviewCommentDto.create()', () => {
         test('should convert the reviewId param and trim the content', () => {

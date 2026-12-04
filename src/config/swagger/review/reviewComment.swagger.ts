@@ -12,7 +12,7 @@ const commentIdParameter = {
     name: 'commentId',
     in: 'path',
     required: true,
-    schema: {type: 'integer'},
+    schema: {type: 'integer', minimum: 1, maximum: 2147483647},
     example: 1,
 };
 
@@ -45,13 +45,14 @@ export const reviewCommentPaths = {
             parameters: [reviewIdParameter, ...paginationParameters],
             responses: {
                 200: successResponse(
-                    'A page of comments (empty when the review has none)',
+                    'A page of comments (empty when the review has no comments)',
                     'Comments fetched successfully',
                     'comments',
                     'ReviewCommentPage'
                 ),
                 400: errorResponses[400],
                 401: errorResponses[401],
+                404: errorResponses[404],
             },
         },
         post: {

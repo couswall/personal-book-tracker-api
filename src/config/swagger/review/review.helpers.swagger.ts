@@ -2,7 +2,7 @@ export const reviewIdParameter = {
     name: 'id',
     in: 'path',
     required: true,
-    schema: {type: 'integer'},
+    schema: {type: 'integer', minimum: 1, maximum: 2147483647},
     example: 1,
 };
 

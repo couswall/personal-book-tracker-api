@@ -26,6 +26,7 @@ describe('ReviewCommentController create/get tests', () => {
         mockResponse.locals = {userId: AUTH_USER_ID};
         mockRequest.params = {id: String(REVIEW_ID)};
         mockRequest.query = {};
+        (prisma.review.findUnique as jest.Mock).mockResolvedValue({id: REVIEW_ID});
         mockRequest.body = {};
     });
 
@@ -128,6 +129,31 @@ describe('ReviewCommentController create/get tests', () => {
                 },
             });
         });
+
+        test('should return 404 when the review or its book is gone', async () => {
+            (prisma.review.findUnique as jest.Mock).mockResolvedValue(null);
+
+            await run(controller.getComments);
+
+            expect(prisma.reviewComment.findMany).not.toHaveBeenCalled();
+            expect(mockResponse.status).toHaveBeenCalledWith(404);
+            expect(mockResponse.json).toHaveBeenCalledWith({
+                success: false,
+                error: {message: ERROR_MESSAGES.REVIEW.NOT_FOUND},
+            });
+        });
+
+        test.each(['1.5', '0', '-3', '99999999999'])(
+            'should return 400 when the review id is %s',
+            async (id) => {
+                mockRequest.params = {id};
+
+                await run(controller.getComments);
+
+                expect(prisma.review.findUnique).not.toHaveBeenCalled();
+                expect(mockResponse.status).toHaveBeenCalledWith(400);
+            }
+        );
 
         test('should return 400 when limit is out of range', async () => {
             mockRequest.query = {limit: '51'};

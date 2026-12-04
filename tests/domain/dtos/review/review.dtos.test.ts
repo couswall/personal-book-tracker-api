@@ -114,7 +114,7 @@ describe('review DTOs', () => {
                 VALIDATION_MESSAGES.required('id'),
             ]);
             expect(UpdateReviewDto.create({id: 'abc', rating: 3})).toEqual([
-                VALIDATION_MESSAGES.number('id'),
+                VALIDATION_MESSAGES.id('id'),
             ]);
         });
 
@@ -153,8 +153,6 @@ describe('ReviewIdDto.create()', () => {
 
     test('should reject a missing or invalid id', () => {
         expect(ReviewIdDto.create({})).toEqual([VALIDATION_MESSAGES.required('id')]);
-        expect(ReviewIdDto.create({id: 'abc'})).toEqual([
-            VALIDATION_MESSAGES.number('id'),
-        ]);
+        expect(ReviewIdDto.create({id: 'abc'})).toEqual([VALIDATION_MESSAGES.id('id')]);
     });
 });

@@ -8,12 +8,16 @@ import {
     IReviewCommentListItem,
     IUpdateReviewCommentData,
 } from '@domain/interfaces/reviewComment.interfaces';
-import {mapReviewCommentError} from '@infrastructure/datasources/reviewComment/reviewComment.helpers';
+import {
+    assertReviewIsVisible,
+    mapReviewCommentError,
+} from '@infrastructure/datasources/reviewComment/reviewComment.helpers';
 import {prisma} from '@data/postgres';
 
 export class ReviewCommentDatasourceImpl implements ReviewCommentDatasource {
     async create(data: ICreateReviewCommentData): Promise<ReviewCommentEntity> {
         try {
+            await assertReviewIsVisible(data.reviewId);
             const comment = await prisma.reviewComment.create({data});
             return ReviewCommentEntity.fromObject(comment);
         } catch (error) {
@@ -29,7 +33,7 @@ export class ReviewCommentDatasourceImpl implements ReviewCommentDatasource {
     }: IUpdateReviewCommentData): Promise<ReviewCommentEntity> {
         try {
             const comment = await prisma.reviewComment.update({
-                where: {id, reviewId, userId},
+                where: {id, reviewId, userId, review: {book: {deletedAt: null}}},
                 data: {content},
             });
             return ReviewCommentEntity.fromObject(comment);
@@ -45,7 +49,7 @@ export class ReviewCommentDatasourceImpl implements ReviewCommentDatasource {
     }: IReviewCommentKey): Promise<ReviewCommentEntity> {
         try {
             const comment = await prisma.reviewComment.delete({
-                where: {id, reviewId, userId},
+                where: {id, reviewId, userId, review: {book: {deletedAt: null}}},
             });
             return ReviewCommentEntity.fromObject(comment);
         } catch (error) {
@@ -58,7 +62,8 @@ export class ReviewCommentDatasourceImpl implements ReviewCommentDatasource {
         page,
         limit,
     }: IGetReviewCommentsQuery): Promise<IPaginatedResult<IReviewCommentListItem>> {
-        const where = {reviewId, review: {book: {deletedAt: null}}};
+        await assertReviewIsVisible(reviewId);
+        const where = {reviewId};
 
         const [items, total] = await Promise.all([
             prisma.reviewComment.findMany({

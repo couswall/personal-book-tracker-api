@@ -13,6 +13,7 @@ export const VALIDATION_MESSAGES = {
     array: (field: string): string => `${field} must be an array`,
     stringArray: (field: string): string => `${field} must be an array of strings`,
     number: (field: string): string => `${field} must be a number`,
+    id: (field: string): string => `${field} must be a positive whole number`,
     intInRange: (field: string, min: number, max: number): string =>
         `${field} must be a whole number between ${min} and ${max}`,
 };
