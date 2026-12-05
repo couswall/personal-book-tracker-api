@@ -15,6 +15,8 @@ export const mapReviewNotFoundError = (error: unknown): unknown =>
         ? CustomError.notFound(ERROR_MESSAGES.REVIEW.NOT_FOUND)
         : error;
 
+export const roundToOneDecimal = (value: number): number => Math.round(value * 10) / 10;
+
 export const recomputeBookRating = async (
     tx: Prisma.TransactionClient,
     bookId: number
@@ -27,7 +29,10 @@ export const recomputeBookRating = async (
 
     await tx.book.update({
         where: {id: bookId},
-        data: {averageRating: _avg.rating ?? 0, reviewCount: _count._all},
+        data: {
+            averageRating: roundToOneDecimal(_avg.rating ?? 0),
+            reviewCount: _count._all,
+        },
     });
 };
 

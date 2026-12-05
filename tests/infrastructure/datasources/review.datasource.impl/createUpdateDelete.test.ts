@@ -87,6 +87,18 @@ describe('review.datasource.impl tests', () => {
             expectBookRatingUpdated(4.5, 2);
         });
 
+        test('should round the book average to one decimal', async () => {
+            (prisma.review.update as jest.Mock).mockResolvedValue(reviewListRow);
+            (prisma.review.aggregate as jest.Mock).mockResolvedValue({
+                _avg: {rating: 4.3333333},
+                _count: {_all: 3},
+            });
+
+            await datasource.update(updateReviewData);
+
+            expectBookRatingUpdated(4.3, 3);
+        });
+
         test('should throw NOT_FOUND when the review is missing or not the user own', async () => {
             (prisma.review.update as jest.Mock).mockRejectedValue(prismaError('P2025'));
 
