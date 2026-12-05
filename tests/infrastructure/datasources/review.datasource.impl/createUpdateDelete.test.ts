@@ -9,6 +9,7 @@ import {
     reviewListItem,
     reviewListRow,
     reviewObject,
+    reviewRatingStats,
     updateReviewData,
 } from '@tests/fixtures';
 
@@ -24,10 +25,7 @@ describe('review.datasource.impl tests', () => {
 
     beforeEach(() => {
         jest.clearAllMocks();
-        (prisma.review.aggregate as jest.Mock).mockResolvedValue({
-            _avg: {rating: 4.5},
-            _count: {_all: 2},
-        });
+        jest.mocked(prisma.review.aggregate).mockResolvedValue(reviewRatingStats(4.5, 2));
     });
 
     const expectBookRatingUpdated = (averageRating: number, reviewCount: number) => {
@@ -44,7 +42,7 @@ describe('review.datasource.impl tests', () => {
 
     describe('create()', () => {
         test('should create the review, update the book rating and return it with its author and counts', async () => {
-            (prisma.review.create as jest.Mock).mockResolvedValue(reviewListRow);
+            jest.mocked(prisma.review.create).mockResolvedValue(reviewListRow);
 
             const result = await datasource.create(createReviewData);
 
@@ -57,7 +55,7 @@ describe('review.datasource.impl tests', () => {
         });
 
         test('should throw ALREADY_EXISTS when the user already reviewed the book', async () => {
-            (prisma.review.create as jest.Mock).mockRejectedValue(prismaError('P2002'));
+            jest.mocked(prisma.review.create).mockRejectedValue(prismaError('P2002'));
 
             await expect(datasource.create(createReviewData)).rejects.toThrow(
                 CustomError.badRequest(ALREADY_EXISTS)
@@ -66,7 +64,7 @@ describe('review.datasource.impl tests', () => {
         });
 
         test('should rethrow unknown errors', async () => {
-            (prisma.review.create as jest.Mock).mockRejectedValue(new Error('DB error'));
+            jest.mocked(prisma.review.create).mockRejectedValue(new Error('DB error'));
 
             await expect(datasource.create(createReviewData)).rejects.toThrow('DB error');
         });
@@ -74,7 +72,7 @@ describe('review.datasource.impl tests', () => {
 
     describe('update()', () => {
         test('should update only the user own review and recompute the book rating', async () => {
-            (prisma.review.update as jest.Mock).mockResolvedValue(reviewListRow);
+            jest.mocked(prisma.review.update).mockResolvedValue(reviewListRow);
 
             const result = await datasource.update(updateReviewData);
 
@@ -88,11 +86,10 @@ describe('review.datasource.impl tests', () => {
         });
 
         test('should round the book average to one decimal', async () => {
-            (prisma.review.update as jest.Mock).mockResolvedValue(reviewListRow);
-            (prisma.review.aggregate as jest.Mock).mockResolvedValue({
-                _avg: {rating: 4.3333333},
-                _count: {_all: 3},
-            });
+            jest.mocked(prisma.review.update).mockResolvedValue(reviewListRow);
+            jest.mocked(prisma.review.aggregate).mockResolvedValue(
+                reviewRatingStats(4.3333333, 3)
+            );
 
             await datasource.update(updateReviewData);
 
@@ -100,7 +97,7 @@ describe('review.datasource.impl tests', () => {
         });
 
         test('should throw NOT_FOUND when the review is missing or not the user own', async () => {
-            (prisma.review.update as jest.Mock).mockRejectedValue(prismaError('P2025'));
+            jest.mocked(prisma.review.update).mockRejectedValue(prismaError('P2025'));
 
             await expect(datasource.update(updateReviewData)).rejects.toThrow(
                 CustomError.notFound(NOT_FOUND)
@@ -108,7 +105,7 @@ describe('review.datasource.impl tests', () => {
         });
 
         test('should rethrow unknown errors', async () => {
-            (prisma.review.update as jest.Mock).mockRejectedValue(new Error('DB error'));
+            jest.mocked(prisma.review.update).mockRejectedValue(new Error('DB error'));
 
             await expect(datasource.update(updateReviewData)).rejects.toThrow('DB error');
         });
@@ -116,7 +113,7 @@ describe('review.datasource.impl tests', () => {
 
     describe('delete()', () => {
         test('should delete the user own review and recompute the book rating', async () => {
-            (prisma.review.delete as jest.Mock).mockResolvedValue(reviewObject);
+            jest.mocked(prisma.review.delete).mockResolvedValue(reviewObject);
 
             const result = await datasource.delete(reviewKey);
 
@@ -126,11 +123,10 @@ describe('review.datasource.impl tests', () => {
         });
 
         test('should set the average to 0 when the last review is deleted', async () => {
-            (prisma.review.delete as jest.Mock).mockResolvedValue(reviewObject);
-            (prisma.review.aggregate as jest.Mock).mockResolvedValue({
-                _avg: {rating: null},
-                _count: {_all: 0},
-            });
+            jest.mocked(prisma.review.delete).mockResolvedValue(reviewObject);
+            jest.mocked(prisma.review.aggregate).mockResolvedValue(
+                reviewRatingStats(null, 0)
+            );
 
             await datasource.delete(reviewKey);
 
@@ -141,7 +137,7 @@ describe('review.datasource.impl tests', () => {
         });
 
         test('should throw NOT_FOUND when the review is missing or not the user own', async () => {
-            (prisma.review.delete as jest.Mock).mockRejectedValue(prismaError('P2025'));
+            jest.mocked(prisma.review.delete).mockRejectedValue(prismaError('P2025'));
 
             await expect(datasource.delete(reviewKey)).rejects.toThrow(
                 CustomError.notFound(NOT_FOUND)
@@ -149,7 +145,7 @@ describe('review.datasource.impl tests', () => {
         });
 
         test('should rethrow unknown errors', async () => {
-            (prisma.review.delete as jest.Mock).mockRejectedValue(new Error('DB error'));
+            jest.mocked(prisma.review.delete).mockRejectedValue(new Error('DB error'));
 
             await expect(datasource.delete(reviewKey)).rejects.toThrow('DB error');
         });

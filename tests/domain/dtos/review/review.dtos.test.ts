@@ -6,7 +6,11 @@ import {VALIDATION_MESSAGES} from '@domain/dtos/shared';
 describe('review DTOs', () => {
     const RATING_REQUIRED = VALIDATION_MESSAGES.required('rating');
     const RATING_NOT_A_NUMBER = VALIDATION_MESSAGES.number('rating');
-    const RATING_OUT_OF_RANGE = VALIDATION_MESSAGES.numberInSteps('rating', 1, 5, 0.5);
+    const RATING_OUT_OF_RANGE = VALIDATION_MESSAGES.numberInSteps('rating', {
+        MIN: 1,
+        MAX: 5,
+        STEP: 0.5,
+    });
     const REVIEW_TOO_LONG = VALIDATION_MESSAGES.maxLength('review', 5000);
 
     describe('CreateReviewDto.create()', () => {

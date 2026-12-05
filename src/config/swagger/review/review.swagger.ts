@@ -16,7 +16,7 @@ const ratingProperty = {
     maximum: REVIEW_RATING.MAX,
     multipleOf: REVIEW_RATING.STEP,
     example: 4.5,
-    description: 'Must be a JSON number in steps of 0.5 (4, 4.5, 5); "4.5" is rejected',
+    description: `Must be a JSON number in steps of ${REVIEW_RATING.STEP}; "4.5" is rejected`,
 };
 
 const reviewTextProperty = {

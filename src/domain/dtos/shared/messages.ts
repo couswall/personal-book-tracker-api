@@ -1,3 +1,5 @@
+import {SteppedRange} from '@domain/dtos/shared/types';
+
 // Clients and tests compare these texts: change them only on purpose.
 export const VALIDATION_MESSAGES = {
     required: (field: string): string => `${field} is required`,
@@ -16,6 +18,6 @@ export const VALIDATION_MESSAGES = {
     id: (field: string): string => `${field} must be a positive whole number`,
     intInRange: (field: string, min: number, max: number): string =>
         `${field} must be a whole number between ${min} and ${max}`,
-    numberInSteps: (field: string, min: number, max: number, step: number): string =>
-        `${field} must be between ${min} and ${max} in steps of ${step}`,
+    numberInSteps: (field: string, range: SteppedRange): string =>
+        `${field} must be between ${range.MIN} and ${range.MAX} in steps of ${range.STEP}`,
 };

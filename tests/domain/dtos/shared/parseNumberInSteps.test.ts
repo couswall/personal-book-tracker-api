@@ -1,8 +1,9 @@
 import {parseNumberInSteps, VALIDATION_MESSAGES} from '@domain/dtos/shared';
 
 describe('parseNumberInSteps()', () => {
-    const parse = (value: unknown) => parseNumberInSteps('rating', value, 1, 5, 0.5);
-    const OUT_OF_STEPS = VALIDATION_MESSAGES.numberInSteps('rating', 1, 5, 0.5);
+    const range = {MIN: 1, MAX: 5, STEP: 0.5};
+    const parse = (value: unknown) => parseNumberInSteps('rating', value, range);
+    const OUT_OF_STEPS = VALIDATION_MESSAGES.numberInSteps('rating', range);
 
     test.each([1, 1.5, 3, 4.5, 5])('should accept %p', (value) => {
         expect(parse(value)).toEqual([undefined, value]);

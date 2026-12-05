@@ -71,3 +71,11 @@ export const bookReviewsPage: IPaginatedResult<IReviewListItem> = {
 
 export const likedStatus: IReviewLikeStatus = {likeCount: 3, likedByMe: true};
 export const unlikedStatus: IReviewLikeStatus = {likeCount: 2, likedByMe: false};
+
+export const reviewRatingStats = (rating: number | null, count: number) => ({
+    _avg: {rating},
+    _count: {_all: count},
+    _sum: {},
+    _min: {},
+    _max: {},
+});

@@ -1,7 +1,7 @@
 import {prisma, prismaError} from '@tests/setup';
 import {Request, Response} from 'express';
 import {ERROR_MESSAGES} from '@infrastructure/constants';
-import {bookObj, reviewListItem, reviewListRow} from '@tests/fixtures';
+import {bookObj, reviewListItem, reviewListRow, reviewRatingStats} from '@tests/fixtures';
 import {
     AUTH_USER_ID,
     createReviewControllerSetup,
@@ -21,15 +21,12 @@ describe('ReviewController.createReview tests', () => {
         jest.clearAllMocks();
         mockResponse.locals = {userId: AUTH_USER_ID};
         mockRequest.body = validBody;
-        (prisma.book.findFirst as jest.Mock).mockResolvedValue(bookObj);
-        (prisma.review.aggregate as jest.Mock).mockResolvedValue({
-            _avg: {rating: 4.5},
-            _count: {_all: 1},
-        });
+        jest.mocked(prisma.book.findFirst).mockResolvedValue(bookObj);
+        jest.mocked(prisma.review.aggregate).mockResolvedValue(reviewRatingStats(4.5, 1));
     });
 
     test('should return 201 and save the review with the local book id', async () => {
-        (prisma.review.create as jest.Mock).mockResolvedValue(reviewListRow);
+        jest.mocked(prisma.review.create).mockResolvedValue(reviewListRow);
 
         await run(controller.createReview);
 
@@ -81,7 +78,7 @@ describe('ReviewController.createReview tests', () => {
     });
 
     test('should return 400 when the user already reviewed the book', async () => {
-        (prisma.review.create as jest.Mock).mockRejectedValue(prismaError('P2002'));
+        jest.mocked(prisma.review.create).mockRejectedValue(prismaError('P2002'));
 
         await run(controller.createReview);
 

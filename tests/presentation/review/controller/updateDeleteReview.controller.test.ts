@@ -2,7 +2,13 @@ import {prisma, prismaError} from '@tests/setup';
 import {Request, Response} from 'express';
 import {REVIEW_DTO_ERRORS} from '@domain/constants/review.constants';
 import {ERROR_MESSAGES} from '@infrastructure/constants';
-import {reviewEntity, reviewListItem, reviewListRow, reviewObject} from '@tests/fixtures';
+import {
+    reviewEntity,
+    reviewListItem,
+    reviewListRow,
+    reviewObject,
+    reviewRatingStats,
+} from '@tests/fixtures';
 import {
     AUTH_USER_ID,
     createReviewControllerSetup,
@@ -26,16 +32,13 @@ describe('ReviewController update/delete tests', () => {
         mockResponse.locals = {userId: AUTH_USER_ID};
         mockRequest.params = {id: String(reviewObject.id)};
         mockRequest.body = {};
-        (prisma.review.aggregate as jest.Mock).mockResolvedValue({
-            _avg: {rating: 5},
-            _count: {_all: 1},
-        });
+        jest.mocked(prisma.review.aggregate).mockResolvedValue(reviewRatingStats(5, 1));
     });
 
     describe('updateReview()', () => {
         test('should return 200 after changing the rating', async () => {
             mockRequest.body = {rating: 5};
-            (prisma.review.update as jest.Mock).mockResolvedValue({
+            jest.mocked(prisma.review.update).mockResolvedValue({
                 ...reviewListRow,
                 rating: 5,
             });
@@ -57,7 +60,7 @@ describe('ReviewController update/delete tests', () => {
 
         test('should use the id from the URL, not an id sent in the body', async () => {
             mockRequest.body = {id: 999, rating: 5};
-            (prisma.review.update as jest.Mock).mockResolvedValue(reviewListRow);
+            jest.mocked(prisma.review.update).mockResolvedValue(reviewListRow);
 
             await run(controller.updateReview);
 
@@ -79,7 +82,7 @@ describe('ReviewController update/delete tests', () => {
 
         test('should return 404 when the review is missing or not the user’s', async () => {
             mockRequest.body = {rating: 5};
-            (prisma.review.update as jest.Mock).mockRejectedValue(prismaError('P2025'));
+            jest.mocked(prisma.review.update).mockRejectedValue(prismaError('P2025'));
 
             await run(controller.updateReview);
 
@@ -90,7 +93,7 @@ describe('ReviewController update/delete tests', () => {
 
     describe('deleteReview()', () => {
         test('should return 200 and the deleted review', async () => {
-            (prisma.review.delete as jest.Mock).mockResolvedValue(reviewObject);
+            jest.mocked(prisma.review.delete).mockResolvedValue(reviewObject);
 
             await run(controller.deleteReview);
 
@@ -117,7 +120,7 @@ describe('ReviewController update/delete tests', () => {
         });
 
         test('should return 404 when the review is missing or not the user’s', async () => {
-            (prisma.review.delete as jest.Mock).mockRejectedValue(prismaError('P2025'));
+            jest.mocked(prisma.review.delete).mockRejectedValue(prismaError('P2025'));
 
             await run(controller.deleteReview);
 

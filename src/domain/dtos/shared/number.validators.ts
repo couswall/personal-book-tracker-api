@@ -1,5 +1,5 @@
 import {VALIDATION_MESSAGES} from '@domain/dtos/shared/messages';
-import {ParseResult} from '@domain/dtos/shared/types';
+import {ParseResult, SteppedRange} from '@domain/dtos/shared/types';
 
 const isMissing = (value: unknown): value is null | undefined =>
     value === undefined || value === null;
@@ -58,14 +58,15 @@ export const parseIntInRange = (
 export const parseNumberInSteps = (
     field: string,
     value: unknown,
-    min: number,
-    max: number,
-    step: number
+    range: SteppedRange
 ): ParseResult<number> => {
     const [error, parsed] = parseNumber(field, value);
     if (error || parsed === undefined) return [error];
 
-    const isValid = parsed >= min && parsed <= max && Number.isInteger(parsed / step);
-    if (!isValid) return [VALIDATION_MESSAGES.numberInSteps(field, min, max, step)];
+    const isValid =
+        parsed >= range.MIN &&
+        parsed <= range.MAX &&
+        Number.isInteger(parsed / range.STEP);
+    if (!isValid) return [VALIDATION_MESSAGES.numberInSteps(field, range)];
     return [undefined, parsed];
 };

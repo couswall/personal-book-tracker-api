@@ -5,6 +5,14 @@ const timestamps = {
     updatedAt: {type: 'string', format: 'date-time'},
 };
 
+const rating = {
+    type: 'number',
+    minimum: REVIEW_RATING.MIN,
+    maximum: REVIEW_RATING.MAX,
+    multipleOf: REVIEW_RATING.STEP,
+    example: 4.5,
+};
+
 const author = {$ref: '#/components/schemas/ReviewAuthor'};
 
 const paginated = (itemSchema: string) => ({
@@ -31,13 +39,7 @@ export const reviewSchemas = {
             id: {type: 'integer', example: 1},
             bookId: {type: 'integer', example: 5},
             userId: {type: 'integer', example: 2},
-            rating: {
-                type: 'number',
-                minimum: REVIEW_RATING.MIN,
-                maximum: REVIEW_RATING.MAX,
-                multipleOf: REVIEW_RATING.STEP,
-                example: 4.5,
-            },
+            rating,
             review: {type: 'string', nullable: true, example: 'Great book'},
             ...timestamps,
         },
@@ -46,7 +48,7 @@ export const reviewSchemas = {
         type: 'object',
         properties: {
             id: {type: 'integer', example: 1},
-            rating: {type: 'number', example: 4.5},
+            rating,
             review: {type: 'string', nullable: true, example: 'Great book'},
             ...timestamps,
             user: author,
