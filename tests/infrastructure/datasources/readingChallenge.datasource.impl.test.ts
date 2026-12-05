@@ -1,5 +1,4 @@
-import {prisma} from '@tests/setup';
-import {Prisma} from '@/generated/prisma';
+import {prisma, prismaError} from '@tests/setup';
 import {ReadingChallengeEntity} from '@domain/entities';
 import {CustomError} from '@domain/errors/custom.error';
 import {ERROR_MESSAGES} from '@infrastructure/constants';
@@ -9,12 +8,6 @@ import {
     readingChallengeKey,
     readingChallengeObject,
 } from '@tests/fixtures';
-
-const prismaError = (code: string) =>
-    new Prisma.PrismaClientKnownRequestError('Prisma error', {
-        code,
-        clientVersion: '0.0.0',
-    });
 
 describe('readingChallenge.datasource.impl tests', () => {
     const datasource = new ReadingChallengeDatasourceImpl();

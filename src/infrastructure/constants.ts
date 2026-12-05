@@ -61,8 +61,21 @@ export const ERROR_MESSAGES = {
         ALREADY_EXISTS: 'A reading challenge for this year already exists',
         NOT_FOUND: 'Reading challenge for provided year does not exist',
     },
+    REVIEW: {
+        ALREADY_EXISTS: 'You have already reviewed this book',
+        NOT_FOUND: 'Review not found',
+    },
+    REVIEW_COMMENT: {
+        NOT_FOUND: 'Comment not found',
+    },
     READING_SESSION: {
         FINISHED_BEFORE_STARTED:
             'finishedAt cannot be earlier than the day the book was started',
     },
+};
+
+export const PRISMA_ERROR = {
+    UNIQUE_VIOLATION: 'P2002',
+    FOREIGN_KEY_VIOLATION: 'P2003',
+    RECORD_NOT_FOUND: 'P2025',
 };

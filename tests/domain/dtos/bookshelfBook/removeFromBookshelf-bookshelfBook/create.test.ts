@@ -31,14 +31,14 @@ describe('RemoveFromBookshelfDto.create() tests', () => {
             const dtoObject = {bookshelfBookId: {}} as unknown as IRemoveFromBookshelfDto;
             const [error, dto] = RemoveFromBookshelfDto.create(dtoObject);
 
-            expect(error).toBe('bookshelfBookId must be a number');
+            expect(error).toBe('bookshelfBookId must be a positive whole number');
             expect(dto).toBeUndefined();
         });
 
         test('should return an error when bookshelfBookId is a non-numerical string', () => {
             const [error, dto] = RemoveFromBookshelfDto.create({bookshelfBookId: 'abc'});
 
-            expect(error).toBe('bookshelfBookId must be a number');
+            expect(error).toBe('bookshelfBookId must be a positive whole number');
             expect(dto).toBeUndefined();
         });
 

@@ -1,3 +1,4 @@
+import {prisma} from '@tests/setup';
 import {Request, Response} from 'express';
 import {searchAPIResponseObj, searchBookDtoObj} from '@tests/fixtures';
 import {createBookControllerSetup} from '@tests/presentation/book/controller/setup';
@@ -15,6 +16,7 @@ describe('BookController.searchBook tests', () => {
         mockRequest.query = searchQueries;
 
         mockHttpAdapter.get.mockResolvedValue(searchAPIResponseObj);
+        (prisma.book.findMany as jest.Mock).mockResolvedValue([]);
 
         await new Promise<void>((resolve) => {
             bookController.searchBook(mockRequest as Request, mockResponse as Response);

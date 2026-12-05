@@ -1,11 +1,5 @@
-import {Prisma} from '@/generated/prisma';
+import {prismaError} from '@tests/setup/prismaError.mock';
 import {isPrismaError} from '@infrastructure/helpers/prisma.helpers';
-
-const prismaError = (code: string) =>
-    new Prisma.PrismaClientKnownRequestError('Prisma error', {
-        code,
-        clientVersion: '0.0.0',
-    });
 
 describe('prisma helpers', () => {
     describe('isPrismaError()', () => {

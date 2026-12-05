@@ -6,7 +6,7 @@ import {UpdateBookshelfDto} from '@domain/dtos/bookshelfBook/updateBookshelf-boo
 import {UpdateReadingProgressDto} from '@domain/dtos/bookshelfBook/updateReadingProgress-bookshelfBook.dto';
 import {BookshelfBookEntity} from '@domain/entities';
 import {CustomError} from '@domain/errors/custom.error';
-import {ERROR_MESSAGES} from '@infrastructure/constants';
+import {ERROR_MESSAGES, PRISMA_ERROR} from '@infrastructure/constants';
 import {computeProgress} from '@infrastructure/datasources/bookshelfBook/bookshelfBook.progress.helpers';
 import {isPrismaError} from '@infrastructure/helpers/prisma.helpers';
 import {prisma} from '@data/postgres';
@@ -32,7 +32,7 @@ export class BookshelfBookDatasourceImpl implements BookshelfBookDatasource {
             });
             return BookshelfBookEntity.fromObject(book);
         } catch (error) {
-            if (isPrismaError(error, 'P2002'))
+            if (isPrismaError(error, PRISMA_ERROR.UNIQUE_VIOLATION))
                 throw CustomError.badRequest(
                     ERROR_MESSAGES.BOOKSHELF_BOOK.ADD_TO_BOOKSHELF.ALREADY_ADDED
                 );
@@ -83,7 +83,7 @@ export class BookshelfBookDatasourceImpl implements BookshelfBookDatasource {
 
             return BookshelfBookEntity.fromObject(updatedBook);
         } catch (error) {
-            if (isPrismaError(error, 'P2025'))
+            if (isPrismaError(error, PRISMA_ERROR.RECORD_NOT_FOUND))
                 throw CustomError.badRequest(
                     ERROR_MESSAGES.BOOKSHELF_BOOK.UPDATE_BOOKSHELF.NOT_FOUND
                 );
@@ -142,7 +142,7 @@ export class BookshelfBookDatasourceImpl implements BookshelfBookDatasource {
 
             return BookshelfBookEntity.fromObject(updatedBook);
         } catch (error) {
-            if (isPrismaError(error, 'P2025'))
+            if (isPrismaError(error, PRISMA_ERROR.RECORD_NOT_FOUND))
                 throw CustomError.badRequest(
                     ERROR_MESSAGES.BOOKSHELF_BOOK.UPDATE_READING_PROGRESS.NOT_FOUND
                 );

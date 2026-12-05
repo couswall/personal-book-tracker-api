@@ -1,0 +1,131 @@
+import {prisma, prismaError} from '@tests/setup';
+import {Request, Response} from 'express';
+import {REVIEW_DTO_ERRORS} from '@domain/constants/review.constants';
+import {ERROR_MESSAGES} from '@infrastructure/constants';
+import {
+    reviewEntity,
+    reviewListItem,
+    reviewListRow,
+    reviewObject,
+    reviewRatingStats,
+} from '@tests/fixtures';
+import {
+    AUTH_USER_ID,
+    createReviewControllerSetup,
+} from '@tests/presentation/review/controller/setup';
+
+describe('ReviewController update/delete tests', () => {
+    const {controller, mockRequest, mockResponse} = createReviewControllerSetup();
+    const run = (handler: (req: Request, res: Response) => void) =>
+        new Promise<void>((resolve) => {
+            handler(mockRequest as Request, mockResponse as Response);
+            setImmediate(resolve);
+        });
+    const ownedReview = {id: reviewObject.id, userId: AUTH_USER_ID};
+    const notFoundBody = {
+        success: false,
+        error: {message: ERROR_MESSAGES.REVIEW.NOT_FOUND},
+    };
+
+    beforeEach(() => {
+        jest.clearAllMocks();
+        mockResponse.locals = {userId: AUTH_USER_ID};
+        mockRequest.params = {id: String(reviewObject.id)};
+        mockRequest.body = {};
+        jest.mocked(prisma.review.aggregate).mockResolvedValue(reviewRatingStats(5, 1));
+    });
+
+    describe('updateReview()', () => {
+        test('should return 200 after changing the rating', async () => {
+            mockRequest.body = {rating: 5};
+            jest.mocked(prisma.review.update).mockResolvedValue({
+                ...reviewListRow,
+                rating: 5,
+            });
+
+            await run(controller.updateReview);
+
+            expect(prisma.review.update).toHaveBeenCalledWith({
+                where: ownedReview,
+                data: {rating: 5, review: undefined},
+                include: expect.any(Object),
+            });
+            expect(mockResponse.status).toHaveBeenCalledWith(200);
+            expect(mockResponse.json).toHaveBeenCalledWith({
+                success: true,
+                message: 'Review updated successfully',
+                data: {review: {...reviewListItem, rating: 5}},
+            });
+        });
+
+        test('should use the id from the URL, not an id sent in the body', async () => {
+            mockRequest.body = {id: 999, rating: 5};
+            jest.mocked(prisma.review.update).mockResolvedValue(reviewListRow);
+
+            await run(controller.updateReview);
+
+            expect(prisma.review.update).toHaveBeenCalledWith(
+                expect.objectContaining({where: ownedReview})
+            );
+        });
+
+        test('should return 400 when there is nothing to update', async () => {
+            await run(controller.updateReview);
+
+            expect(prisma.review.update).not.toHaveBeenCalled();
+            expect(mockResponse.status).toHaveBeenCalledWith(400);
+            expect(mockResponse.json).toHaveBeenCalledWith({
+                success: false,
+                error: {message: REVIEW_DTO_ERRORS.NOTHING_TO_UPDATE},
+            });
+        });
+
+        test('should return 404 when the review is missing or not the user’s', async () => {
+            mockRequest.body = {rating: 5};
+            jest.mocked(prisma.review.update).mockRejectedValue(prismaError('P2025'));
+
+            await run(controller.updateReview);
+
+            expect(mockResponse.status).toHaveBeenCalledWith(404);
+            expect(mockResponse.json).toHaveBeenCalledWith(notFoundBody);
+        });
+    });
+
+    describe('deleteReview()', () => {
+        test('should return 200 and the deleted review', async () => {
+            jest.mocked(prisma.review.delete).mockResolvedValue(reviewObject);
+
+            await run(controller.deleteReview);
+
+            expect(prisma.review.delete).toHaveBeenCalledWith({where: ownedReview});
+            expect(mockResponse.status).toHaveBeenCalledWith(200);
+            expect(mockResponse.json).toHaveBeenCalledWith({
+                success: true,
+                message: 'Review deleted successfully',
+                data: {review: reviewEntity},
+            });
+        });
+
+        test('should return 400 when the id param is not a number', async () => {
+            mockRequest.params = {id: 'abc'};
+
+            await run(controller.deleteReview);
+
+            expect(prisma.review.delete).not.toHaveBeenCalled();
+            expect(mockResponse.status).toHaveBeenCalledWith(400);
+            expect(mockResponse.json).toHaveBeenCalledWith({
+                success: false,
+                error: {message: 'id must be a positive whole number'},
+            });
+        });
+
+        test('should return 404 when the review is missing or not the user’s', async () => {
+            jest.mocked(prisma.review.delete).mockRejectedValue(prismaError('P2025'));
+
+            await run(controller.deleteReview);
+
+            expect(mockResponse.status).toHaveBeenCalledWith(404);
+            expect(mockResponse.json).toHaveBeenCalledWith(notFoundBody);
+        });
+    });
+});

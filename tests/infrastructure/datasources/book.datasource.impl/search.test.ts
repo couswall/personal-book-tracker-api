@@ -1,3 +1,4 @@
+import {prisma} from '@tests/setup';
 import {SearchBookDto} from '@domain/dtos';
 import {CustomError} from '@domain/errors/custom.error';
 import {ERROR_MESSAGES} from '@infrastructure/constants';
@@ -9,6 +10,7 @@ describe('BookDatasourceImpl.search', () => {
 
     beforeEach(() => {
         jest.clearAllMocks();
+        (prisma.book.findMany as jest.Mock).mockResolvedValue([]);
     });
 
     test('should return an array of books when searching successfully', async () => {
@@ -111,5 +113,39 @@ describe('BookDatasourceImpl.search', () => {
         await expect(bookDatasourceImpl.search(dto)).rejects.toThrow(
             CustomError.internalServer(ERROR_MESSAGES.EXTERNAL_BOOKS_API.INTERNAL)
         );
+    });
+    test('should show the review stats of books saved locally', async () => {
+        const [, dtoResult] = SearchBookDto.create(searchBookDtoObj);
+        const dto = dtoResult as SearchBookDto;
+        mockHttpAdapter.get.mockResolvedValue(searchAPIResponseObj);
+        (prisma.book.findMany as jest.Mock).mockResolvedValue([
+            {apiBookId: 'book1', averageRating: 4.5, reviewCount: 2},
+        ]);
+
+        const result = await bookDatasourceImpl.search(dto);
+
+        expect(prisma.book.findMany).toHaveBeenCalledWith({
+            where: {apiBookId: {in: ['book1', 'book2', 'book3']}, deletedAt: null},
+            select: {apiBookId: true, averageRating: true, reviewCount: true},
+        });
+        expect(result.books[0]).toMatchObject({averageRating: 4.5, reviewCount: 2});
+    });
+    test('should show 0 stats instead of Google ratings for books not saved locally', async () => {
+        const [, dtoResult] = SearchBookDto.create(searchBookDtoObj);
+        const dto = dtoResult as SearchBookDto;
+        mockHttpAdapter.get.mockResolvedValue(searchAPIResponseObj);
+
+        const result = await bookDatasourceImpl.search(dto);
+
+        expect(result.books[2]).toMatchObject({averageRating: 0, reviewCount: 0});
+    });
+    test('should not query the database when Google returns no books', async () => {
+        const [, dtoResult] = SearchBookDto.create(searchBookDtoObj);
+        const dto = dtoResult as SearchBookDto;
+        mockHttpAdapter.get.mockResolvedValue({...searchAPIResponseObj, totalItems: 0});
+
+        await bookDatasourceImpl.search(dto);
+
+        expect(prisma.book.findMany).not.toHaveBeenCalled();
     });
 });

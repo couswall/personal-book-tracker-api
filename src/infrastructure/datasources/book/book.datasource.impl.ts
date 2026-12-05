@@ -1,6 +1,7 @@
 import {AxiosError} from 'axios';
 import {envs} from '@config/index';
 import {HttpClient} from '@config/interfaces';
+import {EMPTY_REVIEW_STATS} from '@domain/constants/book.constants';
 import {BookDatasource} from '@domain/datasources/book.datasource';
 import {CreateBookDto, GetBookByIdDto, SearchBookDto} from '@domain/dtos/index';
 import {BookEntity} from '@domain/entities/book.entity';
@@ -14,6 +15,7 @@ import {ERROR_MESSAGES} from '@infrastructure/constants';
 import {
     mapApiBookToObject,
     resolveImageUrl,
+    toReviewStatsMap,
 } from '@infrastructure/datasources/book/book.mapper';
 import {prisma} from '@data/postgres';
 
@@ -21,44 +23,40 @@ export class BookDatasourceImpl implements BookDatasource {
     constructor(private readonly http: HttpClient) {}
 
     async search(searchBookDto: SearchBookDto): Promise<ISearchBookResponse> {
+        const {page, maxResults} = searchBookDto;
         const params = {
             q: searchBookDto.searchText,
-            startIndex: (searchBookDto.page - 1) * searchBookDto.maxResults,
+            startIndex: (page - 1) * maxResults,
             printType: searchBookDto.printType,
-            maxResults: searchBookDto.maxResults,
+            maxResults,
             key: envs.GOOGLE_BOOKS_API_KEY,
         };
 
-        try {
-            const data = await this.http.get<ISearchFromAPIResponse>(
-                `${envs.BOOKS_API}/volumes`,
-                {params}
-            );
+        const data = await this.http
+            .get<ISearchFromAPIResponse>(`${envs.BOOKS_API}/volumes`, {params})
+            .catch(() => {
+                throw CustomError.internalServer(
+                    ERROR_MESSAGES.EXTERNAL_BOOKS_API.INTERNAL
+                );
+            });
 
-            if (data.totalItems === 0 || !data.items)
-                return {
-                    page: searchBookDto.page,
-                    maxResults: searchBookDto.maxResults,
-                    books: [],
-                };
+        if (data.totalItems === 0 || !data.items) return {page, maxResults, books: []};
 
-            const formatBooks = data.items.map((googleBook) => ({
-                id: googleBook.id,
-                title: googleBook.volumeInfo.title,
-                authors: googleBook.volumeInfo.authors,
-                imageCover: resolveImageUrl(googleBook.volumeInfo.imageLinks),
-                averageRating: googleBook.volumeInfo.averageRating ?? 0,
-                reviewCount: googleBook.volumeInfo.ratingsCount ?? 0,
-            }));
+        const localBooks = await prisma.book.findMany({
+            where: {apiBookId: {in: data.items.map(({id}) => id)}, deletedAt: null},
+            select: {apiBookId: true, averageRating: true, reviewCount: true},
+        });
+        const localStats = toReviewStatsMap(localBooks);
 
-            return {
-                page: searchBookDto.page,
-                maxResults: searchBookDto.maxResults,
-                books: formatBooks,
-            };
-        } catch {
-            throw CustomError.internalServer(ERROR_MESSAGES.EXTERNAL_BOOKS_API.INTERNAL);
-        }
+        const books = data.items.map((googleBook) => ({
+            id: googleBook.id,
+            title: googleBook.volumeInfo.title,
+            authors: googleBook.volumeInfo.authors,
+            imageCover: resolveImageUrl(googleBook.volumeInfo.imageLinks),
+            ...(localStats.get(googleBook.id) ?? EMPTY_REVIEW_STATS),
+        }));
+
+        return {page, maxResults, books};
     }
 
     async getBookById(getBookByIdDto: GetBookByIdDto): Promise<BookEntity> {

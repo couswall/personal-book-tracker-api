@@ -2,8 +2,10 @@ jest.mock('@data/postgres', () => {
     const mockPrisma: Record<string, unknown> = {
         book: {
             findFirst: jest.fn(),
+            findMany: jest.fn(),
             findUnique: jest.fn(),
             create: jest.fn(),
+            update: jest.fn(),
         },
         bookshelfBook: {
             findFirst: jest.fn(),
@@ -37,6 +39,27 @@ jest.mock('@data/postgres', () => {
             delete: jest.fn(),
             findUnique: jest.fn(),
             findMany: jest.fn(),
+        },
+        review: {
+            create: jest.fn(),
+            update: jest.fn(),
+            delete: jest.fn(),
+            aggregate: jest.fn(),
+            findMany: jest.fn(),
+            findUnique: jest.fn(),
+            findFirst: jest.fn(),
+            count: jest.fn(),
+        },
+        reviewLike: {
+            upsert: jest.fn(),
+            deleteMany: jest.fn(),
+        },
+        reviewComment: {
+            create: jest.fn(),
+            update: jest.fn(),
+            delete: jest.fn(),
+            findMany: jest.fn(),
+            count: jest.fn(),
         },
     };
     mockPrisma.$transaction = jest.fn((callback: (tx: unknown) => unknown) =>
