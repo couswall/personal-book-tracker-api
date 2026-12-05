@@ -11,11 +11,12 @@ const tags = ['Review'];
 const security = [{bearerAuth: []}];
 
 const ratingProperty = {
-    type: 'integer',
+    type: 'number',
     minimum: REVIEW_RATING.MIN,
     maximum: REVIEW_RATING.MAX,
-    example: 4,
-    description: 'Must be a JSON number; "4" is rejected',
+    multipleOf: REVIEW_RATING.STEP,
+    example: 4.5,
+    description: 'Must be a JSON number in steps of 0.5 (4, 4.5, 5); "4.5" is rejected',
 };
 
 const reviewTextProperty = {

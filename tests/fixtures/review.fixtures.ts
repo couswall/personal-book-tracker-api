@@ -15,7 +15,7 @@ export const reviewObject: IReviewFromObject = {
     id: 1,
     bookId: 1,
     userId: 1,
-    rating: 4,
+    rating: 4.5,
     review: 'Great book',
     createdAt: new Date('2026-12-01T10:00:00Z'),
     updatedAt: new Date('2026-12-01T10:00:00Z'),
@@ -28,7 +28,7 @@ export const reviewKey: IReviewKey = {id: 1, userId: 1};
 export const createReviewData: ICreateReviewData = {
     userId: 1,
     bookId: 1,
-    rating: 4,
+    rating: 4.5,
     review: 'Great book',
 };
 

@@ -15,7 +15,7 @@ describe('ReviewController.createReview tests', () => {
             handler(mockRequest as Request, mockResponse as Response);
             setImmediate(resolve);
         });
-    const validBody = {apiBookId: bookObj.apiBookId, rating: 4, review: 'Great book'};
+    const validBody = {apiBookId: bookObj.apiBookId, rating: 4.5, review: 'Great book'};
 
     beforeEach(() => {
         jest.clearAllMocks();
@@ -23,7 +23,7 @@ describe('ReviewController.createReview tests', () => {
         mockRequest.body = validBody;
         (prisma.book.findFirst as jest.Mock).mockResolvedValue(bookObj);
         (prisma.review.aggregate as jest.Mock).mockResolvedValue({
-            _avg: {rating: 4},
+            _avg: {rating: 4.5},
             _count: {_all: 1},
         });
     });
@@ -41,7 +41,7 @@ describe('ReviewController.createReview tests', () => {
             data: {
                 userId: AUTH_USER_ID,
                 bookId: bookObj.id,
-                rating: 4,
+                rating: 4.5,
                 review: 'Great book',
             },
             include: expect.any(Object),
