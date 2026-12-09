@@ -58,6 +58,30 @@ export const reviewSchemas = {
         },
     },
     ReviewPage: paginated('ReviewListItem'),
+    ReviewStarCount: {
+        type: 'object',
+        properties: {
+            stars: {type: 'integer', example: 4},
+            count: {type: 'integer', example: 5},
+        },
+    },
+    ReviewSummary: {
+        type: 'object',
+        properties: {
+            total: {type: 'integer', example: 12},
+            averageRating: {
+                type: 'number',
+                example: 4.1,
+                description: 'Rounded to 1 decimal; 0 when there are no reviews',
+            },
+            breakdown: {
+                type: 'array',
+                description:
+                    'Always 5 items, stars 5 to 1, zeros included. Half stars count in the bar below (4.5 → 4)',
+                items: {$ref: '#/components/schemas/ReviewStarCount'},
+            },
+        },
+    },
     ReviewLikeStatus: {
         type: 'object',
         properties: {
