@@ -1,4 +1,5 @@
 import {prisma} from '@tests/setup';
+import {ReviewSort} from '@domain/interfaces/review.interfaces';
 import {ReviewDatasourceImpl} from '@infrastructure/datasources/review/review.datasource.impl';
 import {getBookReviewsQuery, reviewListItem, reviewListRow} from '@tests/fixtures';
 
@@ -6,13 +7,17 @@ describe('review.datasource.impl getByBook() tests', () => {
     const datasource = new ReviewDatasourceImpl();
     const where = {book: {apiBookId: 'abc123', deletedAt: null}};
 
+    const mockPage = (rows: (typeof reviewListRow)[], total: number) => {
+        jest.mocked(prisma.review.findMany).mockResolvedValue(rows);
+        jest.mocked(prisma.review.count).mockResolvedValue(total);
+    };
+
     beforeEach(() => {
         jest.clearAllMocks();
     });
 
     test('should return a page of reviews mapped to list items', async () => {
-        (prisma.review.findMany as jest.Mock).mockResolvedValue([reviewListRow]);
-        (prisma.review.count as jest.Mock).mockResolvedValue(1);
+        mockPage([reviewListRow], 1);
 
         const result = await datasource.getByBook(getBookReviewsQuery);
 
@@ -32,8 +37,7 @@ describe('review.datasource.impl getByBook() tests', () => {
     });
 
     test('should skip the reviews of earlier pages', async () => {
-        (prisma.review.findMany as jest.Mock).mockResolvedValue([]);
-        (prisma.review.count as jest.Mock).mockResolvedValue(12);
+        mockPage([], 12);
 
         await datasource.getByBook({...getBookReviewsQuery, page: 3, limit: 5});
 
@@ -43,10 +47,7 @@ describe('review.datasource.impl getByBook() tests', () => {
     });
 
     test('should set likedByMe to false when the user has not liked the review', async () => {
-        (prisma.review.findMany as jest.Mock).mockResolvedValue([
-            {...reviewListRow, likes: []},
-        ]);
-        (prisma.review.count as jest.Mock).mockResolvedValue(1);
+        mockPage([{...reviewListRow, likes: []}], 1);
 
         const {items} = await datasource.getByBook(getBookReviewsQuery);
 
@@ -54,11 +55,65 @@ describe('review.datasource.impl getByBook() tests', () => {
     });
 
     test('should return an empty page when the book has no reviews or is not saved', async () => {
-        (prisma.review.findMany as jest.Mock).mockResolvedValue([]);
-        (prisma.review.count as jest.Mock).mockResolvedValue(0);
+        mockPage([], 0);
 
         const result = await datasource.getByBook(getBookReviewsQuery);
 
         expect(result).toEqual({page: 1, limit: 10, total: 0, items: []});
+    });
+
+    test.each([
+        [4, {gte: 4, lt: 5}],
+        [1, {gte: 1, lt: 2}],
+        [5, {gte: 5, lt: 6}],
+    ])(
+        'should filter rating %p by its rounded-down star level in the list and the total',
+        async (rating, ratingRange) => {
+            mockPage([], 0);
+
+            await datasource.getByBook({...getBookReviewsQuery, rating});
+
+            const filteredWhere = {...where, rating: ratingRange};
+            expect(prisma.review.findMany).toHaveBeenCalledWith(
+                expect.objectContaining({where: filteredWhere})
+            );
+            expect(prisma.review.count).toHaveBeenCalledWith({where: filteredWhere});
+        }
+    );
+
+    const sortCases: [ReviewSort, object[]][] = [
+        ['newest', [{createdAt: 'desc'}, {id: 'desc'}]],
+        ['oldest', [{createdAt: 'asc'}, {id: 'asc'}]],
+        ['most_liked', [{likes: {_count: 'desc'}}, {createdAt: 'desc'}, {id: 'desc'}]],
+    ];
+
+    test.each(sortCases)(
+        'should order the %p sort with a tie-breaker',
+        async (sort, orderBy) => {
+            mockPage([], 0);
+
+            await datasource.getByBook({...getBookReviewsQuery, sort});
+
+            expect(prisma.review.findMany).toHaveBeenCalledWith(
+                expect.objectContaining({orderBy})
+            );
+        }
+    );
+
+    test('should apply a rating filter and a sort together', async () => {
+        mockPage([], 0);
+
+        await datasource.getByBook({
+            ...getBookReviewsQuery,
+            rating: 4,
+            sort: 'most_liked',
+        });
+
+        expect(prisma.review.findMany).toHaveBeenCalledWith(
+            expect.objectContaining({
+                where: {...where, rating: {gte: 4, lt: 5}},
+                orderBy: [{likes: {_count: 'desc'}}, {createdAt: 'desc'}, {id: 'desc'}],
+            })
+        );
     });
 });

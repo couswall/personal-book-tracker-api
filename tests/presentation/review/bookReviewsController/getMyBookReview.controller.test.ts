@@ -4,12 +4,11 @@ import {VALIDATION_MESSAGES} from '@domain/dtos/shared';
 import {reviewListItem, reviewListRow} from '@tests/fixtures';
 import {
     AUTH_USER_ID,
-    createReviewControllerSetup,
-} from '@tests/presentation/review/controller/setup';
+    createBookReviewsControllerSetup,
+} from '@tests/presentation/review/bookReviewsController/setup';
 
-describe('ReviewController.getMyBookReview tests', () => {
-    const {controller, mockHttpAdapter, mockRequest, mockResponse} =
-        createReviewControllerSetup();
+describe('BookReviewsController.getMyBookReview tests', () => {
+    const {controller, mockRequest, mockResponse} = createBookReviewsControllerSetup();
 
     const run = (handler: (req: Request, res: Response) => void) =>
         new Promise<void>((resolve) => {
@@ -21,7 +20,7 @@ describe('ReviewController.getMyBookReview tests', () => {
         jest.clearAllMocks();
         mockResponse.locals = {userId: AUTH_USER_ID};
         mockRequest.params = {apiBookId: 'abc123'};
-        (prisma.review.findFirst as jest.Mock).mockResolvedValue(reviewListRow);
+        jest.mocked(prisma.review.findFirst).mockResolvedValue(reviewListRow);
     });
 
     test("should return 200 and the authenticated user's review", async () => {
@@ -35,7 +34,6 @@ describe('ReviewController.getMyBookReview tests', () => {
                 },
             })
         );
-        expect(mockHttpAdapter.get).not.toHaveBeenCalled();
         expect(mockResponse.status).toHaveBeenCalledWith(200);
         expect(mockResponse.json).toHaveBeenCalledWith({
             success: true,
@@ -45,7 +43,7 @@ describe('ReviewController.getMyBookReview tests', () => {
     });
 
     test('should return 200 with a null review when the user has not reviewed the book', async () => {
-        (prisma.review.findFirst as jest.Mock).mockResolvedValue(null);
+        jest.mocked(prisma.review.findFirst).mockResolvedValue(null);
 
         await run(controller.getMyBookReview);
 
@@ -80,7 +78,7 @@ describe('ReviewController.getMyBookReview tests', () => {
     });
 
     test('should return 500 when the database fails', async () => {
-        (prisma.review.findFirst as jest.Mock).mockRejectedValue(new Error('DB down'));
+        jest.mocked(prisma.review.findFirst).mockRejectedValue(new Error('DB down'));
 
         await run(controller.getMyBookReview);
 

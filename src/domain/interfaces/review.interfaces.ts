@@ -43,13 +43,17 @@ export interface IReviewIdDto {
     id?: unknown;
 }
 
+export type ReviewSort = 'newest' | 'oldest' | 'most_liked';
+
 export interface IGetBookReviewsDto {
     apiBookId?: unknown;
     page?: unknown;
     limit?: unknown;
+    rating?: unknown;
+    sort?: unknown;
 }
 
-export interface IGetMyBookReviewDto {
+export interface IApiBookIdDto {
     apiBookId?: unknown;
 }
 
@@ -61,6 +65,8 @@ export interface IBookReviewKey {
 export interface IGetBookReviewsQuery extends IPagination {
     apiBookId: string;
     userId: number;
+    rating: number | null;
+    sort: ReviewSort;
 }
 
 export interface IReviewAuthor {
@@ -84,6 +90,22 @@ export interface IReviewListItem {
     likeCount: number;
     commentCount: number;
     likedByMe: boolean;
+}
+
+export interface IRatingCountRow {
+    rating: number;
+    _count: {_all: number};
+}
+
+export interface IStarCount {
+    stars: number;
+    count: number;
+}
+
+export interface IReviewSummary {
+    total: number;
+    averageRating: number;
+    breakdown: IStarCount[];
 }
 
 export interface IReviewLikeStatus {

@@ -21,7 +21,7 @@ export * from './review/create-review.dto';
 export * from './review/update-review.dto';
 export * from './review/reviewId.dto';
 export * from './review/getBookReviews.dto';
-export * from './review/getMyBookReview.dto';
+export * from './review/apiBookId.dto';
 export * from './reviewComment/create-reviewComment.dto';
 export * from './reviewComment/update-reviewComment.dto';
 export * from './reviewComment/reviewCommentId.dto';

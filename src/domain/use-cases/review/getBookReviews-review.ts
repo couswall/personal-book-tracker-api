@@ -8,9 +8,9 @@ export class GetBookReviews implements GetBookReviewsUseCase {
     constructor(private readonly repository: ReviewRepository) {}
 
     execute(
-        {apiBookId, page, limit}: GetBookReviewsDto,
+        {apiBookId, page, limit, rating, sort}: GetBookReviewsDto,
         userId: number
     ): Promise<IPaginatedResult<IReviewListItem>> {
-        return this.repository.getByBook({apiBookId, userId, page, limit});
+        return this.repository.getByBook({apiBookId, userId, page, limit, rating, sort});
     }
 }

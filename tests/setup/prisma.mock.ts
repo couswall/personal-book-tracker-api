@@ -49,6 +49,7 @@ jest.mock('@data/postgres', () => {
             findUnique: jest.fn(),
             findFirst: jest.fn(),
             count: jest.fn(),
+            groupBy: jest.fn(),
         },
         reviewLike: {
             upsert: jest.fn(),

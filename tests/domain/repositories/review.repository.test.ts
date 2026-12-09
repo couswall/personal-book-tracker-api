@@ -7,6 +7,7 @@ import {
     IReviewKey,
     IReviewLikeStatus,
     IReviewListItem,
+    IReviewSummary,
     IUpdateReviewData,
 } from '@domain/interfaces/review.interfaces';
 import {ReviewRepository} from '@domain/repositories/review.repository';
@@ -19,6 +20,7 @@ import {
     reviewEntity,
     reviewKey,
     reviewListItem,
+    reviewSummary,
     unlikedStatus,
     updateReviewData,
 } from '@tests/fixtures';
@@ -42,6 +44,9 @@ describe('review.repository tests', () => {
         async getMineByBook(_key: IBookReviewKey): Promise<IReviewListItem | null> {
             return reviewListItem;
         }
+        async getSummary(_apiBookId: string): Promise<IReviewSummary> {
+            return reviewSummary;
+        }
         async like(_key: IReviewKey): Promise<IReviewLikeStatus> {
             return likedStatus;
         }
@@ -58,6 +63,7 @@ describe('review.repository tests', () => {
         expect(typeof repository.delete).toBe('function');
         expect(typeof repository.getByBook).toBe('function');
         expect(typeof repository.getMineByBook).toBe('function');
+        expect(typeof repository.getSummary).toBe('function');
         expect(typeof repository.like).toBe('function');
         expect(typeof repository.unlike).toBe('function');
     });
@@ -83,6 +89,10 @@ describe('review.repository tests', () => {
         await expect(repository.getMineByBook(bookReviewKey)).resolves.toEqual(
             reviewListItem
         );
+    });
+
+    test('getSummary() should return the rating breakdown', async () => {
+        await expect(repository.getSummary('abc123')).resolves.toEqual(reviewSummary);
     });
 
     test.each([

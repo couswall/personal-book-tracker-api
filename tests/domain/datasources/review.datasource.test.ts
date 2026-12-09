@@ -8,6 +8,7 @@ import {
     IReviewKey,
     IReviewLikeStatus,
     IReviewListItem,
+    IReviewSummary,
     IUpdateReviewData,
 } from '@domain/interfaces/review.interfaces';
 import {
@@ -19,6 +20,7 @@ import {
     reviewEntity,
     reviewKey,
     reviewListItem,
+    reviewSummary,
     unlikedStatus,
     updateReviewData,
 } from '@tests/fixtures';
@@ -42,6 +44,9 @@ describe('review.datasource tests', () => {
         async getMineByBook(_key: IBookReviewKey): Promise<IReviewListItem | null> {
             return reviewListItem;
         }
+        async getSummary(_apiBookId: string): Promise<IReviewSummary> {
+            return reviewSummary;
+        }
         async like(_key: IReviewKey): Promise<IReviewLikeStatus> {
             return likedStatus;
         }
@@ -58,6 +63,7 @@ describe('review.datasource tests', () => {
         expect(typeof datasource.delete).toBe('function');
         expect(typeof datasource.getByBook).toBe('function');
         expect(typeof datasource.getMineByBook).toBe('function');
+        expect(typeof datasource.getSummary).toBe('function');
         expect(typeof datasource.like).toBe('function');
         expect(typeof datasource.unlike).toBe('function');
     });
@@ -83,6 +89,10 @@ describe('review.datasource tests', () => {
         await expect(datasource.getMineByBook(bookReviewKey)).resolves.toEqual(
             reviewListItem
         );
+    });
+
+    test('getSummary() should return the rating breakdown', async () => {
+        await expect(datasource.getSummary('abc123')).resolves.toEqual(reviewSummary);
     });
 
     test.each([

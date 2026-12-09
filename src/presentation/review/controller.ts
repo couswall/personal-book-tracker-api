@@ -1,19 +1,11 @@
 import {Request, Response} from 'express';
-import {
-    CreateReviewDto,
-    GetBookReviewsDto,
-    GetMyBookReviewDto,
-    ReviewIdDto,
-    UpdateReviewDto,
-} from '@domain/dtos';
+import {CreateReviewDto, ReviewIdDto, UpdateReviewDto} from '@domain/dtos';
 import {CustomError} from '@domain/errors/custom.error';
 import {BookRepository} from '@domain/repositories/book.repository';
 import {ReviewRepository} from '@domain/repositories/review.repository';
 import {
     CreateReview,
     DeleteReview,
-    GetBookReviews,
-    GetMyBookReview,
     LikeReview,
     UnlikeReview,
     UpdateReview,
@@ -42,56 +34,6 @@ export class ReviewController {
                 res.status(201).json({
                     success: true,
                     message: 'Review created successfully',
-                    data: {review},
-                })
-            )
-            .catch((error) => CustomError.handleError(error, res));
-    };
-
-    public getBookReviews = (req: Request, res: Response) => {
-        const userId = requireAuthUserId(res);
-        if (!userId) return;
-
-        const [errorMsg, dto] = GetBookReviewsDto.create({
-            apiBookId: req.params.apiBookId,
-            page: req.query.page,
-            limit: req.query.limit,
-        });
-        if (errorMsg || !dto) {
-            sendBadRequest(res, errorMsg);
-            return;
-        }
-
-        new GetBookReviews(this.repository)
-            .execute(dto, userId)
-            .then((reviews) =>
-                res.status(200).json({
-                    success: true,
-                    message: 'Reviews fetched successfully',
-                    data: {reviews},
-                })
-            )
-            .catch((error) => CustomError.handleError(error, res));
-    };
-
-    public getMyBookReview = (req: Request, res: Response) => {
-        const userId = requireAuthUserId(res);
-        if (!userId) return;
-
-        const [errorMsg, dto] = GetMyBookReviewDto.create({
-            apiBookId: req.params.apiBookId,
-        });
-        if (errorMsg || !dto) {
-            sendBadRequest(res, errorMsg);
-            return;
-        }
-
-        new GetMyBookReview(this.repository)
-            .execute(dto, userId)
-            .then((review) =>
-                res.status(200).json({
-                    success: true,
-                    message: 'Review fetched successfully',
                     data: {review},
                 })
             )

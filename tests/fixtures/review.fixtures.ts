@@ -8,6 +8,7 @@ import {
     IReviewKey,
     IReviewLikeStatus,
     IReviewListItem,
+    IReviewSummary,
     IUpdateReviewData,
 } from '@domain/interfaces/review.interfaces';
 
@@ -39,6 +40,8 @@ export const getBookReviewsQuery: IGetBookReviewsQuery = {
     userId: 1,
     page: 1,
     limit: 10,
+    rating: null,
+    sort: 'newest',
 };
 
 export const bookReviewKey: IBookReviewKey = {apiBookId: 'abc123', userId: 1};
@@ -69,6 +72,18 @@ export const bookReviewsPage: IPaginatedResult<IReviewListItem> = {
     items: [reviewListItem],
 };
 
+export const reviewSummary: IReviewSummary = {
+    total: 3,
+    averageRating: 4.2,
+    breakdown: [
+        {stars: 5, count: 1},
+        {stars: 4, count: 2},
+        {stars: 3, count: 0},
+        {stars: 2, count: 0},
+        {stars: 1, count: 0},
+    ],
+};
+
 export const likedStatus: IReviewLikeStatus = {likeCount: 3, likedByMe: true};
 export const unlikedStatus: IReviewLikeStatus = {likeCount: 2, likedByMe: false};
 
@@ -78,4 +93,14 @@ export const reviewRatingStats = (rating: number | null, count: number) => ({
     _sum: {},
     _min: {},
     _max: {},
+});
+
+export const reviewRatingCountRow = (rating: number, count: number) => ({
+    ...reviewObject,
+    rating,
+    _count: {_all: count},
+    _avg: undefined,
+    _sum: undefined,
+    _min: undefined,
+    _max: undefined,
 });

@@ -20,4 +20,6 @@ export const VALIDATION_MESSAGES = {
         `${field} must be a whole number between ${min} and ${max}`,
     numberInSteps: (field: string, range: SteppedRange): string =>
         `${field} must be between ${range.MIN} and ${range.MAX} in steps of ${range.STEP}`,
+    oneOf: (field: string, options: readonly string[]): string =>
+        `${field} must be one of: ${options.join(', ')}`,
 };

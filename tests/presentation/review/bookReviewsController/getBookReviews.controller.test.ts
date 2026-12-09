@@ -1,15 +1,16 @@
 import {prisma} from '@tests/setup';
 import {Request, Response} from 'express';
+import {REVIEW_SORTS} from '@domain/constants/review.constants';
 import {VALIDATION_MESSAGES} from '@domain/dtos/shared';
 import {reviewListItem, reviewListRow} from '@tests/fixtures';
 import {
     AUTH_USER_ID,
-    createReviewControllerSetup,
-} from '@tests/presentation/review/controller/setup';
+    createBookReviewsControllerSetup,
+} from '@tests/presentation/review/bookReviewsController/setup';
 
-describe('ReviewController.getBookReviews tests', () => {
-    const {controller, mockHttpAdapter, mockRequest, mockResponse} =
-        createReviewControllerSetup();
+describe('BookReviewsController.getBookReviews tests', () => {
+    const {controller, mockRequest, mockResponse} = createBookReviewsControllerSetup();
+    const bookWhere = {book: {apiBookId: 'abc123', deletedAt: null}};
 
     const run = (handler: (req: Request, res: Response) => void) =>
         new Promise<void>((resolve) => {
@@ -22,21 +23,21 @@ describe('ReviewController.getBookReviews tests', () => {
         mockResponse.locals = {userId: AUTH_USER_ID};
         mockRequest.params = {apiBookId: 'abc123'};
         mockRequest.query = {};
-        (prisma.review.findMany as jest.Mock).mockResolvedValue([reviewListRow]);
-        (prisma.review.count as jest.Mock).mockResolvedValue(1);
+        jest.mocked(prisma.review.findMany).mockResolvedValue([reviewListRow]);
+        jest.mocked(prisma.review.count).mockResolvedValue(1);
     });
 
-    test('should return 200 and the first page with default pagination', async () => {
+    test('should return 200 and the first page, newest first, with no filter', async () => {
         await run(controller.getBookReviews);
 
         expect(prisma.review.findMany).toHaveBeenCalledWith(
             expect.objectContaining({
-                where: {book: {apiBookId: 'abc123', deletedAt: null}},
+                where: bookWhere,
+                orderBy: [{createdAt: 'desc'}, {id: 'desc'}],
                 skip: 0,
                 take: 10,
             })
         );
-        expect(mockHttpAdapter.get).not.toHaveBeenCalled();
         expect(mockResponse.status).toHaveBeenCalledWith(200);
         expect(mockResponse.json).toHaveBeenCalledWith({
             success: true,
@@ -56,8 +57,34 @@ describe('ReviewController.getBookReviews tests', () => {
         expect(mockResponse.status).toHaveBeenCalledWith(200);
     });
 
-    test('should return 400 when the limit is above the maximum', async () => {
-        mockRequest.query = {limit: '51'};
+    test('should read the rating filter and the sort from the query string', async () => {
+        mockRequest.query = {rating: '4', sort: 'most_liked'};
+        jest.mocked(prisma.review.count).mockResolvedValue(7);
+
+        await run(controller.getBookReviews);
+
+        const filteredWhere = {...bookWhere, rating: {gte: 4, lt: 5}};
+        expect(prisma.review.findMany).toHaveBeenCalledWith(
+            expect.objectContaining({
+                where: filteredWhere,
+                orderBy: [{likes: {_count: 'desc'}}, {createdAt: 'desc'}, {id: 'desc'}],
+            })
+        );
+        expect(prisma.review.count).toHaveBeenCalledWith({where: filteredWhere});
+        expect(mockResponse.json).toHaveBeenCalledWith(
+            expect.objectContaining({
+                data: {reviews: expect.objectContaining({total: 7})},
+            })
+        );
+    });
+
+    test.each([
+        [{limit: '51'}, VALIDATION_MESSAGES.intInRange('limit', 1, 50)],
+        [{rating: '7'}, VALIDATION_MESSAGES.intInRange('rating', 1, 5)],
+        [{rating: '4.5'}, VALIDATION_MESSAGES.intInRange('rating', 1, 5)],
+        [{sort: 'foo'}, VALIDATION_MESSAGES.oneOf('sort', REVIEW_SORTS)],
+    ])('should return 400 for the query %p', async (query, message) => {
+        mockRequest.query = query;
 
         await run(controller.getBookReviews);
 
@@ -65,7 +92,7 @@ describe('ReviewController.getBookReviews tests', () => {
         expect(mockResponse.status).toHaveBeenCalledWith(400);
         expect(mockResponse.json).toHaveBeenCalledWith({
             success: false,
-            error: {message: VALIDATION_MESSAGES.intInRange('limit', 1, 50)},
+            error: {message},
         });
     });
 
