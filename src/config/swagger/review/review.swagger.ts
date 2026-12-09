@@ -1,7 +1,5 @@
 import {
-    apiBookIdParameter,
     errorResponses,
-    paginationParameters,
     reviewIdParameter,
     successResponse,
 } from '@config/swagger/review/review.helpers.swagger';
@@ -68,43 +66,6 @@ export const reviewPaths = {
                     'ReviewListItem'
                 ),
                 ...errorResponses,
-            },
-        },
-    },
-    '/api/review/book/{apiBookId}': {
-        get: {
-            tags,
-            summary: 'List the reviews of a book, newest first',
-            security,
-            parameters: [apiBookIdParameter, ...paginationParameters],
-            responses: {
-                200: successResponse(
-                    'A page of reviews (empty when the book has none)',
-                    'Reviews fetched successfully',
-                    'reviews',
-                    'ReviewPage'
-                ),
-                400: errorResponses[400],
-                401: errorResponses[401],
-            },
-        },
-    },
-    '/api/review/book/{apiBookId}/mine': {
-        get: {
-            tags,
-            summary: "Get the logged-in user's review of a book",
-            security,
-            parameters: [apiBookIdParameter],
-            responses: {
-                200: successResponse(
-                    'Your review, or null when you have not reviewed this book',
-                    'Review fetched successfully',
-                    'review',
-                    'ReviewListItem',
-                    true
-                ),
-                400: errorResponses[400],
-                401: errorResponses[401],
             },
         },
     },

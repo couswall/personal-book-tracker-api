@@ -7,7 +7,7 @@ import importPlugin from 'eslint-plugin-import';
 
 export default [
     {
-        ignores: ['node_modules', 'dist', 'coverage', 'generated'],
+        ignores: ['node_modules', 'dist', 'coverage', 'generated', '.claude', '.verify'],
     },
 
     js.configs.recommended,

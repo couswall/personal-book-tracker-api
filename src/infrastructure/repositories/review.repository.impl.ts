@@ -8,6 +8,7 @@ import {
     IReviewKey,
     IReviewLikeStatus,
     IReviewListItem,
+    IReviewSummary,
     IUpdateReviewData,
 } from '@domain/interfaces/review.interfaces';
 import {ReviewRepository} from '@domain/repositories/review.repository';
@@ -33,6 +34,10 @@ export class ReviewRepositoryImpl implements ReviewRepository {
 
     getMineByBook(key: IBookReviewKey): Promise<IReviewListItem | null> {
         return this.datasource.getMineByBook(key);
+    }
+
+    getSummary(apiBookId: string): Promise<IReviewSummary> {
+        return this.datasource.getSummary(apiBookId);
     }
 
     like(key: IReviewKey): Promise<IReviewLikeStatus> {

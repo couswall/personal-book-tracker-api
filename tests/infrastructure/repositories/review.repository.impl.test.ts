@@ -9,6 +9,7 @@ import {
     reviewEntity,
     reviewListItem,
     reviewKey,
+    reviewSummary,
     updateReviewData,
 } from '@tests/fixtures';
 
@@ -19,6 +20,7 @@ describe('review.repository.impl tests', () => {
         delete: jest.fn(),
         getByBook: jest.fn(),
         getMineByBook: jest.fn(),
+        getSummary: jest.fn(),
         like: jest.fn(),
         unlike: jest.fn(),
     };
@@ -71,6 +73,15 @@ describe('review.repository.impl tests', () => {
 
         expect(result).toBe(reviewListItem);
         expect(mockDatasource.getMineByBook).toHaveBeenCalledWith(bookReviewKey);
+    });
+
+    test('getSummary() should call datasource.getSummary() and return its result', async () => {
+        mockDatasource.getSummary.mockResolvedValue(reviewSummary);
+
+        const result = await repository.getSummary('abc123');
+
+        expect(result).toBe(reviewSummary);
+        expect(mockDatasource.getSummary).toHaveBeenCalledWith('abc123');
     });
 
     test.each(['like', 'unlike'] as const)(

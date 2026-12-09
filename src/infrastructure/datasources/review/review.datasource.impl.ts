@@ -9,14 +9,19 @@ import {
     IReviewKey,
     IReviewLikeStatus,
     IReviewListItem,
+    IReviewSummary,
     IUpdateReviewData,
 } from '@domain/interfaces/review.interfaces';
 import {ERROR_MESSAGES, PRISMA_ERROR} from '@infrastructure/constants';
 import {
+    bookReviewsWhere,
     mapReviewNotFoundError,
+    ratingBucketWhere,
+    REVIEW_ORDER_BY,
     reviewListInclude,
     toLikeStatus,
     toReviewListItem,
+    toReviewSummary,
     writeLikeAndGetStatus,
     writeReviewAndRecomputeRating,
 } from '@infrastructure/datasources/review/review.helpers';
@@ -73,13 +78,15 @@ export class ReviewDatasourceImpl implements ReviewDatasource {
         userId,
         page,
         limit,
+        rating,
+        sort,
     }: IGetBookReviewsQuery): Promise<IPaginatedResult<IReviewListItem>> {
-        const where = {book: {apiBookId, deletedAt: null}};
+        const where = {...bookReviewsWhere(apiBookId), ...ratingBucketWhere(rating)};
 
         const [rows, total] = await Promise.all([
             prisma.review.findMany({
                 where,
-                orderBy: [{createdAt: 'desc'}, {id: 'desc'}],
+                orderBy: REVIEW_ORDER_BY[sort],
                 skip: (page - 1) * limit,
                 take: limit,
                 include: reviewListInclude(userId),
@@ -95,10 +102,19 @@ export class ReviewDatasourceImpl implements ReviewDatasource {
         userId,
     }: IBookReviewKey): Promise<IReviewListItem | null> {
         const row = await prisma.review.findFirst({
-            where: {userId, book: {apiBookId, deletedAt: null}},
+            where: {userId, ...bookReviewsWhere(apiBookId)},
             include: reviewListInclude(userId),
         });
         return row ? toReviewListItem(row) : null;
+    }
+
+    async getSummary(apiBookId: string): Promise<IReviewSummary> {
+        const rows = await prisma.review.groupBy({
+            by: ['rating'],
+            where: bookReviewsWhere(apiBookId),
+            _count: {_all: true},
+        });
+        return toReviewSummary(rows);
     }
 
     async like({id, userId}: IReviewKey): Promise<IReviewLikeStatus> {

@@ -55,3 +55,13 @@ export const parseStringArray = (
     if (!isStringArray(value)) return [VALIDATION_MESSAGES.stringArray(field)];
     return [undefined, value];
 };
+
+export const parseOneOf = <T extends string>(
+    field: string,
+    value: unknown,
+    options: readonly T[]
+): ParseResult<T> => {
+    const match = options.find((option) => option === value);
+    if (match === undefined) return [VALIDATION_MESSAGES.oneOf(field, options)];
+    return [undefined, match];
+};

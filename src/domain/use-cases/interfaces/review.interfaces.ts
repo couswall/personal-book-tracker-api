@@ -1,13 +1,17 @@
 import {
+    ApiBookIdDto,
     CreateReviewDto,
     GetBookReviewsDto,
-    GetMyBookReviewDto,
     ReviewIdDto,
     UpdateReviewDto,
 } from '@domain/dtos';
 import {ReviewEntity} from '@domain/entities';
 import {IPaginatedResult} from '@domain/interfaces/pagination.interfaces';
-import {IReviewLikeStatus, IReviewListItem} from '@domain/interfaces/review.interfaces';
+import {
+    IReviewLikeStatus,
+    IReviewListItem,
+    IReviewSummary,
+} from '@domain/interfaces/review.interfaces';
 
 export interface CreateReviewUseCase {
     execute(dto: CreateReviewDto, userId: number): Promise<IReviewListItem>;
@@ -29,7 +33,11 @@ export interface GetBookReviewsUseCase {
 }
 
 export interface GetMyBookReviewUseCase {
-    execute(dto: GetMyBookReviewDto, userId: number): Promise<IReviewListItem | null>;
+    execute(dto: ApiBookIdDto, userId: number): Promise<IReviewListItem | null>;
+}
+
+export interface GetReviewSummaryUseCase {
+    execute(dto: ApiBookIdDto): Promise<IReviewSummary>;
 }
 
 export interface LikeReviewUseCase {

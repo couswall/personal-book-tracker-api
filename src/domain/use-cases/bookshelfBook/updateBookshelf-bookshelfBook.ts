@@ -10,6 +10,7 @@ import {
     getOwnedBookshelfBook,
 } from '@domain/use-cases/bookshelfBook/ownership.helpers';
 import {
+    assertCanFinishReadingSession,
     discardOpenSession,
     finishReadingSession,
     startReadingSession,
@@ -28,14 +29,15 @@ export class UpdateBookshelf implements UpdateBookshelfUseCase {
         updateBookshelfDto: UpdateBookshelfDto,
         userId: number
     ): Promise<BookshelfBookEntity> {
-        const {bookshelfBookId, bookshelfId} = updateBookshelfDto;
+        const {bookshelfBookId, bookshelfId, finishedAt} = updateBookshelfDto;
 
-        const {bookshelf: currentBookshelf} = await getOwnedBookshelfBook(
-            this.repository,
-            this.bookshelfRepository,
-            bookshelfBookId,
-            userId
-        );
+        const {bookshelf: currentBookshelf, bookshelfBook: ownedBookshelfBook} =
+            await getOwnedBookshelfBook(
+                this.repository,
+                this.bookshelfRepository,
+                bookshelfBookId,
+                userId
+            );
         const {type} = await getOwnedBookshelf(
             this.bookshelfRepository,
             bookshelfId,
@@ -43,10 +45,19 @@ export class UpdateBookshelf implements UpdateBookshelfUseCase {
         );
 
         updateBookshelfDto.bookshelfType = type;
+        const isMove = currentBookshelf.id !== bookshelfId;
+
+        if (isMove && finishesReading(type, currentBookshelf.type, finishedAt))
+            await assertCanFinishReadingSession(
+                this.readingSessionRepository,
+                userId,
+                ownedBookshelfBook.bookId,
+                finishedAt
+            );
 
         const bookshelfBook = await this.repository.updateBookshelf(updateBookshelfDto);
 
-        if (currentBookshelf.id === bookshelfId) return bookshelfBook;
+        if (!isMove) return bookshelfBook;
 
         await this.syncReadingSession(
             updateBookshelfDto,
@@ -74,12 +85,17 @@ export class UpdateBookshelf implements UpdateBookshelfUseCase {
         if (bookshelfType === BookshelfType.CURRENTLY_READING)
             await startReadingSession(repository, userId, bookId);
 
-        // Only a book that was being read is known to be finished now; otherwise
-        // a finish is only recorded when the client sends its date.
-        if (
-            bookshelfType === BookshelfType.READ &&
-            (wasReading || finishedAt !== undefined)
-        )
+        if (finishesReading(bookshelfType, previousType, finishedAt))
             await finishReadingSession(repository, userId, bookId, finishedAt);
     }
 }
+
+// Only a book that was being read is known to be finished now; otherwise
+// a finish is only recorded when the client sends its date.
+const finishesReading = (
+    targetType: BookshelfType | undefined,
+    previousType: BookshelfType,
+    finishedAt: Date | null | undefined
+): boolean =>
+    targetType === BookshelfType.READ &&
+    (previousType === BookshelfType.CURRENTLY_READING || finishedAt !== undefined);

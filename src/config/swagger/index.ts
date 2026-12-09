@@ -5,6 +5,7 @@ import {bookshelfBookReadingProgressPaths} from '@config/swagger/bookshelfBook/b
 import {bookshelfBookPaths} from '@config/swagger/bookshelfBook/bookshelfBook.swagger';
 import {dashboardPaths, dashboardSchemas} from '@config/swagger/dashboard.swagger';
 import {readingChallengePaths} from '@config/swagger/readingChallenge.swagger';
+import {bookReviewsPaths} from '@config/swagger/review/bookReviews.swagger';
 import {reviewSchemas} from '@config/swagger/review/review.schemas.swagger';
 import {reviewPaths} from '@config/swagger/review/review.swagger';
 import {reviewCommentPaths} from '@config/swagger/review/reviewComment.swagger';
@@ -102,6 +103,7 @@ export const swaggerSpec = {
         ...readingChallengePaths,
         ...dashboardPaths,
         ...reviewPaths,
+        ...bookReviewsPaths,
         ...reviewCommentPaths,
     },
 };

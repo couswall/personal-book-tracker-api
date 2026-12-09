@@ -7,6 +7,7 @@ import {
     IReviewKey,
     IReviewLikeStatus,
     IReviewListItem,
+    IReviewSummary,
     IUpdateReviewData,
 } from '@domain/interfaces/review.interfaces';
 
@@ -18,6 +19,7 @@ export abstract class ReviewDatasource {
         query: IGetBookReviewsQuery
     ): Promise<IPaginatedResult<IReviewListItem>>;
     abstract getMineByBook(key: IBookReviewKey): Promise<IReviewListItem | null>;
+    abstract getSummary(apiBookId: string): Promise<IReviewSummary>;
     abstract like(key: IReviewKey): Promise<IReviewLikeStatus>;
     abstract unlike(key: IReviewKey): Promise<IReviewLikeStatus>;
 }

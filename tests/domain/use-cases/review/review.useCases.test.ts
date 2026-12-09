@@ -1,7 +1,7 @@
 import {
+    ApiBookIdDto,
     CreateReviewDto,
     GetBookReviewsDto,
-    GetMyBookReviewDto,
     ReviewIdDto,
     UpdateReviewDto,
 } from '@domain/dtos';
@@ -33,6 +33,7 @@ describe('review use cases', () => {
         delete: jest.fn(),
         getByBook: jest.fn(),
         getMineByBook: jest.fn(),
+        getSummary: jest.fn(),
         like: jest.fn(),
         unlike: jest.fn(),
     };
@@ -111,7 +112,7 @@ describe('review use cases', () => {
         repository.getByBook.mockResolvedValue(bookReviewsPage);
 
         const result = await new GetBookReviews(repository).execute(
-            new GetBookReviewsDto('abc123', 2, 5),
+            new GetBookReviewsDto('abc123', 2, 5, 4, 'most_liked'),
             userId
         );
 
@@ -121,6 +122,8 @@ describe('review use cases', () => {
             userId,
             page: 2,
             limit: 5,
+            rating: 4,
+            sort: 'most_liked',
         });
     });
 
@@ -128,7 +131,7 @@ describe('review use cases', () => {
         repository.getMineByBook.mockResolvedValue(reviewListItem);
 
         const result = await new GetMyBookReview(repository).execute(
-            new GetMyBookReviewDto('abc123'),
+            new ApiBookIdDto('abc123'),
             userId
         );
 
@@ -143,7 +146,7 @@ describe('review use cases', () => {
         repository.getMineByBook.mockResolvedValue(null);
 
         const result = await new GetMyBookReview(repository).execute(
-            new GetMyBookReviewDto('abc123'),
+            new ApiBookIdDto('abc123'),
             userId
         );
 
