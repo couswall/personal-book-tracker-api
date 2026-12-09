@@ -109,6 +109,21 @@ describe('updateBookshelf-bookshelfBook use case reading sessions', () => {
             });
         });
 
+        test('Read should not move the book when the date is before the session started', async () => {
+            sessions.findOpenSession.mockResolvedValue(
+                ReadingSessionEntity.fromObject({
+                    ...readingSessionObject,
+                    startedAt: new Date('2026-03-20T10:00:00Z'),
+                    finishedAt: null,
+                })
+            );
+
+            await expect(move(CURRENTLY_READING, READ, finishedAt)).rejects.toThrow();
+
+            expect(mockBookshelfBookRepository.updateBookshelf).not.toHaveBeenCalled();
+            expectNoSessionChanges();
+        });
+
         test('To Be Read should drop the in-progress record', async () => {
             sessions.findOpenSession.mockResolvedValue(readingSessionEntity);
 

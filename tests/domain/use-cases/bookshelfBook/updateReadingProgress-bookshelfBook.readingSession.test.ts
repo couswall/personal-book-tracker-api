@@ -71,6 +71,21 @@ describe('updateReadingProgress-bookshelfBook use case reading sessions', () => 
         });
     });
 
+    test('should not finish the progress when the date is before the session started', async () => {
+        sessions.findOpenSession.mockResolvedValue(
+            ReadingSessionEntity.fromObject({
+                ...readingSessionObject,
+                startedAt: new Date('2026-03-20T10:00:00Z'),
+                finishedAt: null,
+            })
+        );
+
+        await expect(finish(new Date('2026-03-15T00:00:00Z'))).rejects.toThrow();
+
+        expect(mockBookshelfBookRepository.finishReadingProgress).not.toHaveBeenCalled();
+        expect(sessions.finishSession).not.toHaveBeenCalled();
+    });
+
     test('should create an already-finished session when no session is open', async () => {
         await finish();
 

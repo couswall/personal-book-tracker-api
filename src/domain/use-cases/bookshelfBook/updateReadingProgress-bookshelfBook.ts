@@ -6,7 +6,10 @@ import {BookshelfRepository} from '@domain/repositories/bookshelf.repository';
 import {BookshelfBookRepository} from '@domain/repositories/bookshelfBook.repository';
 import {ReadingSessionRepository} from '@domain/repositories/readingSession.repository';
 import {getOwnedBookshelfBook} from '@domain/use-cases/bookshelfBook/ownership.helpers';
-import {finishReadingSession} from '@domain/use-cases/bookshelfBook/readingSession.helpers';
+import {
+    assertCanFinishReadingSession,
+    finishReadingSession,
+} from '@domain/use-cases/bookshelfBook/readingSession.helpers';
 import {UpdateReadingProgressUseCase} from '@domain/use-cases/interfaces/bookshelfBook.interfaces';
 
 export class UpdateReadingProgress implements UpdateReadingProgressUseCase {
@@ -40,6 +43,17 @@ export class UpdateReadingProgress implements UpdateReadingProgressUseCase {
         currentBookshelf: BookshelfEntity,
         userId: number
     ): Promise<BookshelfBookEntity> {
+        // Finishing a book that is already on READ must not count it twice.
+        const countsAsFinish = currentBookshelf.type !== BookshelfType.READ;
+
+        if (countsAsFinish)
+            await assertCanFinishReadingSession(
+                this.readingSessionRepository,
+                userId,
+                bookshelfBook.bookId,
+                finishedAt
+            );
+
         const readBookshelf = await this.bookshelfRepository.getBookshelfByUserAndType(
             userId,
             BookshelfType.READ
@@ -50,8 +64,7 @@ export class UpdateReadingProgress implements UpdateReadingProgressUseCase {
             readBookshelf.id
         );
 
-        // Finishing a book that is already on READ must not count it twice.
-        if (currentBookshelf.type !== BookshelfType.READ)
+        if (countsAsFinish)
             await finishReadingSession(
                 this.readingSessionRepository,
                 userId,

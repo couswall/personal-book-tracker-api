@@ -28,6 +28,19 @@ export const resolveFinishDates = (
     return {finishedAt, startedAt: finishedAt};
 };
 
+/** Throws the same error finishReadingSession would, without writing anything. */
+export const assertCanFinishReadingSession = async (
+    repository: ReadingSessionRepository,
+    userId: number,
+    bookId: number,
+    finishedAt?: Date | null
+): Promise<void> => {
+    if (!finishedAt) return;
+
+    const openSession = await repository.findOpenSession(userId, bookId);
+    if (openSession) resolveFinishDates(openSession.startedAt, finishedAt);
+};
+
 export const startReadingSession = async (
     repository: ReadingSessionRepository,
     userId: number,
