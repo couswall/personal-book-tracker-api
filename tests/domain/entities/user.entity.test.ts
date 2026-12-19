@@ -11,7 +11,9 @@ describe('user.entity tests', () => {
             userObj.password,
             userObj.createdAt,
             userObj.updatedAt,
-            userObj.deletedAt
+            userObj.deletedAt,
+            userObj.avatarKey,
+            userObj.avatarUrl
         );
 
         expect(userEntity).toBeInstanceOf(UserEntity);

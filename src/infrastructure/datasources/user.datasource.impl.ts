@@ -2,7 +2,9 @@ import {UserDatasource} from '@domain/datasources/user.datasource';
 import {CreateUserDto, GetUserByIdDto, LoginUserDto} from '@domain/dtos/index';
 import {UserEntity} from '@domain/entities/user.entity';
 import {CustomError} from '@domain/errors/custom.error';
-import {ERROR_MESSAGES} from '@infrastructure/constants';
+import {UserAvatar} from '@domain/interfaces/avatar.interfaces';
+import {ERROR_MESSAGES, PRISMA_ERROR} from '@infrastructure/constants';
+import {isPrismaError} from '@infrastructure/helpers/prisma.helpers';
 import {prisma} from '@data/postgres';
 import {BCryptAdapter} from '@src/config';
 
@@ -72,9 +74,22 @@ export class UserDatasourceImpl implements UserDatasource {
             where: {id, deletedAt: null},
         });
 
-        if (!user)
-            throw CustomError.badRequest(ERROR_MESSAGES.USER.GET_BY_ID.NO_EXISTING);
+        if (!user) throw CustomError.notFound(ERROR_MESSAGES.USER.GET_BY_ID.NO_EXISTING);
 
         return UserEntity.fromObject(user);
+    }
+
+    async setAvatar(userId: number, avatar: UserAvatar): Promise<UserEntity> {
+        try {
+            const user = await prisma.user.update({
+                where: {id: userId, deletedAt: null},
+                data: avatar,
+            });
+            return UserEntity.fromObject(user);
+        } catch (error) {
+            if (isPrismaError(error, PRISMA_ERROR.RECORD_NOT_FOUND))
+                throw CustomError.notFound(ERROR_MESSAGES.USER.GET_BY_ID.NO_EXISTING);
+            throw error;
+        }
     }
 }

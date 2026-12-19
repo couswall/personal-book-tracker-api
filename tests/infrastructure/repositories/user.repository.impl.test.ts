@@ -9,6 +9,7 @@ describe('user.repository.impl tests', () => {
         create: jest.fn(),
         login: jest.fn(),
         getById: jest.fn(),
+        setAvatar: jest.fn(),
     };
 
     const userDatasourceImpl = new UserRepositoryImpl(mockUserDatasource);
@@ -47,5 +48,15 @@ describe('user.repository.impl tests', () => {
 
         expect(result).toBeInstanceOf(UserEntity);
         expect(mockUserDatasource.getById).toHaveBeenCalledWith(dto);
+    });
+
+    test('setAvatar() should delegate to the datasource', async () => {
+        const avatar = {avatarKey: null, avatarUrl: 'https://cdn.test/a.webp'};
+        mockUserDatasource.setAvatar.mockResolvedValue(userEntity);
+
+        const result = await userDatasourceImpl.setAvatar(userObj.id, avatar);
+
+        expect(result).toBe(userEntity);
+        expect(mockUserDatasource.setAvatar).toHaveBeenCalledWith(userObj.id, avatar);
     });
 });

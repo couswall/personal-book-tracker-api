@@ -10,6 +10,7 @@ import {reviewSchemas} from '@config/swagger/review/review.schemas.swagger';
 import {reviewPaths} from '@config/swagger/review/review.swagger';
 import {reviewCommentPaths} from '@config/swagger/review/reviewComment.swagger';
 import {swaggerSchemas} from '@config/swagger/schemas.swagger';
+import {userPaths} from '@config/swagger/user.swagger';
 
 export const swaggerSpec = {
     openapi: '3.0.0',
@@ -105,5 +106,6 @@ export const swaggerSpec = {
         ...reviewPaths,
         ...bookReviewsPaths,
         ...reviewCommentPaths,
+        ...userPaths,
     },
 };

@@ -25,8 +25,20 @@ export class CustomError extends Error {
         return new CustomError(404, message);
     }
 
+    static payloadTooLarge(message: string) {
+        return new CustomError(413, message);
+    }
+
+    static tooManyRequests(message: string) {
+        return new CustomError(429, message);
+    }
+
     static internalServer(message: string) {
         return new CustomError(500, message);
+    }
+
+    static badGateway(message: string) {
+        return new CustomError(502, message);
     }
 
     static handleError(error: unknown, res: Response) {

@@ -9,6 +9,7 @@ import {
     REFRESH_COOKIE_NAME,
     refreshCookieOptions,
 } from '@presentation/auth/cookie-options';
+import {toUserResponse} from '@presentation/helpers';
 
 export class AuthController {
     constructor(private readonly repository: UserRepository) {}
@@ -19,15 +20,13 @@ export class AuthController {
         message: string,
         {user, accessToken, refreshToken}: AuthResponse
     ) {
-        const {password: _password, deletedAt: _deletedAt, ...responseUser} = user;
-
         res.cookie(REFRESH_COOKIE_NAME, refreshToken, refreshCookieOptions);
 
         res.status(status).json({
             success: true,
             message,
             data: {
-                user: responseUser,
+                user: toUserResponse(user),
                 token: accessToken,
             },
         });

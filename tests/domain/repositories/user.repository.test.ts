@@ -1,5 +1,6 @@
 import {CreateUserDto, GetUserByIdDto, LoginUserDto} from '@domain/dtos';
 import {UserEntity} from '@domain/entities/user.entity';
+import {UserAvatar} from '@domain/interfaces/avatar.interfaces';
 import {UserRepository} from '@domain/repositories/user.repository';
 import {createUserDtoObj, loginUserDtoObj, userEntity, userObj} from '@tests/fixtures';
 
@@ -14,6 +15,9 @@ describe('user.repository tests', () => {
         async getById(_getUserByIdDto: GetUserByIdDto): Promise<UserEntity> {
             return userEntity;
         }
+        async setAvatar(_userId: number, _avatar: UserAvatar): Promise<UserEntity> {
+            return userEntity;
+        }
     }
 
     const mockUserRepository = new MockUserRepository();
@@ -22,6 +26,7 @@ describe('user.repository tests', () => {
         expect(mockUserRepository).toBeInstanceOf(MockUserRepository);
         expect(typeof mockUserRepository.create).toBe('function');
         expect(typeof mockUserRepository.login).toBe('function');
+        expect(typeof mockUserRepository.setAvatar).toBe('function');
     });
 
     test('create method should return an UserEntity instance', async () => {

@@ -1,6 +1,7 @@
 import {UserDatasource} from '@domain/datasources/user.datasource';
 import {CreateUserDto, GetUserByIdDto, LoginUserDto} from '@domain/dtos';
 import {UserEntity} from '@domain/entities/user.entity';
+import {UserAvatar} from '@domain/interfaces/avatar.interfaces';
 import {createUserDtoObj, loginUserDtoObj, userEntity, userObj} from '@tests/fixtures';
 
 describe('user.datasource tests', () => {
@@ -14,6 +15,9 @@ describe('user.datasource tests', () => {
         async getById(_getUserByIdDto: GetUserByIdDto): Promise<UserEntity> {
             return userEntity;
         }
+        async setAvatar(_userId: number, _avatar: UserAvatar): Promise<UserEntity> {
+            return userEntity;
+        }
     }
 
     const mockUserDatasource = new MockUserDatasource();
@@ -23,6 +27,7 @@ describe('user.datasource tests', () => {
         expect(typeof mockUserDatasource.create).toBe('function');
         expect(typeof mockUserDatasource.login).toBe('function');
         expect(typeof mockUserDatasource.getById).toBe('function');
+        expect(typeof mockUserDatasource.setAvatar).toBe('function');
     });
 
     test('create method should return an UserEntity instance', async () => {

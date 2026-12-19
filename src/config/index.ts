@@ -5,3 +5,5 @@ export * from './jwt.adapter';
 export * from './axios.adapter';
 export * from './logger.adapter';
 export * from './logger';
+export * from './sharp.adapter';
+export * from './cloudinary.adapter';

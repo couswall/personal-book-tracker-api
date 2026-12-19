@@ -1,7 +1,7 @@
+import {createUserRepositoryMock} from '@tests/setup/userRepository.mock';
 import {JwtAdapter} from '@config/jwt.adapter';
 import {UserEntity} from '@domain/entities/user.entity';
 import {CustomError} from '@domain/errors/custom.error';
-import {UserRepository} from '@domain/repositories/user.repository';
 import {RefreshToken} from '@domain/use-cases';
 import {ERROR_MESSAGES} from '@infrastructure/constants';
 import {userEntity} from '@tests/fixtures';
@@ -15,11 +15,7 @@ jest.mock('@config/jwt.adapter', () => ({
 }));
 
 describe('refresh-token use case test', () => {
-    const mockUserRepository: jest.Mocked<UserRepository> = {
-        create: jest.fn(),
-        login: jest.fn(),
-        getById: jest.fn(),
-    };
+    const mockUserRepository = createUserRepositoryMock();
 
     const mockToken = 'valid-token';
     const mockNewToken = 'new-token';
@@ -66,7 +62,7 @@ describe('refresh-token use case test', () => {
     });
 
     test('execute() should throw error when user is not found', async () => {
-        const userNotFoundError = CustomError.badRequest(
+        const userNotFoundError = CustomError.notFound(
             ERROR_MESSAGES.USER.GET_BY_ID.NO_EXISTING
         );
         jest.mocked(JwtAdapter.validateRefreshToken).mockResolvedValue(mockPayload);

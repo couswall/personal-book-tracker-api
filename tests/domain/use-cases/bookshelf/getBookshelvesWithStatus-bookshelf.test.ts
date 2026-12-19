@@ -1,7 +1,7 @@
+import {createUserRepositoryMock} from '@tests/setup/userRepository.mock';
 import {GetBookshelvesWithStatusDto} from '@domain/dtos';
 import {CustomError} from '@domain/errors/custom.error';
 import {BookshelfRepository} from '@domain/repositories/bookshelf.repository';
-import {UserRepository} from '@domain/repositories/user.repository';
 import {GetBookshelvesWithStatus} from '@domain/use-cases';
 import {ERROR_MESSAGES} from '@infrastructure/constants';
 import {bookshelvesStatus, userEntity, userObj} from '@tests/fixtures';
@@ -15,11 +15,7 @@ describe('getBookshelvesWithStatus use case tests', () => {
         getBookshelfCounts: jest.fn(),
         getShelfBooks: jest.fn(),
     };
-    const mockUserRepository: jest.Mocked<UserRepository> = {
-        create: jest.fn(),
-        login: jest.fn(),
-        getById: jest.fn(),
-    };
+    const mockUserRepository = createUserRepositoryMock();
 
     const [, dtoResult] = GetBookshelvesWithStatusDto.create({
         apiBookId: 'abc123',
@@ -49,7 +45,7 @@ describe('getBookshelvesWithStatus use case tests', () => {
 
     test('execute() should throw an error when user does not exist', async () => {
         mockUserRepository.getById.mockRejectedValue(
-            CustomError.badRequest(ERROR_MESSAGES.USER.GET_BY_ID.NO_EXISTING)
+            CustomError.notFound(ERROR_MESSAGES.USER.GET_BY_ID.NO_EXISTING)
         );
 
         await expect(
@@ -58,7 +54,7 @@ describe('getBookshelvesWithStatus use case tests', () => {
                 mockUserRepository
             ).execute(userObj.id, dto)
         ).rejects.toThrow(
-            CustomError.badRequest(ERROR_MESSAGES.USER.GET_BY_ID.NO_EXISTING)
+            CustomError.notFound(ERROR_MESSAGES.USER.GET_BY_ID.NO_EXISTING)
         );
 
         expect(mockBookshelfRepository.getBookshelvesWithStatus).not.toHaveBeenCalled();
