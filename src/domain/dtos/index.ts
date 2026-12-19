@@ -26,3 +26,6 @@ export * from './reviewComment/create-reviewComment.dto';
 export * from './reviewComment/update-reviewComment.dto';
 export * from './reviewComment/reviewCommentId.dto';
 export * from './reviewComment/getReviewComments.dto';
+
+export * from './avatar/select-avatar.dto';
+export * from './avatar/upload-avatar.dto';

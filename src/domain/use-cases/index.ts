@@ -1,6 +1,10 @@
 export * from './user/create-user';
 export * from './user/login-user';
 export * from './user/refresh-token';
+export * from './user/getMyProfile-user';
+export * from './user/selectAvatar-user';
+export * from './user/uploadAvatar-user';
+export * from './user/removeAvatar-user';
 
 export * from './book/search-book';
 export * from './book/getBookById-book';

@@ -1,6 +1,7 @@
 import {BCryptAdapter} from '@config/bcrypt.adapter';
 import {CreateUserDto, GetUserByIdDto, LoginUserDto} from '@domain/dtos';
 import {UserEntity} from '@domain/entities/user.entity';
+import {CustomError} from '@domain/errors/custom.error';
 import {ERROR_MESSAGES} from '@infrastructure/constants';
 import {UserDatasourceImpl} from '@infrastructure/datasources/user.datasource.impl';
 import {prisma} from '@data/postgres';
@@ -40,8 +41,8 @@ describe('user.datasource.impl tests', () => {
         test('should return UserEntity when created successfully', async () => {
             const [, dto] = CreateUserDto.create(createUserDtoObj);
 
-            (prisma.user.findFirst as jest.Mock).mockResolvedValue(null);
-            (prisma.user.create as jest.Mock).mockResolvedValue(mockUserPrisma);
+            jest.mocked(prisma.user.findFirst).mockResolvedValue(null);
+            jest.mocked(prisma.user.create).mockResolvedValue(mockUserPrisma);
 
             if (!dto) throw new Error();
             const result = await userDatasourceImpl.create(dto);
@@ -53,7 +54,7 @@ describe('user.datasource.impl tests', () => {
         test('should throw an error if username already exists', async () => {
             const [, dto] = CreateUserDto.create(createUserDtoObj);
 
-            (prisma.user.findFirst as jest.Mock)
+            jest.mocked(prisma.user.findFirst)
                 .mockResolvedValueOnce(mockUserPrisma)
                 .mockResolvedValue(null);
 
@@ -65,7 +66,7 @@ describe('user.datasource.impl tests', () => {
         test('should throw an error if email already exists', async () => {
             const [, dto] = CreateUserDto.create(createUserDtoObj);
 
-            (prisma.user.findFirst as jest.Mock)
+            jest.mocked(prisma.user.findFirst)
                 .mockResolvedValueOnce(null)
                 .mockResolvedValue(mockUserPrisma);
 
@@ -79,8 +80,8 @@ describe('user.datasource.impl tests', () => {
         test('should return UserEntity if login succeeds', async () => {
             const [, dto] = LoginUserDto.create(loginUserDtoObj);
 
-            (prisma.user.findFirst as jest.Mock).mockResolvedValue(mockUserPrisma);
-            (BCryptAdapter.compare as jest.Mock).mockReturnValue(true);
+            jest.mocked(prisma.user.findFirst).mockResolvedValue(mockUserPrisma);
+            jest.mocked(BCryptAdapter.compare).mockReturnValue(true);
 
             if (!dto) throw new Error();
             const result = await userDatasourceImpl.login(dto);
@@ -91,7 +92,7 @@ describe('user.datasource.impl tests', () => {
         test('should throw an error if user does not exists', async () => {
             const [, dto] = LoginUserDto.create(loginUserDtoObj);
 
-            (prisma.user.findFirst as jest.Mock).mockResolvedValue(null);
+            jest.mocked(prisma.user.findFirst).mockResolvedValue(null);
 
             if (!dto) throw new Error();
             await expect(userDatasourceImpl.login(dto)).rejects.toThrow(
@@ -101,8 +102,8 @@ describe('user.datasource.impl tests', () => {
         test('should throw an error if password is invalid', async () => {
             const [, dto] = LoginUserDto.create(loginUserDtoObj);
 
-            (prisma.user.findFirst as jest.Mock).mockResolvedValue(mockUserPrisma);
-            (BCryptAdapter.compare as jest.Mock).mockReturnValue(false);
+            jest.mocked(prisma.user.findFirst).mockResolvedValue(mockUserPrisma);
+            jest.mocked(BCryptAdapter.compare).mockReturnValue(false);
 
             if (!dto) throw new Error();
             await expect(userDatasourceImpl.login(dto)).rejects.toThrow(
@@ -115,7 +116,7 @@ describe('user.datasource.impl tests', () => {
         test('should return UserEntity if findFirst succeeds', async () => {
             const [, dto] = GetUserByIdDto.create(userObj.id);
 
-            (prisma.user.findFirst as jest.Mock).mockResolvedValue(mockUserPrisma);
+            jest.mocked(prisma.user.findFirst).mockResolvedValue(mockUserPrisma);
 
             if (!dto) throw new Error();
             const result = await userDatasourceImpl.getById(dto);
@@ -126,11 +127,11 @@ describe('user.datasource.impl tests', () => {
         test('should throw an error when user with provided ID does not exists', async () => {
             const [, dto] = GetUserByIdDto.create(userObj.id);
 
-            (prisma.user.findFirst as jest.Mock).mockResolvedValue(null);
+            jest.mocked(prisma.user.findFirst).mockResolvedValue(null);
 
             if (!dto) throw new Error();
-            await expect(userDatasourceImpl.getById(dto)).rejects.toThrow(
-                ERROR_MESSAGES.USER.GET_BY_ID.NO_EXISTING
+            await expect(userDatasourceImpl.getById(dto)).rejects.toEqual(
+                CustomError.notFound(ERROR_MESSAGES.USER.GET_BY_ID.NO_EXISTING)
             );
         });
     });

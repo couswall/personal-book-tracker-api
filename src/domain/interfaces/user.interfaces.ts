@@ -1,3 +1,4 @@
+import {AvatarKey} from '@/generated/prisma';
 export interface ICreateUserEntity {
     id: number;
     fullName: string;
@@ -7,6 +8,8 @@ export interface ICreateUserEntity {
     createdAt: Date;
     updatedAt: Date | null;
     deletedAt: Date | null;
+    avatarKey: AvatarKey | null;
+    avatarUrl: string | null;
 }
 
 export interface ICreateUserDto {

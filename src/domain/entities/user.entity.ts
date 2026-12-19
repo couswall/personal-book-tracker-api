@@ -1,3 +1,4 @@
+import {AvatarKey} from '@/generated/prisma';
 import {
     NoteEntity,
     ReadingChallengeEntity,
@@ -16,6 +17,8 @@ export class UserEntity {
         public createdAt: Date,
         public updatedAt: Date | null,
         public deletedAt: Date | null,
+        public avatarKey: AvatarKey | null,
+        public avatarUrl: string | null,
         public reviews: ReviewEntity[] = [],
         public notes: NoteEntity[] = [],
         public readingSessions: ReadingSessionEntity[] = [],
@@ -31,7 +34,9 @@ export class UserEntity {
             userObject.password,
             userObject.createdAt,
             userObject.updatedAt,
-            userObject.deletedAt
+            userObject.deletedAt,
+            userObject.avatarKey,
+            userObject.avatarUrl
         );
     }
 }

@@ -70,7 +70,7 @@ describe('controller - getBookshelvesWithStatus()', () => {
         });
     });
 
-    test('should return a 400 error when user does not exist', async () => {
+    test('should return a 404 error when user does not exist', async () => {
         mockRequest.params = {apiBookId};
 
         (prisma.user.findFirst as jest.Mock).mockResolvedValue(null);
@@ -83,7 +83,7 @@ describe('controller - getBookshelvesWithStatus()', () => {
             setImmediate(resolve);
         });
 
-        expect(mockResponse.status).toHaveBeenCalledWith(400);
+        expect(mockResponse.status).toHaveBeenCalledWith(404);
         expect(mockResponse.json).toHaveBeenCalledWith({
             success: false,
             error: {message: ERROR_MESSAGES.USER.GET_BY_ID.NO_EXISTING},

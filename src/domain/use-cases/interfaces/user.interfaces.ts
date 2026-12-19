@@ -1,4 +1,9 @@
-import {CreateUserDto, LoginUserDto} from '@domain/dtos';
+import {
+    CreateUserDto,
+    LoginUserDto,
+    SelectAvatarDto,
+    UploadAvatarDto,
+} from '@domain/dtos';
 import {UserEntity} from '@domain/entities/user.entity';
 
 export interface AuthTokens {
@@ -20,4 +25,20 @@ export interface LoginUserUseCase {
 
 export interface RefreshTokenUseCase {
     execute(refreshToken: string): Promise<AuthResponse>;
+}
+
+export interface GetMyProfileUseCase {
+    execute(userId: number): Promise<UserEntity>;
+}
+
+export interface SelectAvatarUseCase {
+    execute(dto: SelectAvatarDto, userId: number): Promise<UserEntity>;
+}
+
+export interface UploadAvatarUseCase {
+    execute(dto: UploadAvatarDto, userId: number): Promise<UserEntity>;
+}
+
+export interface RemoveAvatarUseCase {
+    execute(userId: number): Promise<UserEntity>;
 }

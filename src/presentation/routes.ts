@@ -6,6 +6,7 @@ import {BookshelfBookRoutes} from '@presentation/bookshelfBook/routes';
 import {DashboardRoutes} from '@presentation/dashboard/routes';
 import {ReadingChallengeRoutes} from '@presentation/readingChallenge/routes';
 import {ReviewRoutes} from '@presentation/review/routes';
+import {UserRoutes} from '@presentation/user/routes';
 
 export class AppRoutes {
     static get routes(): Router {
@@ -18,6 +19,7 @@ export class AppRoutes {
         router.use('/api/readingChallenge', ReadingChallengeRoutes.routes);
         router.use('/api/dashboard', DashboardRoutes.routes);
         router.use('/api/review', ReviewRoutes.routes);
+        router.use('/api/user', UserRoutes.routes);
 
         return router;
     }

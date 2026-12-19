@@ -1,3 +1,5 @@
+import {AVATAR_KEYS} from '@domain/constants/avatar.constants';
+
 export const swaggerSchemas = {
     UserResponse: {
         type: 'object',
@@ -6,6 +8,19 @@ export const swaggerSchemas = {
             fullName: {type: 'string', example: 'John Doe'},
             username: {type: 'string', example: 'john_doe'},
             email: {type: 'string', example: 'john@example.com'},
+            avatarKey: {
+                type: 'string',
+                nullable: true,
+                enum: [...AVATAR_KEYS, null],
+                example: 'felix',
+                description: 'Chosen built-in avatar. The frontend holds the image.',
+            },
+            avatarUrl: {
+                type: 'string',
+                nullable: true,
+                description:
+                    'Uploaded picture. At most one of avatarUrl and avatarKey is set; when both are null, show the default avatar.',
+            },
             createdAt: {type: 'string', format: 'date-time'},
         },
     },

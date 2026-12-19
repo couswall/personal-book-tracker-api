@@ -1,9 +1,9 @@
+import {createUserRepositoryMock} from '@tests/setup/userRepository.mock';
 import {BCryptAdapter} from '@config/bcrypt.adapter';
 import {JwtAdapter} from '@config/jwt.adapter';
 import {CreateUserDto} from '@domain/dtos';
 import {UserEntity} from '@domain/entities/user.entity';
 import {CustomError} from '@domain/errors/custom.error';
-import {UserRepository} from '@domain/repositories/user.repository';
 import {CreateUser} from '@domain/use-cases';
 import {ERROR_MESSAGES} from '@infrastructure/constants';
 import {createUserDtoObj, userEntity} from '@tests/fixtures';
@@ -22,11 +22,7 @@ jest.mock('@config/jwt.adapter', () => ({
 }));
 
 describe('create-user use case test', () => {
-    const mockUserRepository: jest.Mocked<UserRepository> = {
-        create: jest.fn(),
-        login: jest.fn(),
-        getById: jest.fn(),
-    };
+    const mockUserRepository = createUserRepositoryMock();
 
     const mockToken = 'any-token';
     const mockRefreshToken = 'any-refresh-token';

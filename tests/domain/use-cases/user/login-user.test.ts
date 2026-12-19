@@ -1,8 +1,8 @@
+import {createUserRepositoryMock} from '@tests/setup/userRepository.mock';
 import {JwtAdapter} from '@config/jwt.adapter';
 import {LoginUserDto} from '@domain/dtos';
 import {UserEntity} from '@domain/entities/user.entity';
 import {CustomError} from '@domain/errors/custom.error';
-import {UserRepository} from '@domain/repositories/user.repository';
 import {LoginUser} from '@domain/use-cases';
 import {ERROR_MESSAGES} from '@infrastructure/constants';
 import {loginUserDtoObj, userEntity} from '@tests/fixtures';
@@ -15,11 +15,7 @@ jest.mock('@config/jwt.adapter', () => ({
 }));
 
 describe('login-user use case test', () => {
-    const mockUserRepository: jest.Mocked<UserRepository> = {
-        create: jest.fn(),
-        login: jest.fn(),
-        getById: jest.fn(),
-    };
+    const mockUserRepository = createUserRepositoryMock();
     const mockToken = 'any-token';
     const mockRefreshToken = 'any-refresh-token';
     const dto = new LoginUserDto(

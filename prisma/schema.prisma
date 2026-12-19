@@ -22,6 +22,8 @@ model User{
   createdAt         DateTime    @default(now())
   updatedAt         DateTime?   @updatedAt
   deletedAt         DateTime?
+  avatarKey         AvatarKey?
+  avatarUrl         String?
   bookshelves       Bookshelf[]
   notes             Note[]
   reviews           Review[]
@@ -39,6 +41,22 @@ model Bookshelf{
   user        User            @relation(fields: [userId], references: [id], onDelete: Cascade)
   books       BookshelfBook[]
   deletedAt   DateTime?
+}
+
+// The images live in the frontend, which maps each key to a file. Keep both lists in sync.
+enum AvatarKey {
+  reader
+  felix
+  aneka
+  milo
+  luna
+  oliver
+  sofia
+  leo
+  maya
+  nico
+  iris
+  theo
 }
 
 enum BookshelfType {

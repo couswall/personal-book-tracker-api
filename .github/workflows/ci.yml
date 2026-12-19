@@ -59,6 +59,9 @@ jobs:
                   JWT_REFRESH_SEED=ci-test-refresh-seed
                   BOOKS_API=https://www.googleapis.com/books/v1
                   GOOGLE_BOOKS_API_KEY=ci-dummy-key
+                  CLOUDINARY_CLOUD_NAME=ci-cloud
+                  CLOUDINARY_API_KEY=ci-key
+                  CLOUDINARY_API_SECRET=ci-secret
                   EOF
 
             - name: Generate Prisma client

@@ -9,6 +9,8 @@ export const userObj = {
     createdAt: new Date(),
     updatedAt: null,
     deletedAt: null,
+    avatarKey: null,
+    avatarUrl: null,
 };
 
 export const userEntity = UserEntity.fromObject(userObj);
